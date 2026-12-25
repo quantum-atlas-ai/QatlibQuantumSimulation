@@ -1,0 +1,107 @@
+{
+  "id": "MpfComm25",
+  "cite_key": "MpfComm25",
+  "title": "On the commutator scaling in Hamiltonian simulation with multi-product formulas",
+  "authors": [
+    "Kaoru Mizuta"
+  ],
+  "year": "2026",
+  "venue": "Quantum (accepted 2026-01-07)",
+  "arxiv_id": "2507.06557",
+  "summary": "Derives commutator-scaling error bounds and complexity estimates for multi-product formulas (MPFs) via Floquet-Magnus expansions. This record documents a formally proved monotonicity erratum in the proof of Theorem 6 (p. 15, after Eq. (65)).",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2507.06557v4",
+    "version": "v4",
+    "sha256": "dc1603dad2ef2df96c85bcf785df05daf26a6ab03d99becf07d1ae2746de5c7c"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§4, p. 15, Proof of Theorem 6, Eqs. (64)–(65) and following sentence",
+      "statement": "To establish (log x + 1)^{m+1} / x^m ≤ a for x ≥ x_a, the proof invokes the monotonicity of (log x + 1)^{m+1} / x^m on x > 1 for every m ≥ 1.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumSimulation.MpfComm25.thm6_log_ratio_nonmonotonicity_refutation",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed counterexample e001 (p. 15, after Eq. (65)): refutes both nondecreasing and nonincreasing monotonicity of (log x + 1)^{m+1}/x^m on x > 1."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Refutation of the monotonicity claim on p. 15 (after Eq. (65)): for m ≥ 1, f(x) = (log x + 1)^{m+1}/x^m has a strict interior maximum at x = e^{1/m} > 1, so it is neither nondecreasing nor nonincreasing on (1, ∞) (monotonicity holds only for x ≥ e^{1/m}).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 15, sentence immediately following Eq. (65)",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "p. 15, proof of Theorem 6 (sentence after Eq. (65)): the paper invokes 'the monotonicity of (log x + 1)^{m+1}/x^m in x > 1' for m ≥ 1. Its derivative has the sign of 1 − m log x, so the function strictly increases on (1, e^{1/m}) and strictly decreases on (e^{1/m}, ∞) and is neither nondecreasing nor nonincreasing on (1, ∞). Restricting to x ≥ e^{1/m} (which holds for x_a ≥ 5 > e) repairs the step.",
+      "source": {
+        "locator": "p. 15, proof of Theorem 6, sentence following Eq. (65)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2507.06557v4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2507.06557v4 p. 15. Proved in thm6_log_ratio_nonmonotonicity_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumSimulation.MpfComm25.thm6_log_ratio_nonmonotonicity_refutation",
+          "file": "QatlibQuantumSimulation/Papers/MpfComm25/MonotonicityErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "D",
+      "target": "Floquet-Magnus commutator bounds and Theorem 6 step-count derivation.",
+      "boundary": "Errata-only delivery: confirmed counterexample e001 refutes the monotonicity step on x > 1 in the proof of Theorem 6; positive theorems remain open."
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "MPF query complexity scaling in N, t, 1/ε.",
+      "boundary": "Errata-only delivery; positive asymptotic bounds remain open."
+    },
+    "circuit": {
+      "rank": "D",
+      "target": "LCU + QAA implementation of MPF controlled Trotterization.",
+      "boundary": "Errata-only delivery; circuit realization remains open."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Controlled Trotterization query complexity O(‖c‖₁ ‖k‖₁ r).",
+      "boundary": "Errata-only delivery; query counts remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "e47da227a3e70fe838de3fc49f7c71bc36eb6f6b",
+    "note": "Standalone confirmed erratum delivery (e001) audited directly on arXiv:2507.06557v4 p. 15."
+  }
+}

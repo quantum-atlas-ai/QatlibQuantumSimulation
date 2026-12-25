@@ -1,4 +1,23 @@
 {
+  "AdaptProd20": {
+    "arxiv_id": "2011.05283",
+    "authors": [
+      "Zi-Jian Zhang",
+      "Jinzhao Sun",
+      "Xiao Yuan",
+      "Man-Hong Yung"
+    ],
+    "cited_by": [],
+    "claims": 1,
+    "file": "metadata/papers/AdaptProd20.json",
+    "modules": [
+      "QatlibQuantumSimulation.Papers.AdaptProd20.TangentLimitErratum"
+    ],
+    "supplemental_results": 1,
+    "theorems": 1,
+    "title": "Low-depth Hamiltonian Simulation by Adaptive Product Formula",
+    "year": "2024"
+  },
   "AltQAOAHad19": {
     "arxiv_id": "1709.03489",
     "authors": [
@@ -693,6 +712,23 @@
     "title": "A Variational Dissipative Framework for Quantum Algorithms",
     "year": "2026"
   },
+  "DistSuzuki12": {
+    "arxiv_id": "1208.2407",
+    "authors": [
+      "Peter Wittek",
+      "Fernando M. Cucchietti"
+    ],
+    "cited_by": [],
+    "claims": 3,
+    "file": "metadata/papers/DistSuzuki12.json",
+    "modules": [
+      "QatlibQuantumSimulation.Papers.DistSuzuki12.Errata"
+    ],
+    "supplemental_results": 3,
+    "theorems": 3,
+    "title": "A Second-Order Distributed Trotter-Suzuki Solver with a Hybrid Kernel",
+    "year": "2012"
+  },
   "EigTransform26": {
     "arxiv_id": "2607.25812",
     "authors": [
@@ -1365,6 +1401,22 @@
     "theorems": 1,
     "title": "Time-dependent Hamiltonian Simulation via Magnus Expansion: Algorithm and Superconvergence",
     "year": "2024"
+  },
+  "MpfComm25": {
+    "arxiv_id": "2507.06557",
+    "authors": [
+      "Kaoru Mizuta"
+    ],
+    "cited_by": [],
+    "claims": 1,
+    "file": "metadata/papers/MpfComm25.json",
+    "modules": [
+      "QatlibQuantumSimulation.Papers.MpfComm25.MonotonicityErratum"
+    ],
+    "supplemental_results": 1,
+    "theorems": 1,
+    "title": "On the commutator scaling in Hamiltonian simulation with multi-product formulas",
+    "year": "2026"
   },
   "NonAutonSim23": {
     "arxiv_id": "2312.02817",

@@ -1,0 +1,108 @@
+{
+  "id": "AdaptProd20",
+  "cite_key": "AdaptProd20",
+  "title": "Low-depth Hamiltonian Simulation by Adaptive Product Formula",
+  "authors": [
+    "Zi-Jian Zhang",
+    "Jinzhao Sun",
+    "Xiao Yuan",
+    "Man-Hong Yung"
+  ],
+  "year": "2024",
+  "arxiv_id": "2011.05283",
+  "summary": "Proposes an adaptive state-dependent product formula for low-depth quantum Hamiltonian simulation. This record documents a formally proved divergent tangent-limit erratum in Appendix B (p. 13, Eq. (B16) and preceding lemmas).",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2011.05283v3",
+    "version": "v3",
+    "sha256": "903bdfa7d1172fc20e89c3af6549711543b20c4f3168a812b584d21cf4c150af"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Appendix B, p. 13, Lemmas 1–5 and Eq. (B16)",
+      "statement": "The Appendix B geometric proof writes the exact and variational tangent vectors as lim_{δt→0} (1/δt) exp(−iHδt) G(O, Λ)|Ψ₀⟩ and lim_{δt→0} (1/δt) G(O, Λ + λδt)|Ψ₀⟩ and decomposes the former into parallel and orthogonal components.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumSimulation.AdaptProd20.appendix_b_divergent_tangent_limit_refutation",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed counterexample e001 (Appendix B, p. 13, Eq. (B16)): proves the printed limit lim_{δt→0} (1/δt) exp(−iHδt)|ψ⟩ diverges as 1/δt because −|ψ⟩ is omitted."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Refutation of the printed Appendix B tangent limit (p. 13, Eq. (B16)): without subtracting the base state G(O, Λ)|Ψ₀⟩, the quotient (1/δt) exp(−iHδt) G(O, Λ)|Ψ₀⟩ has norm 1/|δt| → ∞ as δt → 0 and has no limit in Hilbert space.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B, p. 13, Eq. (B16) and Lemmas 1–5",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B (p. 13, Eq. (B16) and preceding lemmas): the proof writes tangent vectors as lim_{δt→0} (1/δt) exp(−iHδt) G(O, Λ)|Ψ₀⟩ and lim_{δt→0} (1/δt) G(O, Λ + λδt)|Ψ₀⟩, omitting the subtracted base state −G(O, Λ)|Ψ₀⟩. For every unit vector |ψ⟩, ‖(1/δt) exp(−iHδt)|ψ⟩‖ = 1/|δt| → ∞, so the printed limits fail to exist.",
+      "source": {
+        "locator": "Appendix B, p. 13, Eq. (B16)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2011.05283v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2011.05283v3 p. 13. Proved in appendix_b_divergent_tangent_limit_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumSimulation.AdaptProd20.appendix_b_divergent_tangent_limit_refutation",
+          "file": "QatlibQuantumSimulation/Papers/AdaptProd20/TangentLimitErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "D",
+      "target": "First-order error expansion, Appendix B convergence proofs (Theorems 1–2), and shot-noise analysis.",
+      "boundary": "Errata-only delivery: confirmed counterexample e001 refutes the printed Appendix B tangent limit; positive theorems remain open."
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Worst-case simulation error O(Δ_cut T).",
+      "boundary": "Errata-only delivery; positive asymptotic bounds remain open."
+    },
+    "circuit": {
+      "rank": "D",
+      "target": "Adaptive Pauli-product circuits (Protocols 1 and 2).",
+      "boundary": "Errata-only delivery; circuit proofs remain open."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Iteration bound ≤ L and shot-noise variance scaling.",
+      "boundary": "Errata-only delivery; resource proofs remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "e47da227a3e70fe838de3fc49f7c71bc36eb6f6b",
+    "note": "Standalone confirmed erratum delivery (e001) audited directly on arXiv:2011.05283v3 p. 13."
+  }
+}

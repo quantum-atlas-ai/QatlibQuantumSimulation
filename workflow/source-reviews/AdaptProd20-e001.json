@@ -1,0 +1,8 @@
+{
+  "paper_id": "AdaptProd20",
+  "source_sha256": "903bdfa7d1172fc20e89c3af6549711543b20c4f3168a812b584d21cf4c150af",
+  "library_commit": "e47da227a3e70fe838de3fc49f7c71bc36eb6f6b",
+  "scope": "e001",
+  "passed": true,
+  "assessment": "confirmed"
+}

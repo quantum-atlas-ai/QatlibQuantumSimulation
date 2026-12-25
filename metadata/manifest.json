@@ -4,7 +4,7 @@
     {
       "repository": "quantum-atlas-ai/QatlibQuantumSimulation",
       "namespace": "QatlibQuantumSimulation",
-      "commit": "230478552a17a39156ea8143dd0a4854edbc68e4",
+      "commit": "e47da227a3e70fe838de3fc49f7c71bc36eb6f6b",
       "lean_toolchain": "leanprover/lean4:v4.35.0"
     },
     {
@@ -17,9 +17,10 @@
   "coverage_review_bases": [
     "0ae9afdef24c4066f776192bf2fecfd6312feefd",
     "0ec3c942db546f1736ad31b96b520b24eca2f915",
+    "230478552a17a39156ea8143dd0a4854edbc68e4",
     "45bde4085356ecb88785aa20a26862a49f091875",
     "496a0d1bc29bac4171195e9086e463e207217e74",
     "b652de1eb3dab9031856fdcdc1ae903813a3c113"
   ],
-  "transition_sha256": "bac5f78e60de439d2c002080f3ff624ada96e82c76443dd0385a116aa5e324db"
+  "transition_sha256": "eca598dddf7dc8809e4e608a294cdf602dd2ebd49a4db37aa03f59feca775dc2"
 }

@@ -80825,6 +80825,21 @@
     "statement": "theorem symmetric_grid_readout : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (dt : ℝ) (terms : List (Matrix I I ℂ)) (steps bits : ℕ)\n  {ψ : Qatlib.Foundations.PureStateMath.QState I},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ (j : Fin (2 ^ bits)),\n      (Qatlib.Papers.TrotterSuzuki14.SymmetricCircuits.symmetricStep dt terms ^ steps).mulVec ψ =\n          Qatlib.Concepts.SpectralFilter.PhaseReadout.primRoot (2 ^ bits) ^ ↑↑j • ψ →\n        Qatlib.Foundations.PureStateMath.MeasureProb\n            (Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n              (Qatlib.Papers.TrotterSuzuki14.SymmetricCircuits.phaseReadoutWord bits\n                (Qatlib.Papers.TrotterSuzuki14.SymmetricCircuits.symmetricStep dt terms ^ steps))\n              (Qatlib.Foundations.PureStateMath.TensorState (fun x => (↑√↑(2 ^ bits))⁻¹) ψ))\n            ({j} ×ˢ Finset.univ) =\n          1",
     "statement_sha256": "815019feb114913c5dd39830072190dc6cbd366b45b9f8904ddab5ae2022b563"
   },
+  "QatlibQuantumSimulation.AdaptProd20.appendix_b_divergent_tangent_limit_refutation": {
+    "file": "QatlibQuantumSimulation/Papers/AdaptProd20/TangentLimitErratum.lean",
+    "module": "QatlibQuantumSimulation.Papers.AdaptProd20.TangentLimitErratum",
+    "note": "Confirmed erratum e001 (Appendix B, p. 13, Eq. (B16)): the printed limit lim_{δt→0} (1/δt) exp(−iHδt)|ψ⟩ omits −|ψ⟩ and diverges as 1/δt for every unit vector |ψ⟩.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AdaptProd20",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem appendix_b_divergent_tangent_limit_refutation : ¬QatlibQuantumSimulation.AdaptProd20.E001.Candidate",
+    "statement_sha256": "b9bcd8b87815f0d3e29960e91116e399ed6877287663bcb865a279b1653b2436"
+  },
   "QatlibQuantumSimulation.BanachSuzuki23.binary_error": {
     "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/LocalError.lean",
     "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.LocalError",
@@ -81009,6 +81024,66 @@
     "paper_links": [],
     "statement": "theorem two_stage_product_error : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {n : ℕ}\n  (A B C : Fin n → H →L[ℂ] H),\n  (∀ (i : Fin n), A i ∈ unitary (H →L[ℂ] H)) →\n    (∀ (i : Fin n), B i ∈ unitary (H →L[ℂ] H)) →\n      (∀ (i : Fin n), C i ∈ unitary (H →L[ℂ] H)) →\n        ∀ {ε δ : ℝ},\n          (∀ (i : Fin n), ‖A i - B i‖ ≤ ε) →\n            (∀ (i : Fin n), ‖B i - C i‖ ≤ δ) →\n              ‖Qatlib.Foundations.OperatorErrors.UnitaryProducts.chronologicalProduct A -\n                    Qatlib.Foundations.OperatorErrors.UnitaryProducts.chronologicalProduct C‖ ≤\n                ↑n * (ε + δ)",
     "statement_sha256": "d9f143ef8e28a251b114f9bb71a20d945dc60222eedde1bf992c221cf3433695"
+  },
+  "QatlibQuantumSimulation.DistSuzuki12.eq3_double_timestep_refutation": {
+    "file": "QatlibQuantumSimulation/Papers/DistSuzuki12/Errata.lean",
+    "module": "QatlibQuantumSimulation.Papers.DistSuzuki12.Errata",
+    "note": "Confirmed erratum e001 (p. 3, Eq. (3)): U₂(Δt) = U₁(Δt)ᵀ U₁(Δt) approximates exp(−2iΔtH/ℏ) rather than exp(−iΔtH/ℏ), incurring Θ(|Δt|) rather than O(|Δt|³) error.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DistSuzuki12",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem eq3_double_timestep_refutation : ¬Qatlib.Papers.DistSuzuki12.SecondOrderStep.Candidate",
+    "statement_sha256": "9814efce68adabd1fda2e3941da9ad5b036d981785823338f38d585d659d36a3"
+  },
+  "QatlibQuantumSimulation.DistSuzuki12.h1_h2_noncommutation_refutation": {
+    "file": "QatlibQuantumSimulation/Papers/DistSuzuki12/Errata.lean",
+    "module": "QatlibQuantumSimulation.Papers.DistSuzuki12.Errata",
+    "note": "Confirmed erratum e003 (p. 3, H₁ and H₂): the adjacent-pair hopping matrices H₁ and H₂ do not commute with each other ([H₁, H₂]_{0,2} = V² ≠ 0 at L = 3, V = 1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DistSuzuki12",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem h1_h2_noncommutation_refutation : ¬QatlibQuantumSimulation.Papers.DistSuzuki12.Errata.E003.Candidate",
+    "statement_sha256": "63a6a36a71200a8f73b1bb02a6097069436e90021d26d864d3e1f8c447015dfe"
+  },
+  "QatlibQuantumSimulation.DistSuzuki12.tunneling_matrix_sign_refutation": {
+    "file": "QatlibQuantumSimulation/Papers/DistSuzuki12/Errata.lean",
+    "module": "QatlibQuantumSimulation.Papers.DistSuzuki12.Errata",
+    "note": "Confirmed erratum e002 (p. 3, matrix M): since V = −ℏ²/(2ma²) < 0, exp(−i(Δt/ℏ)[[0,V],[V,0]]) has off-diagonal +i sin((Δt/ℏ)|V|) rather than the printed −i sin((Δt/ℏ)|V|).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DistSuzuki12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem tunneling_matrix_sign_refutation : ¬DistSuzuki12.ErratumE002.Candidate",
+    "statement_sha256": "dca239822252232370f5c740d2b111a170994990470fb5b0b6efd8f36a9e8795"
+  },
+  "QatlibQuantumSimulation.MpfComm25.thm6_log_ratio_nonmonotonicity_refutation": {
+    "file": "QatlibQuantumSimulation/Papers/MpfComm25/MonotonicityErratum.lean",
+    "module": "QatlibQuantumSimulation.Papers.MpfComm25.MonotonicityErratum",
+    "note": "Confirmed erratum e001 (p. 15, after Eq. (65)): (log x + 1)^{m+1} / x^m is neither nondecreasing nor nonincreasing on x > 1 for m ≥ 1 (it increases on (1, e^{1/m}) and decreases on (e^{1/m}, ∞)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpfComm25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem thm6_log_ratio_nonmonotonicity_refutation : ¬QatlibQuantumSimulation.MpfComm25.E010.Candidate",
+    "statement_sha256": "082c4b3adc57014ac00697ff7e119929ffc7a8424e17fa1957d7e68269446522"
   },
   "QatlibQuantumSimulation.ProdForm25.choose_steps": {
     "file": "QatlibQuantumSimulation/Papers/ProdForm25/Steps.lean",

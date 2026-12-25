@@ -1,0 +1,210 @@
+{
+  "id": "DistSuzuki12",
+  "cite_key": "DistSuzuki12",
+  "title": "A Second-Order Distributed Trotter-Suzuki Solver with a Hybrid Kernel",
+  "authors": [
+    "Peter Wittek",
+    "Fernando M. Cucchietti"
+  ],
+  "year": "2012",
+  "arxiv_id": "1208.2407",
+  "summary": "Develops a distributed CPU/GPU Trotter-Suzuki solver for a discretized one-dimensional Schrödinger Hamiltonian split into diagonal and two-site hopping terms. This record documents three formally proved mathematical errata on p. 3 of arXiv:1208.2407v1.",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1208.2407v1",
+    "version": "v1",
+    "sha256": "73ed5a8229fde84ac68b50fbc0b319edfea2870a74406fd37380c4ad82037602"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§2, p. 3, Eq. (3)",
+      "statement": "Symmetrizing the first-order Trotter step as U₂(Δt) = U₁(Δt)ᵀ U₁(Δt) yields a second-order approximant to exp(−iΔt H / ℏ) with O(|Δt|³) error.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§2, p. 3, matrix M and V = −ℏ²/(2ma²)",
+      "statement": "For the 2×2 off-diagonal hopping blocks with tunneling element V = −ℏ²/(2ma²), the exponential plane-rotation matrix equals [[cos((Δt/ℏ)|V|), −i sin((Δt/ℏ)|V|)], [−i sin((Δt/ℏ)|V|), cos((Δt/ℏ)|V|)]].",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "§2, p. 3, H = H₀ + H₁ + H₂",
+      "statement": "The discretized tight-binding Hamiltonian splits into a diagonal matrix H₀ and two block-diagonal commuting matrices H₁ and H₂.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumSimulation.DistSuzuki12.eq3_double_timestep_refutation",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed counterexample e001 (§2, p. 3, Eq. (3)): refutes O(|Δt|³) accuracy because U₁(Δt)ᵀ U₁(Δt) approximates exp(−2iΔt H / ℏ)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.DistSuzuki12.tunneling_matrix_sign_refutation",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Confirmed counterexample e002 (§2, p. 3, matrix M): refutes the printed −i sin((Δt/ℏ)|V|) off-diagonal sign when V = −ℏ²/(2ma²) < 0."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.DistSuzuki12.h1_h2_noncommutation_refutation",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Confirmed counterexample e003 (§2, p. 3, H₁ and H₂): proves [H₁, H₂]_{0,2} = V² ≠ 0 at L = 3, V = 1."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Refutation of p. 3 Eq. (3): U₂(Δt) = U₁(Δt)ᵀ U₁(Δt) applies time step Δt twice and approximates exp(−2iΔt H/ℏ), giving Θ(|Δt|) error against exp(−iΔt H/ℏ) (requires Δt/2 in both factors).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "§2, p. 3, Eq. (3)",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Refutation of p. 3 plane-rotation matrix M: because V = −ℏ²/(2ma²) < 0, exp(−i(Δt/ℏ)[[0,V],[V,0]]) has off-diagonal +i sin((Δt/ℏ)|V|), opposite in sign to the printed −i sin((Δt/ℏ)|V|).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2, p. 3, display for M",
+        "note": "Lean proof backing confirmed erratum e002."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Refutation of cross-commutation of H₁ and H₂ on p. 3: for L = 3 and V = 1, [H₁, H₂]_{0,2} = 1 ≠ 0 (only 2×2 blocks within H₁ or within H₂ commute internally).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2, p. 3, displays for H₁ and H₂",
+        "note": "Lean proof backing confirmed erratum e003."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "§2, p. 3, Eq. (3) writes U₂(Δt) = U₁(Δt)ᵀ U₁(Δt) with the full time step Δt in both factors rather than U₁(Δt/2)ᵀ U₁(Δt/2). Thus U₂(Δt) approximates exp(−2iΔt H/ℏ) instead of exp(−iΔt H/ℏ), failing O(|Δt|³) accuracy even for L = 1, ε = 1, V = 0, ℏ = 1.",
+      "source": {
+        "locator": "§2, p. 3, Eq. (3)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1208.2407v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:1208.2407v1 p. 3. Proved in eq3_double_timestep_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumSimulation.DistSuzuki12.eq3_double_timestep_refutation",
+          "file": "QatlibQuantumSimulation/Papers/DistSuzuki12/Errata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "§2, p. 3 prints the 2×2 exponential block M with off-diagonal −i sin((Δt/ℏ)|V|). Since the tunneling element is negative (V = −ℏ²/(2ma²) < 0), −i(Δt/ℏ)V = +i(Δt/ℏ)|V|, so the exact off-diagonal entry is +i sin((Δt/ℏ)|V|); at ℏ = m = a = 1, Δt = π, the entries are +i vs −i.",
+      "source": {
+        "locator": "§2, p. 3, display for M",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1208.2407v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:1208.2407v1 p. 3. Proved in tunneling_matrix_sign_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumSimulation.DistSuzuki12.tunneling_matrix_sign_refutation",
+          "file": "QatlibQuantumSimulation/Papers/DistSuzuki12/Errata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "§2, p. 3 describes H₁ and H₂ as 'two block-diagonal commuting matrices'. Under the literal cross-matrix reading [H₁, H₂] = 0, the claim is false for L ≥ 3 and V ≠ 0 (at L = 3, V = 1, [H₁, H₂]_{0,2} = 1 ≠ 0); only the disjoint 2×2 blocks inside each matrix commute.",
+      "source": {
+        "locator": "§2, p. 3, paragraph introducing H = H₀ + H₁ + H₂",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1208.2407v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:1208.2407v1 p. 3. Proved in h1_h2_noncommutation_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumSimulation.DistSuzuki12.h1_h2_noncommutation_refutation",
+          "file": "QatlibQuantumSimulation/Papers/DistSuzuki12/Errata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "D",
+      "target": "Trotter-Suzuki splitting, 2×2 hopping exponentials, and second-order symmetrization accuracy.",
+      "boundary": "Errata-only delivery: three confirmed counterexamples (e001–e003) are formally proved; no positive theorem claims are asserted."
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "O(|Δt|³) second-order error scaling of Eq. (3).",
+      "boundary": "Errata-only delivery: literal Eq. (3) is refuted by e001; repaired Δt/2 scaling remains open."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper develops a classical CPU/GPU numerical solver rather than a quantum circuit construction."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper benchmarks classical MPI/GPU cluster runtime and gives no quantum resource complexity theorem."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "e47da227a3e70fe838de3fc49f7c71bc36eb6f6b",
+    "note": "Standalone confirmed errata delivery (e001–e003) audited directly on arXiv:1208.2407v1 p. 3."
+  }
+}
