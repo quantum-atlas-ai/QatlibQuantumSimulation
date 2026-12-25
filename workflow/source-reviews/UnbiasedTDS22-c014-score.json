@@ -1,0 +1,341 @@
+{
+  "paper_id": "UnbiasedTDS22",
+  "source_sha256": "a0af8e88de1250357b85a523a8a162307fb82cd445168e20517aa1af874dc186",
+  "library_commit": "230478552a17a39156ea8143dd0a4854edbc68e4",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "PDF pp. 1–2 and Appendix A pp. 6–7, Eqs. (1)–(4), (A1)–(A12): For n-qubit H(t)=∑h_p(t)σ_p with nonnegative integrable coefficients on signed P": [
+        "c001"
+      ],
+      "PDF pp. 2–3, Eqs. (8a)–(8b), Algorithm 1: For sampled order ℓ, independently draw times with density h_tot/λ, sort decreas": [
+        "c002"
+      ],
+      "PDF p. 2, Fig. 1(b) and Eqs. (5)–(7): If U=C∑c(s)u(s) under a probability law c, use |+⟩ ancilla, independently sample": [
+        "c003"
+      ],
+      "PDF p. 3 and Appendix B p. 8, Eqs. (9)–(10), (B1)–(B3), Algorithm 2: Represent I−i∑λ_pσ_p by rotations exp(−i arctan(λ)σ_p) with coefficients λ_p/sin": [
+        "c004"
+      ],
+      "PDF pp. 3–4 and Appendix C pp. 8–9, Eqs. (11)–(12), (C1)–(C7): Divide Λ=∫h_tot into N_seg segments of equal mass λ=Λ/N_seg; concatenate indepen": [
+        "c005"
+      ],
+      "PDF p. 4, Eq. (12), and Appendix E pp. 10–11: The source counts O(n) ideal elementary gates per sampled segment for a general ": [
+        "c006"
+      ],
+      "Appendix D, PDF pp. 9–10, Eqs. (D1)–(D8): Given a signed Pauli expansion for c-qDRIFT, sample time and term using |h_p(t)|": [
+        "c009"
+      ],
+      "Appendix E, PDF pp. 10–11, Eqs. (E1)–(E3), controlled-word diagrams: Conjugate active single-site Paulis to Z, fold their parity using CNOT chain, ap": [
+        "c010"
+      ],
+      "Appendix F, PDF p. 11: Under single-phase synthesis O(log(1/ε_ph)) and O(Λ²) phase gates, allocate accu": [
+        "c011"
+      ],
+      "Appendix G, PDF pp. 11–12, Eqs. (G1)–(G5): Partition an observable into sets of compatible Pauli strings. On each group use": [
+        "c012"
+      ],
+      "Appendix H.1, PDF pp. 12–13, Eqs. (H1)–(H3): For the c-qDRIFT baseline, separate the expectation shift ε_alg from finite-samp": [
+        "c013"
+      ],
+      "Examples, p. 4, Eq. (13): For the n-spin model H = H₀ + H_int with H₀ = (ω/2)∑(-1)^k Z_k and H_int = (J/2)": [
+        "c014"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "PDF pp. 1–2 and Appendix A pp. 6–7, Eqs. (1)–(4), (A1)–(A12): For n-qubit H(t)=∑h_p(t)σ_p with nonnegative integrable coefficients on signed Pauli words, set λ=∫∑h_p. The propagator is e^λ times a normalized mixture of Poisson order ℓ and conditional signed ordered Pauli products, using simplex symmetry to show ∑_p P_dy(ℓ;p)=1."
+      },
+      "c002": {
+        "math": "PDF pp. 2–3, Eqs. (8a)–(8b), Algorithm 1: For sampled order ℓ, independently draw times with density h_tot/λ, sort decreasing, then sample term indices conditionally with mass h_p(t)/(h_tot(t)); output the actual product of −iσ_p in that order. This realizes P_dy without enumerating the ℓ-fold discrete law.",
+        "circuit": "PDF pp. 2–3, Eqs. (8a)–(8b), Algorithm 1: For sampled order ℓ, independently draw times with density h_tot/λ, sort decreasing, then sample term indices conditionally with mass h_p(t)/(h_tot(t)); output the actual product of −iσ_p in that order. This realizes P_dy without enumerating the ℓ-fold discrete law.",
+        "resource": "PDF pp. 2–3, Eqs. (8a)–(8b), Algorithm 1: For sampled order ℓ, independently draw times with density h_tot/λ, sort decreasing, then sample term indices conditionally with mass h_p(t)/(h_tot(t)); output the actual product of −iσ_p in that order. This realizes P_dy without enumerating the ℓ-fold discrete law."
+      },
+      "c003": {
+        "math": "PDF p. 2, Fig. 1(b) and Eqs. (5)–(7): If U=C∑c(s)u(s) under a probability law c, use |+⟩ ancilla, independently sampled controlled left/right unitaries, and observe X⊗O. Multiply the sample mean by C² to get E[O_est]=Tr(O UρU†). With M independent repetitions, the source error is ‖O‖C²√(2 ln(2/δ)/M) at failure probability δ.",
+        "circuit": "PDF p. 2, Fig. 1(b) and Eqs. (5)–(7): If U=C∑c(s)u(s) under a probability law c, use |+⟩ ancilla, independently sampled controlled left/right unitaries, and observe X⊗O. Multiply the sample mean by C² to get E[O_est]=Tr(O UρU†). With M independent repetitions, the source error is ‖O‖C²√(2 ln(2/δ)/M) at failure probability δ.",
+        "resource": "PDF p. 2, Fig. 1(b) and Eqs. (5)–(7): If U=C∑c(s)u(s) under a probability law c, use |+⟩ ancilla, independently sampled controlled left/right unitaries, and observe X⊗O. Multiply the sample mean by C² to get E[O_est]=Tr(O UρU†). With M independent repetitions, the source error is ‖O‖C²√(2 ln(2/δ)/M) at failure probability δ."
+      },
+      "c004": {
+        "math": "PDF p. 3 and Appendix B p. 8, Eqs. (9)–(10), (B1)–(B3), Algorithm 2: Represent I−i∑λ_pσ_p by rotations exp(−i arctan(λ)σ_p) with coefficients λ_p/sin(arctan λ). Mix this with the order≥2 Poisson remainder via weights C_L=√(1+λ²), C_R=e^λ−1−λ, yielding total C_lor=C_L+C_R=1+O(λ²). Choose leading/remainder branch and sample rejection-conditioned Poisson in the latter.",
+        "asymptotic": "PDF p. 3 and Appendix B p. 8, Eqs. (9)–(10), (B1)–(B3), Algorithm 2: Represent I−i∑λ_pσ_p by rotations exp(−i arctan(λ)σ_p) with coefficients λ_p/sin(arctan λ). Mix this with the order≥2 Poisson remainder via weights C_L=√(1+λ²), C_R=e^λ−1−λ, yielding total C_lor=C_L+C_R=1+O(λ²). Choose leading/remainder branch and sample rejection-conditioned Poisson in the latter.",
+        "resource": "PDF p. 3 and Appendix B p. 8, Eqs. (9)–(10), (B1)–(B3), Algorithm 2: Represent I−i∑λ_pσ_p by rotations exp(−i arctan(λ)σ_p) with coefficients λ_p/sin(arctan λ). Mix this with the order≥2 Poisson remainder via weights C_L=√(1+λ²), C_R=e^λ−1−λ, yielding total C_lor=C_L+C_R=1+O(λ²). Choose leading/remainder branch and sample rejection-conditioned Poisson in the latter."
+      },
+      "c005": {
+        "math": "PDF pp. 3–4 and Appendix C pp. 8–9, Eqs. (11)–(12), (C1)–(C7): Divide Λ=∫h_tot into N_seg segments of equal mass λ=Λ/N_seg; concatenate independent sampled segment words for both controlled branches. Then C_long=(√(1+λ²)+e^λ−1−λ)^{N_seg}. Using N_seg of order Λ² in the large-Λ regime keeps C_long=O(1), with M=O(ε_samp^{-2}) when δ and ‖O‖ are fixed.",
+        "asymptotic": "PDF pp. 3–4 and Appendix C pp. 8–9, Eqs. (11)–(12), (C1)–(C7): Divide Λ=∫h_tot into N_seg segments of equal mass λ=Λ/N_seg; concatenate independent sampled segment words for both controlled branches. Then C_long=(√(1+λ²)+e^λ−1−λ)^{N_seg}. Using N_seg of order Λ² in the large-Λ regime keeps C_long=O(1), with M=O(ε_samp^{-2}) when δ and ‖O‖ are fixed.",
+        "circuit": "PDF pp. 3–4 and Appendix C pp. 8–9, Eqs. (11)–(12), (C1)–(C7): Divide Λ=∫h_tot into N_seg segments of equal mass λ=Λ/N_seg; concatenate independent sampled segment words for both controlled branches. Then C_long=(√(1+λ²)+e^λ−1−λ)^{N_seg}. Using N_seg of order Λ² in the large-Λ regime keeps C_long=O(1), with M=O(ε_samp^{-2}) when δ and ‖O‖ are fixed.",
+        "resource": "PDF pp. 3–4 and Appendix C pp. 8–9, Eqs. (11)–(12), (C1)–(C7): Divide Λ=∫h_tot into N_seg segments of equal mass λ=Λ/N_seg; concatenate independent sampled segment words for both controlled branches. Then C_long=(√(1+λ²)+e^λ−1−λ)^{N_seg}. Using N_seg of order Λ² in the large-Λ regime keeps C_long=O(1), with M=O(ε_samp^{-2}) when δ and ‖O‖ are fixed."
+      },
+      "c006": {
+        "asymptotic": "PDF p. 4, Eq. (12), and Appendix E pp. 10–11: The source counts O(n) ideal elementary gates per sampled segment for a general n-qubit Hamiltonian and claims O(Λ²k) for a k-local Hamiltonian, with Pauli rotations implemented by the stated gate word.",
+        "circuit": "PDF p. 4, Eq. (12), and Appendix E pp. 10–11: The source counts O(n) ideal elementary gates per sampled segment for a general n-qubit Hamiltonian and claims O(Λ²k) for a k-local Hamiltonian, with Pauli rotations implemented by the stated gate word.",
+        "resource": "PDF p. 4, Eq. (12), and Appendix E pp. 10–11: The source counts O(n) ideal elementary gates per sampled segment for a general n-qubit Hamiltonian and claims O(Λ²k) for a k-local Hamiltonian, with Pauli rotations implemented by the stated gate word."
+      },
+      "c009": {
+        "math": "Appendix D, PDF pp. 9–10, Eqs. (D1)–(D8): Given a signed Pauli expansion for c-qDRIFT, sample time and term using |h_p(t)|/λ and apply exp(−iλ sgn(h_p(t))σ_p). Concatenate for source error O(Λ²/N_seg), with claimed native costs O(Λ²n/ε_alg) or O(Λ²k/ε_alg).",
+        "asymptotic": "Appendix D, PDF pp. 9–10, Eqs. (D1)–(D8): Given a signed Pauli expansion for c-qDRIFT, sample time and term using |h_p(t)|/λ and apply exp(−iλ sgn(h_p(t))σ_p). Concatenate for source error O(Λ²/N_seg), with claimed native costs O(Λ²n/ε_alg) or O(Λ²k/ε_alg).",
+        "resource": "Appendix D, PDF pp. 9–10, Eqs. (D1)–(D8): Given a signed Pauli expansion for c-qDRIFT, sample time and term using |h_p(t)|/λ and apply exp(−iλ sgn(h_p(t))σ_p). Concatenate for source error O(Λ²/N_seg), with claimed native costs O(Λ²n/ε_alg) or O(Λ²k/ε_alg)."
+      },
+      "c010": {
+        "circuit": "Appendix E, PDF pp. 10–11, Eqs. (E1)–(E3), controlled-word diagrams: Conjugate active single-site Paulis to Z, fold their parity using CNOT chain, apply the native phase gate and reverse the parity/basis-change word. For a fixed ancilla branch, split the rotation angle and insert the indicated pair of ancilla-controlled toggles.",
+        "resource": "Appendix E, PDF pp. 10–11, Eqs. (E1)–(E3), controlled-word diagrams: Conjugate active single-site Paulis to Z, fold their parity using CNOT chain, apply the native phase gate and reverse the parity/basis-change word. For a fixed ancilla branch, split the rotation angle and insert the indicated pair of ancilla-controlled toggles."
+      },
+      "c011": {
+        "asymptotic": "Appendix F, PDF p. 11: Under single-phase synthesis O(log(1/ε_ph)) and O(Λ²) phase gates, allocate accumulated algorithmic error O(Λ² ε_ph) and derive O(Λ²(k+log(Λ/ε_alg))) Clifford+T cost. The figures compare phase-count heuristic N_seg,qd/(4 N_seg,urcc).",
+        "resource": "Appendix F, PDF p. 11: Under single-phase synthesis O(log(1/ε_ph)) and O(Λ²) phase gates, allocate accumulated algorithmic error O(Λ² ε_ph) and derive O(Λ²(k+log(Λ/ε_alg))) Clifford+T cost. The figures compare phase-count heuristic N_seg,qd/(4 N_seg,urcc)."
+      },
+      "c012": {
+        "math": "Appendix G, PDF pp. 11–12, Eqs. (G1)–(G5): Partition an observable into sets of compatible Pauli strings. On each group use the indicated joint Pauli-sign output and infer each marginal parity from support, with χ_g,m weighted by M/M_g; the combined estimator is unbiased. Hoeffding controls deviation using C⁴∑_g M_g range_g², for independent shots. Allocate M_g proportional to group ℓ₁ weight as proposed.",
+        "asymptotic": "Appendix G, PDF pp. 11–12, Eqs. (G1)–(G5): Partition an observable into sets of compatible Pauli strings. On each group use the indicated joint Pauli-sign output and infer each marginal parity from support, with χ_g,m weighted by M/M_g; the combined estimator is unbiased. Hoeffding controls deviation using C⁴∑_g M_g range_g², for independent shots. Allocate M_g proportional to group ℓ₁ weight as proposed.",
+        "resource": "Appendix G, PDF pp. 11–12, Eqs. (G1)–(G5): Partition an observable into sets of compatible Pauli strings. On each group use the indicated joint Pauli-sign output and infer each marginal parity from support, with χ_g,m weighted by M/M_g; the combined estimator is unbiased. Hoeffding controls deviation using C⁴∑_g M_g range_g², for independent shots. Allocate M_g proportional to group ℓ₁ weight as proposed."
+      },
+      "c013": {
+        "math": "Appendix H.1, PDF pp. 12–13, Eqs. (H1)–(H3): For the c-qDRIFT baseline, separate the expectation shift ε_alg from finite-sample fluctuation and bound the two tails using margins ε−ε_alg and ε+ε_alg. The simulations choose the resulting failure-probability contour δ=.05.",
+        "asymptotic": "Appendix H.1, PDF pp. 12–13, Eqs. (H1)–(H3): For the c-qDRIFT baseline, separate the expectation shift ε_alg from finite-sample fluctuation and bound the two tails using margins ε−ε_alg and ε+ε_alg. The simulations choose the resulting failure-probability contour δ=.05.",
+        "resource": "Appendix H.1, PDF pp. 12–13, Eqs. (H1)–(H3): For the c-qDRIFT baseline, separate the expectation shift ε_alg from finite-sample fluctuation and bound the two tails using margins ε−ε_alg and ε+ε_alg. The simulations choose the resulting failure-probability contour δ=.05."
+      },
+      "c014": {
+        "math": "Examples, p. 4, Eq. (13): For the n-spin model H = H₀ + H_int with H₀ = (ω/2)∑(-1)^k Z_k and H_int = (J/2)∑(X_k X_{k+1} + Y_k Y_{k+1}), the interaction-picture Hamiltonian e^{i H₀ t} H_int e^{-i H₀ t} equals (J/2)(cos(2ωt) G₁ + sin(2ωt) G₂)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Reviewed PDF pp. 1–2 and Appendix A pp. 6–7, Eqs. (1)–(4), (A1)–(A12) against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Reviewed PDF pp. 2–3, Eqs. (8a)–(8b), Algorithm 1 against fixed PDF arXiv:2212.09445v1.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Reviewed PDF p. 2, Fig. 1(b) and Eqs. (5)–(7) against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Reviewed PDF p. 3 and Appendix B p. 8, Eqs. (9)–(10), (B1)–(B3), Algorithm 2 against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Reviewed PDF pp. 3–4 and Appendix C pp. 8–9, Eqs. (11)–(12), (C1)–(C7) against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Reviewed PDF p. 4, Eq. (12), and Appendix E pp. 10–11 against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c009": {
+        "test": "Reviewed Appendix D, PDF pp. 9–10, Eqs. (D1)–(D8) against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Reviewed Appendix E, PDF pp. 10–11, Eqs. (E1)–(E3), controlled-word diagrams against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c011": {
+        "test": "Reviewed Appendix F, PDF p. 11 against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c012": {
+        "test": "Reviewed Appendix G, PDF pp. 11–12, Eqs. (G1)–(G5) against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c013": {
+        "test": "Reviewed Appendix H.1, PDF pp. 12–13, Eqs. (H1)–(H3) against fixed PDF arXiv:2212.09445v1.",
+        "errata": []
+      },
+      "c014": {
+        "test": "Checked PDF p. 4 Eq. (13). Fully proved in interaction_picture_spin_eq13.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "证明时序演化的归一化 Poisson–Dyson 表示、条件采样和首阶旋转分解，以及双支路观测量估计的无偏性与集中界。",
+      "boundary": "连续矩阵生成元的时序级数、微分方程与拼接成立，取 A=iH 可用。有限独立有界输出有加权 Hoeffding 界。仍缺可积系数下一般采样律、旋转与余项的混合权重及实际测量均值等于目标迹的证明。",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c009": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c012": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c013": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c014": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumSimulation.UnbiasedTDS22.interaction_picture_spin_eq13": {
+              "coverage": "full",
+              "note": "Exact operator-exponential identity Eq. (13)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "大 Λ 下用 Θ(Λ²) 个等质量分段控制归一化，固定失败率与观测量范数时取 O(ε_samp⁻²) 次测量。每条线路按一般或 k 局域情形分别计 O(Λ²n)、O(Λ²k) 门，容错综合计 O(Λ²(k+log(Λ/ε_alg)))。",
+      "boundary": "有理角度的单个非受控 Pauli 门序列已有随位宽 q 线性增长的 6q+1 上界。有限独立测量的偏差可用加权尾界控制。未把旋转嵌入两条受控支路，也未从等质量分段证明 C_long 有界、总门数和容错综合阶。",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c009": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c011": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c012": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c013": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "target": "实现按时间排序的双支路受控 Pauli 词、相位旋转和 X⊗O 读出，保留分段顺序及兼容观测量的联合测量语义。",
+      "boundary": "已证明换基与 CNOT 奇偶累积把非空 Pauli 串化为目标 Z，精确词在有理 u 上实现相差 exp(iu) 的演化。实现采用同一目标线的奇偶累积，未核同原文的相邻链、受控时的相对相位、双支路和分组读出。",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "target": "核定一辅助位、每段及全程的单、双比特门数、分组测量次数和相位综合成本，分开单次运行与独立重复。",
+      "boundary": "对非空支撑 w，有理相位实现已计 2cX+4cY+2(w−1)+1 个局部门，逆序列同价，cX、cY 是 X、Y 标签数。该成本按一次单比特相位门计，未计受控开销、两支路总门、M 或 M_g 的实际运行数及 Clifford+T 分解。",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c009": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c011": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c012": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c013": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  }
+}

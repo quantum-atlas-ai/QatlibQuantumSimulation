@@ -2773,11 +2773,14 @@
       "Xiao Yuan"
     ],
     "cited_by": [],
-    "claims": 11,
+    "claims": 12,
     "file": "metadata/papers/UnbiasedTDS22.json",
-    "modules": [],
-    "supplemental_results": 0,
-    "theorems": 4,
+    "modules": [
+      "QatlibQuantumSimulation.Papers.UnbiasedTDS22.Eq8aMissingSumErratum",
+      "QatlibQuantumSimulation.Papers.UnbiasedTDS22.InteractionPictureSpin"
+    ],
+    "supplemental_results": 1,
+    "theorems": 6,
     "title": "Unbiased random circuit compiler for time-dependent Hamiltonian simulation",
     "year": "2022"
   },

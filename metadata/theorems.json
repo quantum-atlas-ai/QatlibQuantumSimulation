@@ -81201,5 +81201,36 @@
     ],
     "statement": "theorem symmetric_error : ∀ {D : ℕ} {A B : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian B →\n      ∀ (t : ℝ) {m : ℕ},\n        0 < m →\n          ‖Qatlib.Concepts.TrotterFormula.LieStrang.pfStrang A B (t / ↑m) ^ m -\n                  Qatlib.Foundations.PureStateMath.HamiltonianEvolution (A + B) t‖ ≤\n              |t| ^ 3 / ↑m ^ 2 *\n                (‖Qatlib.Concepts.TrotterFormula.LieStrang.pfComm B\n                        (Qatlib.Concepts.TrotterFormula.LieStrang.pfComm B A)‖ /\n                    12 +\n                  ‖Qatlib.Concepts.TrotterFormula.LieStrang.pfComm A\n                        (Qatlib.Concepts.TrotterFormula.LieStrang.pfComm A B)‖ /\n                    24) ∧\n            (List.replicate m\n                    [Qatlib.Foundations.PureStateMath.HamiltonianEvolution A (t / (2 * ↑m)),\n                      Qatlib.Foundations.PureStateMath.HamiltonianEvolution B (t / ↑m),\n                      Qatlib.Foundations.PureStateMath.HamiltonianEvolution A (t / (2 * ↑m))]).flatten.length =\n              3 * m",
     "statement_sha256": "b33274d01d6f0df4fcfbd5a03d73ff48408c4e276b4cdb7e4b15b058d6b988ef"
+  },
+  "QatlibQuantumSimulation.UnbiasedTDS22.eq8a_missing_sum_counterexample": {
+    "file": "QatlibQuantumSimulation/Papers/UnbiasedTDS22/Eq8aMissingSumErratum.lean",
+    "module": "QatlibQuantumSimulation.Papers.UnbiasedTDS22.Eq8aMissingSumErratum",
+    "note": "Confirmed typo erratum e001 (§Unbiased continuous sampling, p. 3, Eq. (8a)):\nprinted Eq. (8a) omits the outer sum `∑_{p_1,...,p_l = 1}^P` on its left-hand side, equating a\nfixed-index term `Pdy(l; p) P̂(p)` to the `p`-independent RHS `D(l)`. Witnessed on a non-degenerate\n1-qubit Hamiltonian (`n = 1, P = 2`) with distinct Pauli words `σ₀ = I`, `σ₁ = Z`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "UnbiasedTDS22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem eq8a_missing_sum_counterexample : ¬UnbiasedTDS22.C002.ContinuousSampling.Candidate",
+    "statement_sha256": "4d23c4ffdafc8dfd387552f9ee03c628b8e709ada936c9d8b32ff1715ffab858"
+  },
+  "QatlibQuantumSimulation.UnbiasedTDS22.interaction_picture_spin_eq13": {
+    "file": "QatlibQuantumSimulation/Papers/UnbiasedTDS22/InteractionPictureSpin.lean",
+    "module": "QatlibQuantumSimulation.Papers.UnbiasedTDS22.InteractionPictureSpin",
+    "note": "Examples, Eq. (13) (p. 4): proves the exact interaction-picture spin Hamiltonian identity e^{i H₀ t} H_int e^{-i H₀ t} = (J/2)(cos(2ωt) G₁ + sin(2ωt) G₂) for all n, J, ω, t.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "UnbiasedTDS22"
+      }
+    ],
+    "statement": "theorem interaction_picture_spin_eq13 : UnbiasedTDS22.C010.InteractionPictureSpin.Candidate",
+    "statement_sha256": "87216cb00c80811c1f31058bbe27518b31d5df27f22b72a3cad9b39b9f4ee7a1"
   }
 }

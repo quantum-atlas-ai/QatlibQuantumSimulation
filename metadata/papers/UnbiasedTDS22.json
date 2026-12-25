@@ -115,6 +115,14 @@
       "id": "c013",
       "locator": "Appendix H.1, PDF pp. 12–13, Eqs. (H1)–(H3)",
       "statement": "For the c-qDRIFT baseline, separate the expectation shift ε_alg from finite-sample fluctuation and bound the two tails using margins ε−ε_alg and ε+ε_alg. The simulations choose the resulting failure-probability contour δ=.05."
+    },
+    {
+      "id": "c014",
+      "locator": "Examples, p. 4, Eq. (13)",
+      "statement": "For the n-spin model H = H₀ + H_int with H₀ = (ω/2)∑(-1)^k Z_k and H_int = (J/2)∑(X_k X_{k+1} + Y_k Y_{k+1}), the interaction-picture Hamiltonian e^{i H₀ t} H_int e^{-i H₀ t} equals (J/2)(cos(2ωt) G₁ + sin(2ωt) G₂).",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "coverage_claims": {
@@ -164,6 +172,11 @@
           "coverage": "partial_support",
           "file": "Qatlib/Concepts/Probability/Distributions/ProbabilityCore/Concentration/ProbabilityInterfaces.lean",
           "fqn": "Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces.independent_weighted_hoeffding"
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.UnbiasedTDS22.interaction_picture_spin_eq13",
+          "coverage": "full",
+          "note": "Exact proof of the interaction-picture spin Hamiltonian identity Eq. (13) on p. 4 for all n, J, ω, t."
         }
       ],
       "rank": "C",
@@ -183,10 +196,39 @@
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "230478552a17a39156ea8143dd0a4854edbc68e4",
+    "note": "Added exact proof of p. 4 Eq. (13) interaction-picture spin Hamiltonian (c014 Grade A) and confirmed typo erratum e001 on p. 3 Eq. (8a) missing sum. Preserved transferred claims and C/C/C/C coverage ranks."
   },
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "p. 3, Eq. (8a): the paper prints `Pdy(l; p) P̂(p) = (l!/λ^l) T ∫ dt ∏ h_tot(t_{l'}) Q(t_{l'})`, omitting the outer sum `∑_{p_1,...,p_l=1}^P` over ordered Pauli index tuples on the left-hand side (the RHS equals D(l) = ∑_p Pdy(l; p) P̂(p)). Witnessed on a non-degenerate 1-qubit Hamiltonian (n = 1, P = 2, σ₀ = I, σ₁ = Z, h₀ = 1, h₁ = 0) where LHS(p=0) = −i I ≠ 0 = LHS(p=1).",
+      "source": {
+        "locator": "§Unbiased continuous sampling, p. 3, Eq. (8a)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2212.09445v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2212.09445v1 p. 3. Proved in eq8a_missing_sum_counterexample."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumSimulation.UnbiasedTDS22.eq8a_missing_sum_counterexample",
+          "file": "QatlibQuantumSimulation/Papers/UnbiasedTDS22/Eq8aMissingSumErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "id": "UnbiasedTDS22",
   "relations": [
     {
@@ -342,7 +384,19 @@
     "version": "v1"
   },
   "summary": "The paper targets time-dependent Hamiltonian simulation without algorithmic bias. Starting from the Dyson series of the time-ordered propagator, it expands a Hamiltonian with nonnegative Pauli-word coefficients into an e^Lambda-weighted Poisson mixture of ordered Pauli products and replaces the high-dimensional ordered integral by continuous sampling: draw the Poisson order, draw times with density h_tot/lambda, sort them, then sample term indices conditionally. An LCU circuit with a |+> ancilla and independently sampled left/right controlled words gives an unbiased estimator of the observable expectation, with Hoeffding concentration over repetitions. A leading-order-rotation decomposition combined with equal-mass segmentation controls the normalization, yielding O(Lambda^2) single- and two-qubit gate count independent of target accuracy and term number, O(Lambda^2 k) for k-local Hamiltonians, an O(Lambda^2(k+log(Lambda/eps_alg))) Clifford+T refinement, and compatibility with grouped simultaneous measurement. Numerical tests cover an interaction-picture spin model and adiabatic ground-state preparation for H2.",
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Non-degenerate 1-qubit counterexample to printed Eq. (8a) (p. 3): omitting ∑_{p_1,...,p_l=1}^P on the LHS equates a single fixed-index term Pdy(l; p) P̂(p) to the p-independent RHS D(l), falsified at n = 1, P = 2 (σ₀ = I, σ₁ = Z).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§Unbiased continuous sampling, p. 3, Eq. (8a)",
+        "note": "Lean proof backing confirmed typo erratum e001."
+      }
+    }
+  ],
   "theorem_bindings": [
     {
       "claims": [
@@ -373,6 +427,19 @@
       ],
       "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.local_pauli_exact_and_finite_phase_gate_tables",
       "note": "支持附录 E 局部换基和奇偶累积。计数仅取有理相位词，精确演化等式另带全局相位，未覆盖受控实现。"
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.UnbiasedTDS22.interaction_picture_spin_eq13",
+      "claims": [
+        "c014"
+      ],
+      "note": "Examples, p. 4, Eq. (13): exact operator-exponential proof of the interaction-picture spin Hamiltonian for all n, J, ω, t."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.UnbiasedTDS22.eq8a_missing_sum_counterexample",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed typo erratum e001 (p. 3, Eq. (8a)): refutes the printed fixed-p equality missing ∑_p on a non-degenerate 1-qubit Hamiltonian."
     }
   ],
   "title": "Unbiased random circuit compiler for time-dependent Hamiltonian simulation",

@@ -1,0 +1,131 @@
+{
+  "paper_id": "UnbiasedTDS22",
+  "source_sha256": "a0af8e88de1250357b85a523a8a162307fb82cd445168e20517aa1af874dc186",
+  "library_commit": "230478552a17a39156ea8143dd0a4854edbc68e4",
+  "scope": "c014",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "circuit": "D",
+        "resource": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "circuit": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "circuit": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "D",
+      "aspects": {
+        "asymptotic": "D",
+        "circuit": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c009": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c010": {
+      "rank": "D",
+      "aspects": {
+        "circuit": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c011": {
+      "rank": "D",
+      "aspects": {
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c012": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c013": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c014": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c009",
+    "c010",
+    "c011",
+    "c012",
+    "c013"
+  ],
+  "verified_scope": [
+    "c014"
+  ],
+  "passed": true
+}
