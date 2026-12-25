@@ -1,6 +1,7 @@
 module
 
 public import QatlibQuantumSimulation.Concepts.ProductError.TwoStage
+public import QatlibQuantumSimulation.Papers.AdaptProd20.TangentLimitErratum
 public import QatlibQuantumSimulation.Papers.AltQAOAHad19.IndepMixer
 public import QatlibQuantumSimulation.Papers.AltQAOAHad19.IndepMoves
 public import QatlibQuantumSimulation.Papers.AltQAOAHad19.ParitySchedule
@@ -304,6 +305,7 @@ public import QatlibQuantumSimulation.Papers.DissipVarFw26.FrameworkCost.PL
 public import QatlibQuantumSimulation.Papers.DissipVarFw26.FrameworkCost.ResetLayer
 public import QatlibQuantumSimulation.Papers.DissipVarFw26.FrameworkCost.Separation.FiniteTrajectory
 public import QatlibQuantumSimulation.Papers.DissipVarFw26.FrameworkCost.Separation.TrajectorySeparation
+public import QatlibQuantumSimulation.Papers.DistSuzuki12.Errata
 public import QatlibQuantumSimulation.Papers.EigTransform26.Representation.Normalization
 public import QatlibQuantumSimulation.Papers.EigTransform26.Representation.SourceModel
 public import QatlibQuantumSimulation.Papers.EigTransform26.Representation.SourceNormalization
@@ -420,6 +422,7 @@ public import QatlibQuantumSimulation.Papers.LinDynamics23.Quadrature.Lemma14Sou
 public import QatlibQuantumSimulation.Papers.LinNonunitary25.MainResults.Basic
 public import QatlibQuantumSimulation.Papers.LinNonunitary25.MainResults.GaussianKernelBounds
 public import QatlibQuantumSimulation.Papers.LinNonunitary25.MainResults.SymmetricNormalization
+public import QatlibQuantumSimulation.Papers.MpfComm25.MonotonicityErratum
 public import QatlibQuantumSimulation.Papers.NonSparseHam09.MainResults.AllOnesSpec
 public import QatlibQuantumSimulation.Papers.NonSparseHam09.MainResults.C006Lemma3CirculantTail
 public import QatlibQuantumSimulation.Papers.NonSparseHam09.MainResults.C007Lemma4PromiseProbability
