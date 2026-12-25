@@ -820,3 +820,5 @@ public import QatlibQuantumSimulation.Papers.TrotterSuzuki14.MainResults.Trotter
 public import QatlibQuantumSimulation.Papers.TrotterSuzuki14.MainResults.TrotterErrorOperator.Defs
 public import QatlibQuantumSimulation.Papers.TrotterSuzuki14.NativeLeading
 public import QatlibQuantumSimulation.Papers.TrotterSuzuki14.SymmetricCircuits
+public import QatlibQuantumSimulation.Papers.UnbiasedTDS22.Eq8aMissingSumErratum
+public import QatlibQuantumSimulation.Papers.UnbiasedTDS22.InteractionPictureSpin
