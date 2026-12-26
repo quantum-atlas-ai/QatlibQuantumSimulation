@@ -129,7 +129,11 @@ public import QatlibQuantumSimulation.Papers.Cbmd26.Algorithms.UniformQSVTPhases
 public import QatlibQuantumSimulation.Papers.Cbmd26.Algorithms.UniformSelectedQSVT
 public import QatlibQuantumSimulation.Papers.Cbmd26.Results.AnalysisResults
 public import QatlibQuantumSimulation.Papers.Cbmd26.Results.CosineSecondOrderPaper
+public import QatlibQuantumSimulation.Papers.Cbmd26.Results.DirectTaylorBaseline
 public import QatlibQuantumSimulation.Papers.Cbmd26.Results.DynamicCBMDPaperTheorem
+public import QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian
+public import QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential
+public import QatlibQuantumSimulation.Papers.Cbmd26.Results.LcuIndexQubits
 public import QatlibQuantumSimulation.Papers.Cbmd26.Results.StaticCBMDPaperTheorem
 public import QatlibQuantumSimulation.Papers.CircDepthShen26.DepthLowerBound.Model
 public import QatlibQuantumSimulation.Papers.CircDepthShen26.DepthLowerBound.ProbeEstimates
