@@ -1,0 +1,537 @@
+{
+  "dimensions": {
+    "asymptotic": {
+      "boundary": "All asymptotic claims (c003–c010) are proved in full (Grade A) with explicit finite constants implying every stated O / Õ / Θ scaling, including Lemma 3, Theorems 4–7, all three Appendix C LCHS kernels, Appendix D.7 direct Taylor baseline and exp(Θ(n)) vs O(n) separation, and Appendix B.4 LCU index register qubit scaling.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input": {
+              "coverage": "full",
+              "note": "Explicit finite bounds establishing Lemma 3 sample count O(log(1/δ)[log(1/δ)+ρ]), max frequency O(log(1/δ)), and O(1) coefficient mass."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Explicit finite time-dependent Theorem 4 query bounds establishing Õ(r(1+α_A T)log²(2r/ε)) matrix queries and O(r) input calls."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Explicit finite static Theorem 4 query bounds establishing O(r(1+α_A T)log(2r/ε)) matrix queries and O(r) input calls."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified second-order paper theorem (`secondOrder_paper_theorem`) instantiated for `.wave`, `.bessel`, and `.airy`, proving exact matrix-query scaling Õ(u_r κ [1 + τ √(‖L‖ + u_r ‖H‖ / ε)]) (with τ = t for wave/Bessel and τ = t^{3/2} for Airy) and input-state calls O(u_r log(2 + ‖H‖ τ²))."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified second-order paper theorem (`secondOrder_paper_theorem`) instantiated for `.wave`, `.bessel`, and `.airy`, proving exact matrix-query scaling Õ(u_r κ [1 + τ √(‖L‖ + u_r ‖H‖ / ε)]) (with τ = t for wave/Bessel and τ = t^{3/2} for Airy) and input-state calls O(u_r log(2 + ‖H‖ τ²))."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified second-order paper theorem (`secondOrder_paper_theorem`) instantiated for `.wave`, `.bessel`, and `.airy`, proving exact matrix-query scaling Õ(u_r κ [1 + τ √(‖L‖ + u_r ‖H‖ / ε)]) (with τ = t for wave/Bessel and τ = t^{3/2} for Airy) and input-state calls O(u_r log(2 + ‖H‖ τ²))."
+            }
+          },
+          "extent": "full"
+        },
+        "c008": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_parameter_choice": {
+              "coverage": "full",
+              "note": "Proves Cauchy kernel K/a = O(1/δ) cutoff scaling and O(1) total weight 1 + e^{-2πa} ≤ 2."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_kernel_parameter_choice": {
+              "coverage": "full",
+              "note": "Proves Appendix C.3 Gaussian kernel K/a = O_c(log(1/δ)) cutoff scaling and O_c(1) total weight ≤ 2 e^c."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_parameter_choice_C6": {
+              "coverage": "full",
+              "note": "Proves Appendix C.2 Eq. (C6) sub-exponential kernel K/a ≤ C_Ka (log(2/δ))^{1/β} = O_β(log^{1/β}(1/δ)) cutoff scaling and O_β(1) total weight."
+            }
+          },
+          "extent": "full"
+        },
+        "c009": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33": {
+              "coverage": "full",
+              "note": "Proves Appendix D.7 Eqs. (D31)–(D33) monomial degree O(1 + τ√(‖L‖+‖H‖) + log(2 + 1/(εη))) and wave matrix-query scaling."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance": {
+              "coverage": "full",
+              "note": "Proves exp(Θ(n)) Taylor amplification cost vs O(n) CBMD matrix-query scaling as n → ∞ with ‖u(1)‖/‖u₀‖ → 1."
+            }
+          },
+          "extent": "full"
+        },
+        "c010": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_index_qubits_bound": {
+              "coverage": "full",
+              "note": "Proves the matching LCU index qubit bound directly for the Lemma 3 finite LCU sample cardinality 2K + 1."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.theorem4_lcu_index_qubits_bound": {
+              "coverage": "full",
+              "note": "Proves Appendix B.4 LCU index register qubit scaling ⌈log₂(2K+1)⌉ ≤ 1 + log₂(13 + 3(α_A T + ℓ)ℓ) = O(log(2 + (α_A T + ℓ)ℓ)) for Theorem 4."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Lemma 3 sample/frequency/mass scalings, Theorem 4 static/dynamic query scalings, Theorems 5–7 wave/Bessel/Airy query scalings, Appendix B.4 LCU index qubit scaling O(log(2+(α_A T+ℓ)ℓ)), Appendix C kernel cutoff scalings O(1/δ), O_β(log^{1/β}(1/δ)), O_c(log(1/δ)), and Appendix D.7 direct Taylor baseline and exponential separation scalings."
+    },
+    "circuit": {
+      "boundary": "All circuit claims (c004–c007) are proved in full (Grade A), delivering explicit well-formed unitary circuits, constant heralded success, and conditional output certificates for static/dynamic Theorem 4 and wave/Bessel/Airy Theorems 5–7 (with t = 0 handled by `secondOrder_zero_time_program` s530, and Appendix D.7 two-term LCU block-encoding additionally verified in `direct_taylor_A_blockEncoding`). Elementary gate synthesis of phases and reversible arithmetic remains outside the query-circuit model.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Constructs explicit time-dependent Theorem 4 `dynamicCBMDWord` circuit with unitarity and computational amplification output certificate."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Constructs explicit static Theorem 4 `WellFormedAdjointCircuit` with unitarity, heralded success ≥ 1/8, and conditional normalized output."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified second-order circuit theorem (`secondOrder_paper_theorem`, complemented at t = 0 by `secondOrder_zero_time_program` s530) constructing explicit unitary `decodedSecondOrderWord` circuits from separate exact H/L block-encodings with constant heralded success and normalized output certificates."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified second-order circuit theorem (`secondOrder_paper_theorem`, complemented at t = 0 by `secondOrder_zero_time_program` s530) constructing explicit unitary `decodedSecondOrderWord` circuits from separate exact H/L block-encodings with constant heralded success and normalized output certificates."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified second-order circuit theorem (`secondOrder_paper_theorem`, complemented at t = 0 by `secondOrder_zero_time_program` s530) constructing explicit unitary `decodedSecondOrderWord` circuits from separate exact H/L block-encodings with constant heralded success and normalized output certificates."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Theorem 4–7 concrete unitary LCU, Hamiltonian simulation, time-grid Dyson, amplitude-amplification, and separate H/L oracle decoding circuits (including zero-time identity circuits)."
+    },
+    "math": {
+      "boundary": "All mathematical claims (c001–c009) are proved in full (Grade A) from original operator hypotheses: Jordan matrix residues, contour-series identity, finite LCU approximation, static/dynamic Theorem 4, wave/Bessel/Airy Theorems 5–7, all three Appendix C LCHS kernels (Cauchy, sub-exponential branch-cut identity via 3-rectangle slit contour, Gaussian contour identity), and Appendix D.7 direct Taylor baseline identities, tail bounds, and exponential separation instance.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.matrix_residue_on_open": {
+              "coverage": "full",
+              "note": "Proves Lemma 1 matrix-valued residue theorem on positively oriented piecewise C¹ Jordan contours allowing higher-order poles and removable singularities."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.matrix_series_original_input": {
+              "coverage": "full",
+              "note": "Proves Lemma 2 absolute convergence and exact real-plus-auxiliary-pole contour-series identity from original piecewise-continuous dissipative inputs."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input": {
+              "coverage": "full",
+              "note": "Proves Lemma 3 finite LCU operator error ≤ δ, sample unitarity, O(1) coefficient mass, frequency cutoff, and explicit sample cardinality."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Proves time-dependent Theorem 4 normalized output preparation under the coherent-time grid accuracy promise."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Proves static Theorem 4 normalized output preparation with heralded success ≥ 1/8 and global-phase normalized vector error ≤ ε."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.theorem5_wave": {
+              "coverage": "full",
+              "note": "Proves Theorem 5 damped wave propagator cos(t√A)u₀ normalized state preparation with separate H/L block-encodings (complemented at t = 0 by `secondOrder_zero_time_program`)."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.theorem6_bessel": {
+              "coverage": "full",
+              "note": "Proves Theorem 6 Bessel J₀(t√A)u₀ normalized state preparation with separate H/L block-encodings (complemented at t = 0 by `secondOrder_zero_time_program`)."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.theorem7_airy": {
+              "coverage": "full",
+              "note": "Proves Theorem 7 Airy [f(A^{1/3}t)/f(0)]u₀ normalized state preparation with separate H/L block-encodings (complemented at t = 0 by `secondOrder_zero_time_program`)."
+            }
+          },
+          "extent": "full"
+        },
+        "c008": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_identity_C1": {
+              "coverage": "full",
+              "note": "Proves exact Appendix C.1 Eq. (C1) Cauchy lattice identity V = ∑_k w_k^{(C)} U(k/a) - e^{-2πa} U(i)."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_truncation_C2": {
+              "coverage": "full",
+              "note": "Proves exact Appendix C.1 Eq. (C2) truncation bound ‖V - V_K‖ ≤ e^{ρ-2πa} + 2a/(πK) and total weight 1 + e^{-2πa}."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_contour_identity_C10": {
+              "coverage": "full",
+              "note": "Proves exact Appendix C.3 Eq. (C10) Gaussian contour identity V - ∑_k w_k^{(G)} U(k/a) + e^{2c-2πa} U(i) = ∫ J(x-iy) dx - ∫ J(x+iy) dx."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_edge_and_pole_bounds_C11_C13": {
+              "coverage": "full",
+              "note": "Proves exact Appendix C.3 Eqs. (C11)–(C13) horizontal edge bounds e^{c-c²g²} and auxiliary-pole bound e^{2c-b}."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_weight_and_tail_C14": {
+              "coverage": "full",
+              "note": "Proves exact Appendix C.3 Eq. (C14) weight bound ∑_k |w_k^{(G)}| ≤ e^c (1 + e^{-2πa}) and Gaussian tail bound."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_cut_identity_C4": {
+              "coverage": "full",
+              "note": "Proves exact Appendix C.2 Eq. (C4) sub-exponential branch-cut contour identity for 0 < β < 1 via 3-rectangle slit contour decomposition."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_integral_bound_C5": {
+              "coverage": "full",
+              "note": "Proves Appendix C.2 Eq. (C5) uniform branch-cut integral decay bound ≤ C_β' e^{-b} for b = 2πa - ρ ≥ 1."
+            }
+          },
+          "extent": "full"
+        },
+        "c009": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_A_blockEncoding": {
+              "coverage": "full",
+              "note": "Constructs the explicit two-term LCU block-encoding of A/(‖L‖+‖H‖) from separate blocks of H/‖H‖ and L/‖L‖ using 1 call to each oracle."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33": {
+              "coverage": "full",
+              "note": "Proves Appendix D.7 Eqs. (D31)–(D33) geometric tail ≤ εη/8, operator error ≤ εη/8, full sum ≥ η, retained sum ≥ (1-ε/8) full sum, and wave query upper bound."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_eq_D30_and_pochhammer_ratios": {
+              "coverage": "full",
+              "note": "Proves exact Appendix D.7 Eq. (D30) scalar absolute-coefficient sums cosh(t√M), I₀(t√M), and ₀F₁(;2/3;Mt³/9) with exact Pochhammer ratios."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance": {
+              "coverage": "full",
+              "note": "Proves the exact Appendix D.7 2×2 wave separation instance: κ = O(1), ‖L‖ = Θ(n²), ‖u(1)‖/‖u₀‖ → 1, CBMD O(n) vs Taylor retained sum exp(Θ(n)) and unamplified success probability exp(-Θ(n))."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Lemma 1–3, Theorem 4–7 (contour residue theorem, dissipative propagator series, finite LCU, static/time-dependent ODEs, wave/Bessel/Airy propagators), Appendix C Eqs. (C1)–(C14) (Cauchy, sub-exponential, and Gaussian LCHS kernels), and Appendix D.7 Eqs. (D30)–(D33) (direct Taylor–LCU baseline and exponential separation instance)."
+    },
+    "resource": {
+      "boundary": "All resource claims (c003–c010) are proved in full (Grade A): explicit finite LCU sample/mass budgets, expected and per-path matrix/input query certificates for Theorems 4–7 (plus combined two-oracle query tally s026), exact discrete index qubit bound `lcuIndexQubits (2K+1)` for Appendix B.4, explicit parameter/weight/cutoff budgets for all three Appendix C kernels, and explicit two-term oracle, monomial-degree, and amplitude-amplification resource bounds for Appendix D.7.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input": {
+              "coverage": "full",
+              "note": "Explicit finite sample cardinality 2K+1, frequency bound, and LCU 1-norm budget ≤ 5 integerWeightConstant."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Explicit time-dependent Theorem 4 expected and 4× per-path matrix and input-state query budgets via `BudgetedComputationalAmplificationResult`."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4": {
+              "coverage": "full",
+              "note": "Explicit static Theorem 4 expected and 4× per-path matrix and input-state query budgets with heralded success ≥ 1/8."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified three-oracle resource theorem (`secondOrder_paper_theorem`, with combined two-oracle query tally in `ThreeOracleOutputCertificate.combined_matrix_queries` s026) proving explicit expected and per-path matrix-query and state-preparation budgets for wave, Bessel, and Airy dynamics."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified three-oracle resource theorem (`secondOrder_paper_theorem`, with combined two-oracle query tally in `ThreeOracleOutputCertificate.combined_matrix_queries` s026) proving explicit expected and per-path matrix-query and state-preparation budgets for wave, Bessel, and Airy dynamics."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
+              "coverage": "full",
+              "note": "Unified three-oracle resource theorem (`secondOrder_paper_theorem`, with combined two-oracle query tally in `ThreeOracleOutputCertificate.combined_matrix_queries` s026) proving explicit expected and per-path matrix-query and state-preparation budgets for wave, Bessel, and Airy dynamics."
+            }
+          },
+          "extent": "full"
+        },
+        "c008": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_parameter_choice": {
+              "coverage": "full",
+              "note": "Explicit Cauchy kernel parameters a, K achieving operator error ≤ δ with total weight 1 + e^{-2πa} and cutoff K/a ≤ 4/(πδ) + 1."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_kernel_parameter_choice": {
+              "coverage": "full",
+              "note": "Explicit Appendix C.3 Gaussian kernel parameters g, a, K achieving error ≤ δ with total weight ≤ 2 e^c and cutoff K/a = O_c(log(1/δ))."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_parameter_choice_C6": {
+              "coverage": "full",
+              "note": "Explicit Appendix C.2 Eq. (C6) sub-exponential kernel parameters a, K achieving error ≤ δ with uniform total weight ≤ C_wt and cutoff K/a ≤ C_Ka (log(2/δ))^{1/β}."
+            }
+          },
+          "extent": "full"
+        },
+        "c009": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_A_blockEncoding": {
+              "coverage": "full",
+              "note": "Verifies exact O(1) oracle cost (1 query to H-oracle, 1 query to L-oracle) for building the block-encoding of A/(‖L‖+‖H‖)."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33": {
+              "coverage": "full",
+              "note": "Verifies explicit monomial degree, retained LCU normalization, amplitude-amplification call factor, and Eq. (D33) wave matrix-query budget."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance": {
+              "coverage": "full",
+              "note": "Verifies unamplified success probability exp(-Θ(n)) and exponential amplitude-amplification cost on the explicit 2×2 separation instance."
+            }
+          },
+          "extent": "full"
+        },
+        "c010": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_index_qubits_bound": {
+              "coverage": "full",
+              "note": "Proves the discrete qubit count bound for the Lemma 3 finite LCU index register."
+            },
+            "Qatlib.Papers.Cbmd26.Results.CBMD.theorem4_lcu_index_qubits_bound": {
+              "coverage": "full",
+              "note": "Proves explicit discrete qubit count `lcuIndexQubits (2K+1) = ⌈log₂(2K+1)⌉ ≤ 1 + log₂(13 + 3(α_A T + ℓ)ℓ)` for the Theorem 4 LCU index register."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Lemma 3 finite sample/mass budgets, Theorem 4–7 expected and per-path matrix- and input-oracle query budgets, Appendix B.4 discrete LCU index qubit count, Appendix C kernel truncation and total-weight budgets, and Appendix D.7 direct Taylor oracle, degree, and amplification resource budgets."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Lemma 1 asserts the matrix-valued residue theorem ∮_Γ F(z) dz = 2πi ∑_{s ∈ S} Res(F, s) on positively oriented piecewise C¹ Jordan contours, allowing higher-order poles and removable singularities."
+      },
+      "c002": {
+        "math": "Lemma 2 asserts absolute convergence of the real-pole series and the exact contour-series identity relating the dissipative time-ordered propagator U(-i) to real-pole and finite auxiliary-pole residues whenever ∫₀ᵀ ‖L(s)‖ ds ≤ 2πa."
+      },
+      "c003": {
+        "asymptotic": "Lemma 3 asserts sample count O(log(1/ε₁)[log(1/ε₁)+∫‖L‖]), max frequency O(log(1/ε₁)), and O(1) coefficient mass.",
+        "math": "Lemma 3 asserts a finite LCU of real-axis time-ordered unitaries approximating the dissipative propagator to operator error ≤ ε₁.",
+        "resource": "Lemma 3 specifies the explicit finite sample cardinality 2K+1, frequency cutoff, and total LCU 1-norm budget."
+      },
+      "c004": {
+        "asymptotic": "Theorem 4 asserts O(r(1+α_A T)log(2r/ε)) matrix queries (static), Õ(r(1+α_A T)log²(2r/ε)) matrix queries (time-dependent), and O(r) input-state calls.",
+        "circuit": "Theorem 4 constructs concrete unitary LCU, Hamiltonian simulation, time-grid Dyson, and amplitude-amplification circuits from the normalized block-encoding of A(t).",
+        "math": "Theorem 4 asserts normalized state preparation of dissipative first-order dynamics to vector error ε with constant heralded success.",
+        "resource": "Theorem 4 bounds expected and per-path matrix-oracle and input-state-oracle queries in terms of α_A, T, ε, and output-norm ratio r."
+      },
+      "c005": {
+        "asymptotic": "Theorem 5 asserts Õ(u_r κ[1 + t√(‖L‖ + u_r‖H‖/ε)]) matrix queries and O(u_r log(2 + ‖H‖t²)) input calls.",
+        "circuit": "Theorem 5 constructs concrete separate-H/L oracle circuits (and identity at t = 0) for wave dynamics.",
+        "math": "Theorem 5 asserts normalized preparation of cos(t√A)u₀ to vector error ε with constant heralded success (and exact identity at t = 0).",
+        "resource": "Theorem 5 bounds expected and per-path combined matrix queries and state-preparation calls."
+      },
+      "c006": {
+        "asymptotic": "Theorem 6 asserts Õ(u_r κ[1 + t√(‖L‖ + u_r‖H‖/ε)]) matrix queries and O(u_r log(2 + ‖H‖t²)) input calls.",
+        "circuit": "Theorem 6 constructs concrete separate-H/L oracle circuits (and identity at t = 0) for Bessel J₀ dynamics.",
+        "math": "Theorem 6 asserts normalized preparation of J₀(t√A)u₀ to vector error ε with constant heralded success (and exact identity at t = 0).",
+        "resource": "Theorem 6 bounds expected and per-path combined matrix queries and state-preparation calls."
+      },
+      "c007": {
+        "asymptotic": "Theorem 7 asserts Õ(u_r κ[1 + t^{3/2}√(‖L‖ + u_r‖H‖/ε)]) matrix queries and O(u_r log(2 + ‖H‖t³)) input calls.",
+        "circuit": "Theorem 7 constructs concrete separate-H/L oracle circuits (and identity at t = 0) for Airy dynamics.",
+        "math": "Theorem 7 asserts normalized preparation of [f(A^{1/3}t)/f(0)]u₀ to vector error ε with constant heralded success (and exact identity at t = 0).",
+        "resource": "Theorem 7 bounds expected and per-path combined matrix queries and state-preparation calls."
+      },
+      "c008": {
+        "asymptotic": "Appendix C proves cutoff scalings K/a = O(1/δ) (Cauchy), K/a = O_β(log^{1/β}(1/δ)) (sub-exponential), and K/a = O_c(log(1/δ)) (Gaussian) with O(1) total weight.",
+        "math": "Appendix C Eqs. (C1)–(C14) establish exact contour identities and error/weight bounds for the Cauchy (m=1, p₁=i), sub-exponential (0 < β < 1, principal branch cut along i[1,∞)), and Gaussian (c > 0, width g > 0) LCHS kernels.",
+        "resource": "Appendix C specifies explicit a, K, g parameter choices achieving operator error ≤ δ and bounds total LCU weight and cutoff K/a for all three kernels."
+      },
+      "c009": {
+        "asymptotic": "Appendix D.7 establishes monomial degree O(1 + τ√(‖L‖+‖H‖) + log(2 + 1/(εη))), wave query bound O((‖u₀‖/‖u(t)‖)cosh(t√(‖L‖+‖H‖))(1+t√(‖L‖+‖H‖)+log(2+‖u₀‖/(ε‖u(t)‖)))), and exp(Θ(n)) vs O(n) separation.",
+        "math": "Appendix D.7 Eqs. (D30)–(D33) prove the two-term block-encoding of A/(‖L‖+‖H‖), exact scalar absolute-coefficient sums cosh, I₀, ₀F₁(;2/3;·), geometric tail truncation ≤ εη/8, retained-sum lower bound ≥ (1-ε/8) full sum, and the explicit wave exponential-separation instance.",
+        "resource": "Appendix D.7 bounds oracle calls for the two-term LCU block-encoding, monomial degree, amplitude-amplification call factor, and unamplified success probability exp(-Θ(n)) on the explicit 2×2 instance."
+      },
+      "c010": {
+        "asymptotic": "Appendix B.4 asserts that the LCU index register uses O(log(2 + (α_A T + ℓ)ℓ)) qubits with ℓ = log(2r/ε).",
+        "resource": "Appendix B.4 bounds the discrete qubit count ⌈log₂(2K+1)⌉ of the LCU index register in terms of α_A T and ℓ = log(2r/ε)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified matrix-valued residue theorem on piecewise C¹ Jordan contours with higher-order poles and removable singularities (`matrix_residue_on_open`)."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified absolute convergence and exact auxiliary-pole contour-series identity from original piecewise-continuous inputs (`matrix_series_original_input`)."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified finite LCU operator error ≤ δ, unitarity of samples, O(1) weight mass, O(log(1/δ)) max frequency, and O(log(1/δ)[log(1/δ)+ρ]) sample count (`fast_lcu_original_input`)."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified static and time-dependent Theorem 4 circuits, heralded success ≥ 1/8, normalized output error, and explicit expected/per-path query budgets (`static_cbmd_paper_theorem4`, `dynamic_cbmd_paper_theorem4`)."
+      },
+      "c005": {
+        "errata": [],
+        "test": "Verified Theorem 5 wave propagator cos(t√A), separate H/L block-encoding circuits, zero-time identity (`secondOrder_zero_time_program`), and matrix/state query budgets (`theorem5_wave`, `secondOrder_paper_theorem`)."
+      },
+      "c006": {
+        "errata": [],
+        "test": "Verified Theorem 6 Bessel J₀(t√A) propagator, separate H/L block-encoding circuits, zero-time identity, and matrix/state query budgets (`theorem6_bessel`, `secondOrder_paper_theorem`)."
+      },
+      "c007": {
+        "errata": [],
+        "test": "Verified Theorem 7 Airy f(A^{1/3}t)/f(0) propagator with t^{3/2} scaling, separate H/L block-encoding circuits, zero-time identity, and matrix/state query budgets (`theorem7_airy`, `secondOrder_paper_theorem`)."
+      },
+      "c008": {
+        "errata": [],
+        "test": "Checked fixed v4 PDF pp. 25–28 Eqs. (C1)–(C14) verbatim (exact e^{2^β} prefactor in Eq. C4 and e^{c-c²g²} in Eqs. C11–C12); proved Cauchy (C1–C2), sub-exponential (C3–C6 via 3-rectangle slit contour), and Gaussian (C7–C14 via analytic-regulator rectangle residue theorem) identities, error/weight bounds, and parameter choices in Lean."
+      },
+      "c009": {
+        "errata": [],
+        "test": "Checked fixed v4 PDF pp. 34–35 Eqs. (D30)–(D33); proved two-term LCU block-encoding of A/(‖L‖+‖H‖), exact D30 series identities (cosh, I₀, ₀F₁(;2/3;·)), D31 tail bound via Stirling/factorial ratios, D32–D33 retained-sum/amplification/query bounds, and exact 2×2 exponential separation instance (‖u(1)‖/‖u₀‖ → 1, CBMD O(n) vs Taylor exp(Θ(n)))."
+      },
+      "c010": {
+        "errata": [],
+        "test": "Checked fixed v4 PDF pp. 24–25 Appendix B.4; proved explicit qubit count ⌈log₂(2K+1)⌉ ≤ 1 + log₂(13 + 3(α_A T + ℓ)ℓ) = O(log(2 + (α_A T + ℓ)ℓ)) for both Theorem 4 (`theorem4_lcu_index_qubits_bound`) and Lemma 3 (`fast_lcu_index_qubits_bound`)."
+      }
+    },
+    "contributions": {
+      "Appendix B.4, pp. 24–25, LCU index register space bound O(log(2 + (α_A T + ℓ)ℓ)) qubits": [
+        "c010"
+      ],
+      "Appendix C, Eqs. (C1)–(C14), connection to LCHS methods via Cauchy, sub-exponential (0 < β < 1), and Gaussian contour kernels": [
+        "c008"
+      ],
+      "Appendix D.7, Eqs. (D30)–(D33), cost of the direct Taylor–LCU baseline and explicit exponential separation instance": [
+        "c009"
+      ],
+      "Section 2, Lemma 1, matrix-valued residue theorem on piecewise C¹ Jordan contours": [
+        "c001"
+      ],
+      "Section 2, Lemma 2, dissipative propagator contour-series identity for arbitrary finite auxiliary pole sets": [
+        "c002"
+      ],
+      "Section 2, Lemma 3, finite high-order kernel LCU approximation with O(1) mass, O(log(1/ε₁)) frequency, and O(log(1/ε₁)[log(1/ε₁)+ρ]) samples": [
+        "c003"
+      ],
+      "Section 3, Theorem 4, static and time-dependent dissipative first-order quantum ODE simulation algorithms": [
+        "c004"
+      ],
+      "Section 4, Theorem 5, second-order damped wave equation cos(t√A)u₀ quantum algorithm": [
+        "c005"
+      ],
+      "Section 4, Theorem 6, singular Bessel equation J₀(t√A)u₀ quantum algorithm": [
+        "c006"
+      ],
+      "Section 4, Theorem 7, Airy-type equation f(A^{1/3}t)/f(0) u₀ quantum algorithm": [
+        "c007"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "b7ebabe617b953858757444dda544a0a66bfcbbe",
+  "paper_id": "Cbmd26",
+  "source_sha256": "1a073f1bc937a525295877457b42b2553ba2aa0048074c48a6a4541b202eb8cf"
+}

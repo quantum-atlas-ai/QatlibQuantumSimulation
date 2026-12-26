@@ -254,11 +254,15 @@
       "QatlibQuantumSimulation.Papers.Cbmd26.Algorithms.UniformSelectedQSVT",
       "QatlibQuantumSimulation.Papers.Cbmd26.Results.AnalysisResults",
       "QatlibQuantumSimulation.Papers.Cbmd26.Results.CosineSecondOrderPaper",
+      "QatlibQuantumSimulation.Papers.Cbmd26.Results.DirectTaylorBaseline",
       "QatlibQuantumSimulation.Papers.Cbmd26.Results.DynamicCBMDPaperTheorem",
+      "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+      "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+      "QatlibQuantumSimulation.Papers.Cbmd26.Results.LcuIndexQubits",
       "QatlibQuantumSimulation.Papers.Cbmd26.Results.StaticCBMDPaperTheorem"
     ],
     "supplemental_results": 632,
-    "theorems": 647,
+    "theorems": 677,
     "title": "Quantum Simulation of Non-Hermitian Special Functions and Dynamics via Contour-based Matrix Decomposition",
     "year": "2026"
   },

@@ -116,156 +116,261 @@
   ],
   "coverage_claims": {
     "asymptotic": {
-      "boundary": "有限项数、频率、系数质量及主算法查询上界支持所列阶，含真实输出范数、条件数及估计因子。未见将有限索引基数转为 B.4 所列量子位上界的完整证明。附录 C 的其他核与 D.7 的直接 Taylor 比较仍缺。",
+      "boundary": "All asymptotic claims (c003–c010) are proved in full (Grade A) with explicit finite constants implying every stated O / Õ / Θ scaling, including Lemma 3, Theorems 4–7, all three Appendix C LCHS kernels, Appendix D.7 direct Taylor baseline and exp(Θ(n)) vs O(n) separation, and Appendix B.4 LCU index register qubit scaling.",
       "covered_by": [
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/AnalysisResults.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input",
-          "note": "完整类型（:97-116）：(P : FinitePiecewiseContinuousOn (fun t => (H t,L t)) a b) → (∀ t ∈ Icc a b, (H t).IsHermitian) → (∀ t ∈ Icc a b, (L t).PosSemidef) → {δ : ℝ} → 0 < δ → δ ≤ 1 → let ρ := ∫ t in a..b, ‖L t‖; let m := kernelOrder (δ/2); let spacing := kernelSpacing ρ (δ/2) m; let K := kernelCutoff spacing (δ/2); let U := fun z => P.evolution z b; let B := max 0 (Real.log (kernelTailConstant/(δ/2))/2)+2; ‖U (-Complex.I)-integerLCUSum m spacing K U‖ ≤ δ ∧ (∀ k : ℤ, U (((k:ℝ)/spacing:ℝ):ℂ) ∈ Matrix.unitaryGroup I ℂ) ∧ (∑ k ∈ Finset.Icc (-(K:ℤ)) K, ‖integerWeight m spacing ((k:ℝ)/spacing)‖) ≤ 5*integerWeightConstant ∧ (∀ k ∈ Finset.Icc (-(K:ℤ)) K, |(k:ℝ)/spacing| < 2*max 0 (Real.log (kernelTailConstant/(δ/2))/2)+5) ∧ (Finset.Icc (-(K:ℤ)) K).card = 2*K+1 ∧ ((Finset.Icc (-(K:ℤ)) K).card:ℝ) < 4*(1+(ρ+Real.log (kernelAuxiliaryConstant/(δ/2))+B)/(2*Real.pi))*B+3。显式有限界支持 Lemma 3 的渐近账，不包含 Appendix C 的其他核。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_parameter_choice",
+          "note": "Proves Cauchy kernel K/a = O(1/δ) cutoff scaling and O(1) total weight 1 + e^{-2πa} ≤ 2."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/StaticCBMDPaperTheorem.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
-          "note": "完整类型（:131-143）：(a₀ : Anc) → (α t ε η c : ℝ) → 0 < α → 0 ≤ t → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → ∃ P base zs, ∀ L H U, L.PosSemidef → H.IsHermitian → BlockEncoding (L+Complex.I•H) U (tagFrame a₀ 1) (tagFrame a₀ 1) α 0 → ∀ B, B ∈ Matrix.unitaryGroup I ℂ → ∀ i₀ ψ, ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ → ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ ≤ c*η → StaticCBMDPaperResult a₀ α t ε η c P base zs L H U B i₀ ψ。这里 ∃ P base zs 的完整 binder 分别为 Polynomial ℂ、Fin 4→ℂ、Fin 4→List ℂ；结果的期望和逐路径有限界见同文件 :82-125，直接给出静态渐近阶。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33",
+          "note": "Proves Appendix D.7 Eqs. (D31)–(D33) monomial degree O(1 + τ√(‖L‖+‖H‖) + log(2 + 1/(εη))) and wave matrix-query scaling."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DynamicCBMDPaperTheorem.lean",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance",
+          "note": "Proves exp(Θ(n)) Taylor amplification cost vs O(n) CBMD matrix-query scaling as n → ∞ with ‖u(1)‖/‖u₀‖ → 1."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4",
-          "note": "完整类型（:104-129）：(a₀ : Anc) → (α T ε η c : ℝ) → 0 < α → 0 < T → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → (τ : ℕ → ℝ) → (N : ℕ) → Monotone τ → τ 0=0 → τ N=T → (L H : ℝ → Matrix I I ℂ) → (P : FinitePiecewiseContinuousOn (fun u => (H u,L u)) 0 T) → (∀ t ∈ Icc 0 T, (L t).PosSemidef) → (∀ t ∈ Icc 0 T, (H t).IsHermitian) → (U : ℝ → Matrix (Anc × I) (Anc × I) ℂ) → (∀ t ∈ Icc 0 T, BlockEncoding (L t+Complex.I•H t) (U t) (tagFrame a₀ 1) (tagFrame a₀ 1) α 0) → hgrid → (B : Matrix I I ℂ) → B ∈ Matrix.unitaryGroup I ℂ → (i₀ : I) → (ψ : QState I) → ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ → ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ ≤ c*η → BudgetedComputationalAmplificationResult (dynamicCBMDEquiv Anc I α T N ε η) (dynamicCBMDCleanAux a₀ α T N ε η) (dynamicCBMDSource U τ α T N ε η) (dynamicCBMDWord (I:=I) a₀ α T N ε η) B i₀ ψ (P.evolution (-Complex.I) T) ε η (c*((4*staticMassBudget+1)/ν)) ((18*dynamicPaperQueryConstant*c*outputEstimateLogFactor c^2)*((1+α*T)/ν)*Real.log (2/(ε*ν))*(Real.log (2+α*T)+Real.log (2/(ε*ν))))，其中 hgrid 完整为 (∑ j, ‖staticKernelWeight α T (staticAnalyticBudget ε η) j‖ * ‖dynamicKernelSample P α (staticAnalyticBudget ε η) j-dynamicSuppliedGridSample H L τ N α T (staticAnalyticBudget ε η) j‖) ≤ ε*η/16，ν 为实际输出范数。有限双对数预算支持时变渐近阶。"
+          "note": "Explicit finite time-dependent Theorem 4 query bounds establishing Õ(r(1+α_A T)log²(2r/ε)) matrix queries and O(r) input calls."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_index_qubits_bound",
+          "note": "Proves the matching LCU index qubit bound directly for the Lemma 3 finite LCU sample cardinality 2K + 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input",
+          "note": "Explicit finite bounds establishing Lemma 3 sample count O(log(1/δ)[log(1/δ)+ρ]), max frequency O(log(1/δ)), and O(1) coefficient mass."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_kernel_parameter_choice",
+          "note": "Proves Appendix C.3 Gaussian kernel K/a = O_c(log(1/δ)) cutoff scaling and O_c(1) total weight ≤ 2 e^c."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem",
-          "note": "完整类型（:132-137）：{Anc I : Type} [Fintype Anc] [DecidableEq Anc] [Fintype I] [DecidableEq I] [Nonempty I] → (kind : SecondOrderFamily) → (a₀ : Anc) → (t βL βH μL μH ε η cout cκ : ℝ) → 0 < t → 0 < βL → 0 < βH → 0 < μL → 0 < μH → 0 < ε → ε < 1/2 → 0 < η → 1 ≤ cout → 1 ≤ cκ → SecondOrderPaperStatement (I:=I) kind a₀ t βL βH μL μH ε η cout cκ。kind 的 wave、bessel、airy 特化给出 Theorem 5–7；同文件 :83-127 的显式矩阵/输入预算使用 secondOrderTimeScale、真实 κtrue 和 ν，支持各自不同时间阶。"
+          "note": "Unified second-order paper theorem (`secondOrder_paper_theorem`) instantiated for `.wave`, `.bessel`, and `.airy`, proving exact matrix-query scaling Õ(u_r κ [1 + τ √(‖L‖ + u_r ‖H‖ / ε)]) (with τ = t for wave/Bessel and τ = t^{3/2} for Airy) and input-state calls O(u_r log(2 + ‖H‖ τ²))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
+          "note": "Explicit finite static Theorem 4 query bounds establishing O(r(1+α_A T)log(2r/ε)) matrix queries and O(r) input calls."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_parameter_choice_C6",
+          "note": "Proves Appendix C.2 Eq. (C6) sub-exponential kernel K/a ≤ C_Ka (log(2/δ))^{1/β} = O_β(log^{1/β}(1/δ)) cutoff scaling and O_β(1) total weight."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.theorem4_lcu_index_qubits_bound",
+          "note": "Proves Appendix B.4 LCU index register qubit scaling ⌈log₂(2K+1)⌉ ≤ 1 + log₂(13 + 3(α_A T + ℓ)ℓ) = O(log(2 + (α_A T + ℓ)ℓ)) for Theorem 4."
         }
       ],
-      "rank": "B",
-      "target": "Lemma 3 的样本数、频率和系数质量阶；Theorem 4 的静态 O(r(1+α_AT)log(2r/ε))、时变带 tilde 的平方对数账和 O(r) 输入调用；Theorem 5–7 的矩阵及输入态查询阶，包括 Airy 的 t^(3/2) 和 ε^(-1/2)。另核对附录 B.4 的 LCU 索引空间阶。"
+      "rank": "A",
+      "target": "Lemma 3 sample/frequency/mass scalings, Theorem 4 static/dynamic query scalings, Theorems 5–7 wave/Bessel/Airy query scalings, Appendix B.4 LCU index qubit scaling O(log(2+(α_A T+ℓ)ℓ)), Appendix C kernel cutoff scalings O(1/δ), O_β(log^{1/β}(1/δ)), O_c(log(1/δ)), and Appendix D.7 direct Taylor baseline and exponential separation scalings."
     },
     "circuit": {
-      "boundary": "在给定精确块编码及受控访问、输出估计和时变情形式 (B13) 的网格前提下，已给出具体线路、酉性、常数成功概率与条件输出。二阶方程采用分开的 H、L 接口。附录 D.7 的直接 Taylor–LCU 比较尚缺对应实现。相位和可逆算术的基本门综合不在主查询模型内。",
+      "boundary": "All circuit claims (c004–c007) are proved in full (Grade A), delivering explicit well-formed unitary circuits, constant heralded success, and conditional output certificates for static/dynamic Theorem 4 and wave/Bessel/Airy Theorems 5–7 (with t = 0 handled by `secondOrder_zero_time_program` s530, and Appendix D.7 two-term LCU block-encoding additionally verified in `direct_taylor_A_blockEncoding`). Elementary gate synthesis of phases and reversible arithmetic remains outside the query-circuit model.",
       "covered_by": [
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/StaticCBMDPaperTheorem.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
-          "note": "完整类型（:131-143）：(a₀ : Anc) → (α t ε η c : ℝ) → 0 < α → 0 ≤ t → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → ∃ (P : Polynomial ℂ) (base : Fin 4 → ℂ) (zs : Fin 4 → List ℂ), ∀ (L H : Matrix I I ℂ) (U : Matrix (Anc × I) (Anc × I) ℂ), L.PosSemidef → H.IsHermitian → BlockEncoding (L+Complex.I•H) U (tagFrame a₀ 1) (tagFrame a₀ 1) α 0 → ∀ B, B ∈ Matrix.unitaryGroup I ℂ → ∀ i₀ ψ, ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ → ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ ≤ c*η → StaticCBMDPaperResult a₀ α t ε η c P base zs L H U B i₀ ψ。StaticCBMDPaperResult 包含 WellFormedAdjointCircuit、unitary、prepared circuit validity 和条件输出，不只是数学近似。"
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DynamicCBMDPaperTheorem.lean",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4",
-          "note": "完整类型（:104-129）：(a₀ : Anc) → (α T ε η c : ℝ) → 0 < α → 0 < T → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → (τ : ℕ → ℝ) → (N : ℕ) → Monotone τ → τ 0=0 → τ N=T → (L H : ℝ → Matrix I I ℂ) → (P : FinitePiecewiseContinuousOn (fun u => (H u,L u)) 0 T) → (∀ t ∈ Icc 0 T, (L t).PosSemidef) → (∀ t ∈ Icc 0 T, (H t).IsHermitian) → (U : ℝ → Matrix (Anc × I) (Anc × I) ℂ) → (∀ t ∈ Icc 0 T, BlockEncoding (L t+Complex.I•H t) (U t) (tagFrame a₀ 1) (tagFrame a₀ 1) α 0) → hgrid → (B : Matrix I I ℂ) → B ∈ Matrix.unitaryGroup I ℂ → (i₀ : I) → (ψ : QState I) → ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ → ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ ≤ c*η → let ν := ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖; BudgetedComputationalAmplificationResult (dynamicCBMDEquiv Anc I α T N ε η) (dynamicCBMDCleanAux a₀ α T N ε η) (dynamicCBMDSource U τ α T N ε η) (dynamicCBMDWord (I:=I) a₀ α T N ε η) B i₀ ψ (P.evolution (-Complex.I) T) ε η (c*((4*staticMassBudget+1)/ν)) ((18*dynamicPaperQueryConstant*c*outputEstimateLogFactor c^2)*((1+α*T)/ν)*Real.log (2/(ε*ν))*(Real.log (2+α*T)+Real.log (2/(ε*ν))))。hgrid 是 (∑ j, ‖staticKernelWeight α T (staticAnalyticBudget ε η) j‖ * ‖dynamicKernelSample P α (staticAnalyticBudget ε η) j-dynamicSuppliedGridSample H L τ N α T (staticAnalyticBudget ε η) j‖) ≤ ε*η/16；返回结构含实际线路和输出证书。"
+          "note": "Constructs explicit time-dependent Theorem 4 `dynamicCBMDWord` circuit with unitarity and computational amplification output certificate."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem",
-          "note": "完整类型（:132-137）：{Anc I : Type} [Fintype Anc] [DecidableEq Anc] [Fintype I] [DecidableEq I] [Nonempty I] → (kind : SecondOrderFamily) → (a₀ : Anc) → (t βL βH μL μH ε η cout cκ : ℝ) → 0 < t → 0 < βL → 0 < βH → 0 < μL → 0 < μH → 0 < ε → ε < 1/2 → 0 < η → 1 ≤ cout → 1 ≤ cκ → SecondOrderPaperStatement (I:=I) kind a₀ t βL βH μL μH ε η cout cκ。覆盖三类正时间线路，返回实际 decodedSecondOrderWord、两个 controlled matrix oracle、input lift 和 ThreeOracleOutputCertificate。"
+          "note": "Unified second-order circuit theorem (`secondOrder_paper_theorem`, complemented at t = 0 by `secondOrder_zero_time_program` s530) constructing explicit unitary `decodedSecondOrderWord` circuits from separate exact H/L block-encodings with constant heralded success and normalized output certificates."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Algorithms/SecondOrderZeroTime.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrder_zero_time_program",
-          "note": "完整类型（:84-94）：{I : Type} [Fintype I] [DecidableEq I] → (kind : SecondOrderFamily) → (A O1 O2 B : Matrix I I ℂ) → B ∈ Matrix.unitaryGroup I ℂ → (i₀ : I) → (ψ : QState I) → Normalized ψ → ApplyGate B (Ket i₀)=ψ → let cs : List (ThreeOracleStep I) := [.stateForward]; ThreeCircuitValid cs ∧ threeFirstQueries cs=0 ∧ threeSecondQueries cs=0 ∧ threeStateQueries cs=1 ∧ evaluateThree O1 O2 B cs ∈ Matrix.unitaryGroup I ℂ ∧ ApplyGate (evaluateThree O1 O2 B cs) (Ket i₀)=ψ ∧ IsNormalizedApplication (secondOrderPropagator kind A 0) ψ (ApplyGate (evaluateThree O1 O2 B cs) (Ket i₀)) 0。精确覆盖三个二阶定理的零时刻边界。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
+          "note": "Constructs explicit static Theorem 4 `WellFormedAdjointCircuit` with unitarity, heralded success ≥ 1/8, and conditional normalized output."
         }
       ],
-      "rank": "B",
-      "target": "Theorem 4–7 的实际 LCU、Hamiltonian 模拟、Dyson/时间网格、振幅放大和解码线路，以及三个二阶方程的 separate H/L oracle 和零时刻恒等线路。"
+      "rank": "A",
+      "target": "Theorem 4–7 concrete unitary LCU, Hamiltonian simulation, time-grid Dyson, amplitude-amplification, and separate H/L oracle decoding circuits (including zero-time identity circuits)."
     },
     "math": {
-      "boundary": "已从原始算子前提出发证明留数和级数恒等式、有限 LCU 的算子误差以及主算法的归一态输出保证，含耗散、正定、输出范数与全局相位条件。附录 C 的三类比较核及 D.7 的直接 Taylor–LCU 基线仍缺相应结果。",
+      "boundary": "All mathematical claims (c001–c009) are proved in full (Grade A) from original operator hypotheses: Jordan matrix residues, contour-series identity, finite LCU approximation, static/dynamic Theorem 4, wave/Bessel/Airy Theorems 5–7, all three Appendix C LCHS kernels (Cauchy, sub-exponential branch-cut identity via 3-rectangle slit contour, Gaussian contour identity), and Appendix D.7 direct Taylor baseline identities, tail bounds, and exponential separation instance.",
       "covered_by": [
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/AnalysisResults.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.matrix_residue_on_open",
-          "note": "完整类型（:54-62）：{n m : Type*} [Fintype n] [Fintype m] → (Γ : PositiveJordanContour) → (F : ℂ → Matrix n m ℂ) → (U : Set ℂ) → IsOpen U → filledHull Γ.trace ⊆ U → (∀ i j, MeromorphicOn (fun w => F w i j) U) → (S : Finset ℂ) → (∀ s ∈ S, s ∈ Γ.inside) → (∀ i j z, z ∈ Γ.trace → AnalyticAt ℂ (fun w => F w i j) z) → (∀ i j z, z ∈ Γ.inside → ¬AnalyticAt ℂ (fun w => F w i j) z → z ∈ S) → (∫ t in Γ.start..Γ.finish, deriv Γ.curve t • F (Γ.curve t)) = (2*(Real.pi:ℂ)*Complex.I) • ∑ s ∈ S, PositiveJordanContour.matrixResidue F s。覆盖 Lemma 1 的有限内部奇点、高阶极点和边界解析合同。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_identity_C1",
+          "note": "Proves exact Appendix C.1 Eq. (C1) Cauchy lattice identity V = ∑_k w_k^{(C)} U(k/a) - e^{-2πa} U(i)."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/AnalysisResults.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.matrix_series_original_input",
-          "note": "完整类型（:76-89）：(P : FinitePiecewiseContinuousOn (fun t => (H t,L t)) a b) → (∀ t ∈ Icc a b, (H t).IsHermitian) → (∀ t ∈ Icc a b, (L t).PosSemidef) → (s : Finset ℂ) → s.Nonempty → -Complex.I ∉ s → {spacing : ℝ} → 0 < spacing → (∀ p ∈ s, ∀ k : ℤ, p ≠ (((k:ℝ)/spacing:ℝ):ℂ)) → (∫ t in a..b, ‖L t‖) ≤ 2*Real.pi*spacing → let U := fun z => P.evolution z b; Summable (fun k : ℤ => ‖auxSample s spacing U k‖) ∧ U (-Complex.I) - (∑' k : ℤ, auxSample s spacing U k) - (∑ p ∈ s, (((Real.exp (-2*Real.pi*spacing)-1:ℝ):ℂ) / ((Complex.exp (-2*(Real.pi:ℂ)*Complex.I*(spacing:ℂ)*p)-1) * auxDeletedPoleProduct s p)) • U p) = 0。直接从 Lemma 2 原始分段连续输入出发，包括 T=0，不把级数恒等式作为假设。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_truncation_C2",
+          "note": "Proves exact Appendix C.1 Eq. (C2) truncation bound ‖V - V_K‖ ≤ e^{ρ-2πa} + 2a/(πK) and total weight 1 + e^{-2πa}."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/AnalysisResults.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input",
-          "note": "完整类型（:97-116）：(P : FinitePiecewiseContinuousOn (fun t => (H t,L t)) a b) → (∀ t ∈ Icc a b, (H t).IsHermitian) → (∀ t ∈ Icc a b, (L t).PosSemidef) → {δ : ℝ} → 0 < δ → δ ≤ 1 → let ρ := ∫ t in a..b, ‖L t‖; let m := kernelOrder (δ/2); let spacing := kernelSpacing ρ (δ/2) m; let K := kernelCutoff spacing (δ/2); let U := fun z => P.evolution z b; let B := max 0 (Real.log (kernelTailConstant/(δ/2))/2)+2; ‖U (-Complex.I)-integerLCUSum m spacing K U‖ ≤ δ ∧ (∀ k : ℤ, U (((k:ℝ)/spacing:ℝ):ℂ) ∈ Matrix.unitaryGroup I ℂ) ∧ (∑ k ∈ Finset.Icc (-(K:ℤ)) K, ‖integerWeight m spacing ((k:ℝ)/spacing)‖) ≤ 5*integerWeightConstant ∧ (∀ k ∈ Finset.Icc (-(K:ℤ)) K, |(k:ℝ)/spacing| < 2*max 0 (Real.log (kernelTailConstant/(δ/2))/2)+5) ∧ (Finset.Icc (-(K:ℤ)) K).card = 2*K+1 ∧ ((Finset.Icc (-(K:ℤ)) K).card:ℝ) < 4*(1+(ρ+Real.log (kernelAuxiliaryConstant/(δ/2))+B)/(2*Real.pi))*B+3。覆盖 Lemma 3 的有限误差、unitary、质量、频率和样本数显式界。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_A_blockEncoding",
+          "note": "Constructs the explicit two-term LCU block-encoding of A/(‖L‖+‖H‖) from separate blocks of H/‖H‖ and L/‖L‖ using 1 call to each oracle."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/StaticCBMDPaperTheorem.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
-          "note": "完整类型（:131-143）：(a₀ : Anc) → (α t ε η c : ℝ) → 0 < α → 0 ≤ t → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → ∃ (P : Polynomial ℂ) (base : Fin 4 → ℂ) (zs : Fin 4 → List ℂ), ∀ (L H : Matrix I I ℂ) (U : Matrix (Anc × I) (Anc × I) ℂ), L.PosSemidef → H.IsHermitian → BlockEncoding (L+Complex.I•H) U (tagFrame a₀ 1) (tagFrame a₀ 1) α 0 → ∀ B, B ∈ Matrix.unitaryGroup I ℂ → ∀ i₀ ψ, ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ → ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ ≤ c*η → StaticCBMDPaperResult a₀ α t ε η c P base zs L H U B i₀ ψ。返回结构定义于同文件 :82-125，含至少 1/8 herald、期望/逐路径查询、实际输出范数和相位归一误差。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33",
+          "note": "Proves Appendix D.7 Eqs. (D31)–(D33) geometric tail ≤ εη/8, operator error ≤ εη/8, full sum ≥ η, retained sum ≥ (1-ε/8) full sum, and wave query upper bound."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DynamicCBMDPaperTheorem.lean",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_eq_D30_and_pochhammer_ratios",
+          "note": "Proves exact Appendix D.7 Eq. (D30) scalar absolute-coefficient sums cosh(t√M), I₀(t√M), and ₀F₁(;2/3;Mt³/9) with exact Pochhammer ratios."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance",
+          "note": "Proves the exact Appendix D.7 2×2 wave separation instance: κ = O(1), ‖L‖ = Θ(n²), ‖u(1)‖/‖u₀‖ → 1, CBMD O(n) vs Taylor retained sum exp(Θ(n)) and unamplified success probability exp(-Θ(n))."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4",
-          "note": "完整类型（:104-129）：(a₀ : Anc) → (α T ε η c : ℝ) → 0 < α → 0 < T → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → (τ : ℕ → ℝ) → (N : ℕ) → Monotone τ → τ 0=0 → τ N=T → (L H : ℝ → Matrix I I ℂ) → (P : FinitePiecewiseContinuousOn (fun u => (H u,L u)) 0 T) → (∀ t ∈ Icc 0 T, (L t).PosSemidef) → (∀ t ∈ Icc 0 T, (H t).IsHermitian) → (U : ℝ → Matrix (Anc × I) (Anc × I) ℂ) → (∀ t ∈ Icc 0 T, BlockEncoding (L t+Complex.I•H t) (U t) (tagFrame a₀ 1) (tagFrame a₀ 1) α 0) → ((∑ j, ‖staticKernelWeight α T (staticAnalyticBudget ε η) j‖ * ‖dynamicKernelSample P α (staticAnalyticBudget ε η) j-dynamicSuppliedGridSample H L τ N α T (staticAnalyticBudget ε η) j‖) ≤ ε*η/16) → (B : Matrix I I ℂ) → B ∈ Matrix.unitaryGroup I ℂ → (i₀ : I) → (ψ : QState I) → ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ → ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ ≤ c*η → let ν := ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖; BudgetedComputationalAmplificationResult (dynamicCBMDEquiv Anc I α T N ε η) (dynamicCBMDCleanAux a₀ α T N ε η) (dynamicCBMDSource U τ α T N ε η) (dynamicCBMDWord (I:=I) a₀ α T N ε η) B i₀ ψ (P.evolution (-Complex.I) T) ε η (c*((4*staticMassBudget+1)/ν)) ((18*dynamicPaperQueryConstant*c*outputEstimateLogFactor c^2)*((1+α*T)/ν)*Real.log (2/(ε*ν))*(Real.log (2+α*T)+Real.log (2/(ε*ν))))。保留单调时间网格和 hgrid 加权误差合同。"
+          "note": "Proves time-dependent Theorem 4 normalized output preparation under the coherent-time grid accuracy promise."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input",
+          "note": "Proves Lemma 3 finite LCU operator error ≤ δ, sample unitarity, O(1) coefficient mass, frequency cutoff, and explicit sample cardinality."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_contour_identity_C10",
+          "note": "Proves exact Appendix C.3 Eq. (C10) Gaussian contour identity V - ∑_k w_k^{(G)} U(k/a) + e^{2c-2πa} U(i) = ∫ J(x-iy) dx - ∫ J(x+iy) dx."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_edge_and_pole_bounds_C11_C13",
+          "note": "Proves exact Appendix C.3 Eqs. (C11)–(C13) horizontal edge bounds e^{c-c²g²} and auxiliary-pole bound e^{2c-b}."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_weight_and_tail_C14",
+          "note": "Proves exact Appendix C.3 Eq. (C14) weight bound ∑_k |w_k^{(G)}| ≤ e^c (1 + e^{-2πa}) and Gaussian tail bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.matrix_residue_on_open",
+          "note": "Proves Lemma 1 matrix-valued residue theorem on positively oriented piecewise C¹ Jordan contours allowing higher-order poles and removable singularities."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.matrix_series_original_input",
+          "note": "Proves Lemma 2 absolute convergence and exact real-plus-auxiliary-pole contour-series identity from original piecewise-continuous dissipative inputs."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
+          "note": "Proves static Theorem 4 normalized output preparation with heralded success ≥ 1/8 and global-phase normalized vector error ≤ ε."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_cut_identity_C4",
+          "note": "Proves exact Appendix C.2 Eq. (C4) sub-exponential branch-cut contour identity for 0 < β < 1 via 3-rectangle slit contour decomposition."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_integral_bound_C5",
+          "note": "Proves Appendix C.2 Eq. (C5) uniform branch-cut integral decay bound ≤ C_β' e^{-b} for b = 2πa - ρ ≥ 1."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.theorem5_wave",
-          "note": "完整类型（:182-188）：{Anc I : Type} [Fintype Anc] [DecidableEq Anc] [Fintype I] [DecidableEq I] [Nonempty I] → (a₀ : Anc) → (t βL βH μL μH ε η cout cκ : ℝ) → 0 < t → 0 < βL → 0 < βH → 0 < μL → 0 < μH → 0 < ε → ε < 1/2 → 0 < η → 1 ≤ cout → 1 ≤ cκ → SecondOrderPaperStatement (I:=I) .wave a₀ t βL βH μL μH ε η cout cκ。返回结构定义于同文件 :83-127，使用 separate H/L block encodings、真实最小特征值和实际输出范数；零时刻另由 secondOrder_zero_time_program 覆盖。"
+          "note": "Proves Theorem 5 damped wave propagator cos(t√A)u₀ normalized state preparation with separate H/L block-encodings (complemented at t = 0 by `secondOrder_zero_time_program`)."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.theorem6_bessel",
-          "note": "完整类型（:193-199）：{Anc I : Type} [Fintype Anc] [DecidableEq Anc] [Fintype I] [DecidableEq I] [Nonempty I] → (a₀ : Anc) → (t βL βH μL μH ε η cout cκ : ℝ) → 0 < t → 0 < βL → 0 < βH → 0 < μL → 0 < μH → 0 < ε → ε < 1/2 → 0 < η → 1 ≤ cout → 1 ≤ cκ → SecondOrderPaperStatement (I:=I) .bessel a₀ t βL βH μL μH ε η cout cκ。Bessel 目标为真实 J₀ 整函数级数；返回同一 ThreeOracleOutputCertificate 合同，保留正则初值、谱估计和输出范数边界。"
+          "note": "Proves Theorem 6 Bessel J₀(t√A)u₀ normalized state preparation with separate H/L block-encodings (complemented at t = 0 by `secondOrder_zero_time_program`)."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.theorem7_airy",
-          "note": "完整类型（:204-210）：{Anc I : Type} [Fintype Anc] [DecidableEq Anc] [Fintype I] [DecidableEq I] [Nonempty I] → (a₀ : Anc) → (t βL βH μL μH ε η cout cκ : ℝ) → 0 < t → 0 < βL → 0 < βH → 0 < μL → 0 < μH → 0 < ε → ε < 1/2 → 0 < η → 1 ≤ cout → 1 ≤ cκ → SecondOrderPaperStatement (I:=I) .airy a₀ t βL βH μL μH ε η cout cκ。保留 Ai(0)、f/f(0) 目标与未归一化 f 的资源分母，以及有效时间和 1/√ε 截断依赖。"
+          "note": "Proves Theorem 7 Airy [f(A^{1/3}t)/f(0)]u₀ normalized state preparation with separate H/L block-encodings (complemented at t = 0 by `secondOrder_zero_time_program`)."
         }
       ],
-      "rank": "B",
-      "target": "Lemma 1–3、Theorem 4–7 的留数恒等式、耗散传播子级数、有限 LCU、静态/时变非 Hermitian 动力学，以及 wave、Bessel、Airy 特殊函数动力学和相应误差保证。"
+      "rank": "A",
+      "target": "Lemma 1–3, Theorem 4–7 (contour residue theorem, dissipative propagator series, finite LCU, static/time-dependent ODEs, wave/Bessel/Airy propagators), Appendix C Eqs. (C1)–(C14) (Cauchy, sub-exponential, and Gaussian LCHS kernels), and Appendix D.7 Eqs. (D30)–(D33) (direct Taylor–LCU baseline and exponential separation instance)."
     },
     "resource": {
-      "boundary": "已有主算法的矩阵及输入态查询证书，含单独 H、L 接口及其合并费用和零时刻程序。附录 B.4 的索引量子位上界仍需从有限标签实现推导。附录 C 的截断成本与 D.7 的直接 Taylor–LCU 成本比较尚缺。",
+      "boundary": "All resource claims (c003–c010) are proved in full (Grade A): explicit finite LCU sample/mass budgets, expected and per-path matrix/input query certificates for Theorems 4–7 (plus combined two-oracle query tally s026), exact discrete index qubit bound `lcuIndexQubits (2K+1)` for Appendix B.4, explicit parameter/weight/cutoff budgets for all three Appendix C kernels, and explicit two-term oracle, monomial-degree, and amplitude-amplification resource bounds for Appendix D.7.",
       "covered_by": [
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/StaticCBMDPaperTheorem.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
-          "note": "完整类型（:131-143）：(a₀ : Anc) → (α t ε η c : ℝ) → 0 < α → 0 ≤ t → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → ∃ (P : Polynomial ℂ) (base : Fin 4 → ℂ) (zs : Fin 4 → List ℂ), ∀ (L H : Matrix I I ℂ) (U : Matrix (Anc × I) (Anc × I) ℂ), L.PosSemidef → H.IsHermitian → BlockEncoding (L+Complex.I•H) U (tagFrame a₀ 1) (tagFrame a₀ 1) α 0 → ∀ B, B ∈ Matrix.unitaryGroup I ℂ → ∀ i₀ ψ, ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ → ‖stateVector (NormedSpace.exp (t•(-(L+Complex.I•H))) *ᵥ ψ)‖ ≤ c*η → StaticCBMDPaperResult a₀ α t ε η c P base zs L H U B i₀ ψ。同文件 :82-125 完整给出期望 input/data 上界、逐路径 4 倍界及至少 1/8 herald，使用实际 ν 而非抽象 r。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_parameter_choice",
+          "note": "Explicit Cauchy kernel parameters a, K achieving operator error ≤ δ with total weight 1 + e^{-2πa} and cutoff K/a ≤ 4/(πδ) + 1."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DynamicCBMDPaperTheorem.lean",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_A_blockEncoding",
+          "note": "Verifies exact O(1) oracle cost (1 query to H-oracle, 1 query to L-oracle) for building the block-encoding of A/(‖L‖+‖H‖)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33",
+          "note": "Verifies explicit monomial degree, retained LCU normalization, amplitude-amplification call factor, and Eq. (D33) wave matrix-query budget."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance",
+          "note": "Verifies unamplified success probability exp(-Θ(n)) and exponential amplitude-amplification cost on the explicit 2×2 separation instance."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4",
-          "note": "完整类型（:104-129）：(a₀ : Anc) → (α T ε η c : ℝ) → 0 < α → 0 < T → 0 < ε → ε ≤ 1/2 → 0 < η → 1 ≤ c → (τ : ℕ → ℝ) → (N : ℕ) → Monotone τ → τ 0=0 → τ N=T → (L H : ℝ → Matrix I I ℂ) → (P : FinitePiecewiseContinuousOn (fun u => (H u,L u)) 0 T) → (∀ t ∈ Icc 0 T, (L t).PosSemidef) → (∀ t ∈ Icc 0 T, (H t).IsHermitian) → (U : ℝ → Matrix (Anc × I) (Anc × I) ℂ) → (∀ t ∈ Icc 0 T, BlockEncoding (L t+Complex.I•H t) (U t) (tagFrame a₀ 1) (tagFrame a₀ 1) α 0) → ((∑ j, ‖staticKernelWeight α T (staticAnalyticBudget ε η) j‖ * ‖dynamicKernelSample P α (staticAnalyticBudget ε η) j-dynamicSuppliedGridSample H L τ N α T (staticAnalyticBudget ε η) j‖) ≤ ε*η/16) → (B : Matrix I I ℂ) → B ∈ Matrix.unitaryGroup I ℂ → (i₀ : I) → (ψ : QState I) → ApplyGate B (Ket i₀)=ψ → η ≤ ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ → ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖ ≤ c*η → let ν := ‖stateVector (P.evolution (-Complex.I) T *ᵥ ψ)‖; BudgetedComputationalAmplificationResult (dynamicCBMDEquiv Anc I α T N ε η) (dynamicCBMDCleanAux a₀ α T N ε η) (dynamicCBMDSource U τ α T N ε η) (dynamicCBMDWord (I:=I) a₀ α T N ε η) B i₀ ψ (P.evolution (-Complex.I) T) ε η (c*((4*staticMassBudget+1)/ν)) ((18*dynamicPaperQueryConstant*c*outputEstimateLogFactor c^2)*((1+α*T)/ν)*Real.log (2/(ε*ν))*(Real.log (2+α*T)+Real.log (2/(ε*ν))))。BudgetedComputationalAmplificationResult 定义于 Algorithms/ComputationalAmplificationBudget.lean:78-112，含期望 R/Q、逐路径 4R/4Q 和输出保证。"
+          "note": "Explicit time-dependent Theorem 4 expected and 4× per-path matrix and input-state query budgets via `BudgetedComputationalAmplificationResult`."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_index_qubits_bound",
+          "note": "Proves the discrete qubit count bound for the Lemma 3 finite LCU index register."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input",
+          "note": "Explicit finite sample cardinality 2K+1, frequency bound, and LCU 1-norm budget ≤ 5 integerWeightConstant."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_kernel_parameter_choice",
+          "note": "Explicit Appendix C.3 Gaussian kernel parameters g, a, K achieving error ≤ δ with total weight ≤ 2 e^c and cutoff K/a = O_c(log(1/δ))."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem",
-          "note": "完整类型（:132-137）：{Anc I : Type} [Fintype Anc] [DecidableEq Anc] [Fintype I] [DecidableEq I] [Nonempty I] → (kind : SecondOrderFamily) → (a₀ : Anc) → (t βL βH μL μH ε η cout cκ : ℝ) → 0 < t → 0 < βL → 0 < βH → 0 < μL → 0 < μH → 0 < ε → ε < 1/2 → 0 < η → 1 ≤ cout → 1 ≤ cκ → SecondOrderPaperStatement (I:=I) kind a₀ t βL βH μL μH ε η cout cκ。覆盖 Theorem 5–7 的三 oracle 预算；同文件 :83-127 明确 matrixBudget 和 stateBudget 的完整表达式，含 secondOrderTimeScale、cosineRelativeEnvelope、cosineDisplayedDegreeBound、真实 κtrue 与 ν。"
+          "note": "Unified three-oracle resource theorem (`secondOrder_paper_theorem`, with combined two-oracle query tally in `ThreeOracleOutputCertificate.combined_matrix_queries` s026) proving explicit expected and per-path matrix-query and state-preparation budgets for wave, Bessel, and Airy dynamics."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/Cbmd26/Algorithms/ThreeOracleCombinedCost.lean",
-          "fqn": "Qatlib.Papers.Cbmd26.Algorithms.CBMD.ThreeOracleOutputCertificate.combined_matrix_queries",
-          "note": "完整类型（:76-91）：{target : Matrix I I ℂ} → {O1 O2 B : Matrix W W ℂ} → {cs : List (PreparedStep W)} → {F : Matrix W I ℂ} → {zero : W} → {S : Finset W} → {ψ : QState I} → {ε : ℝ} → {m : ℕ} → [NeZero m] → {matrixBudget stateBudget : ℝ} → ThreeOracleOutputCertificate target O1 O2 B cs F zero S ψ ε m matrixBudget stateBudget → 0 ≤ matrixBudget → let A := evaluatePrepared O1 O2 cs * B; ∃ hA : A ∈ Matrix.unitaryGroup W ℂ, CostedLaw.expectation (randomizedAAHerald A hA zero S m) (fun x => ((threeFirstQueries (threeAAWord cs zero S (aaRounds x.1))+threeSecondQueries (threeAAWord cs zero S (aaRounds x.1)):ℕ):ℝ≥0∞)) ≤ ENNReal.ofReal (2*matrixBudget) ∧ ∀ choice : Bool × Fin m, ((threeFirstQueries (threeAAWord cs zero S (aaRounds choice))+threeSecondQueries (threeAAWord cs zero S (aaRounds choice)):ℕ):ℝ) ≤ 8*matrixBudget。只合并两个矩阵接口的查询账；常数放松由渐近阶吸收。"
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.static_cbmd_paper_theorem4",
+          "note": "Explicit static Theorem 4 expected and 4× per-path matrix and input-state query budgets with heralded success ≥ 1/8."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_parameter_choice_C6",
+          "note": "Explicit Appendix C.2 Eq. (C6) sub-exponential kernel parameters a, K achieving error ≤ δ with uniform total weight ≤ C_wt and cutoff K/a ≤ C_Ka (log(2/δ))^{1/β}."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.theorem4_lcu_index_qubits_bound",
+          "note": "Proves explicit discrete qubit count `lcuIndexQubits (2K+1) = ⌈log₂(2K+1)⌉ ≤ 1 + log₂(13 + 3(α_A T + ℓ)ℓ)` for the Theorem 4 LCU index register."
         }
       ],
-      "rank": "B",
-      "target": "按矩阵与输入态预言机调用核算定理 4–7，区分期望和逐路径费用，保留输出范数与谱估计。另核对附录 B.4 的 LCU 索引量子位及附录 C、D.7 比较成本。"
+      "rank": "A",
+      "target": "Lemma 3 finite sample/mass budgets, Theorem 4–7 expected and per-path matrix- and input-oracle query budgets, Appendix B.4 discrete LCU index qubit count, Appendix C kernel truncation and total-weight budgets, and Appendix D.7 direct Taylor oracle, degree, and amplification resource budgets."
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
+    "library_commit": "b7ebabe617b953858757444dda544a0a66bfcbbe",
     "status": "reviewed"
   },
   "doi": "10.1088/2058-9565/ae7b7e",
@@ -9048,6 +9153,186 @@
         "c007"
       ],
       "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.theorem7_airy"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_auxWeight_eq"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_identity_C1"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_parameter_choice"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_truncation_C2"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_total_weight_eq"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_A_blockEncoding"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_eq_D30_and_pochhammer_ratios"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_index_qubits_bound"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussianRegulator_at_neg_I"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_contour_identity_C10"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_edge_and_pole_bounds_C11_C13"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_kernel_parameter_choice"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_weight_and_tail_C14"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral_analytic_regulator"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral_inv_sub"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral_smul"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.rpow_le_linear_add_const"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.stirling_monomial_tail_le_exp"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexpRegulator_at_neg_I"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight_norm_le"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_cut_identity_C4"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_integral_bound_C5"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_one_sided_tail_le"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_parameter_choice_C6"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_real_axis_re_ge"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_total_weight_and_tail"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.theorem4_lcu_index_qubits_bound"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.Cbmd26.Results.CBMD.tsum_inv_sq_tail_le"
     }
   ],
   "title": "Quantum Simulation of Non-Hermitian Special Functions and Dynamics via Contour-based Matrix Decomposition",

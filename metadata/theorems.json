@@ -17406,6 +17406,150 @@
     "statement": "theorem weightedMatrixSum_uniform_error : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] [inst_2 : DecidableEq I] (c : J → ℂ) (X Y : J → Matrix I I ℂ)\n  (ζ : ℝ),\n  (∀ (j : J), ‖X j - Y j‖ ≤ ζ) →\n    ‖∑ j, c j • X j - ∑ j, c j • Y j‖ ≤ ζ * Qatlib.Concepts.BlockEncoding.EncodingCore.coefficientMass c",
     "statement_sha256": "03b3898296d3bb8e86a1504e30d4ee799374f153fe21676bab7bcf07c526b2c6"
   },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_auxWeight_eq": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "For `a > 0`, `auxWeight {i} a k` equals `cauchyWeight a k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem cauchy_auxWeight_eq : ∀ {a : ℝ},\n  0 < a →\n    ∀ (k : ℤ),\n      Qatlib.Foundations.CbmdAnalysis.Core.CBMD.auxWeight {Complex.I} a k =\n        ↑(Qatlib.Papers.Cbmd26.Results.CBMD.cauchyWeight a k)",
+    "statement_sha256": "b079441c90e743d84e9bde8181b0bec92fad4bba54d304e39498df5186704489"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_identity_C1": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Source Appendix C.1, Eq. (C1) (Banach-space form)**:\nSpecializing Lemma 2 to `m = 1, p₁ = i` yields the exact Cauchy lattice identity\n`U(-i) = ∑_{k ∈ ℤ} cauchyWeight a k • U(k/a) - e^{-2πa} • U(i)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem cauchy_kernel_identity_C1 : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {a ρ : ℝ},\n  0 < a →\n    ρ ≤ 2 * Real.pi * a →\n      ∀ (U : ℂ → E),\n        Differentiable ℂ U →\n          (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n            (Summable fun k => ‖↑(Qatlib.Papers.Cbmd26.Results.CBMD.cauchyWeight a k) • U ↑(↑k / a)‖) ∧\n              U (-Complex.I) =\n                ∑' (k : ℤ), ↑(Qatlib.Papers.Cbmd26.Results.CBMD.cauchyWeight a k) • U ↑(↑k / a) -\n                  ↑(Real.exp (-2 * Real.pi * a)) • U Complex.I",
+    "statement_sha256": "b7264ededaf0bb8d7ea858f761b2dbc6b1ae5aae67b5e8c2b8de1d9e5a62fe9f"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_parameter_choice": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Source Appendix C.1 parameter choice**: choosing `a = max 1 ((ρ + log(2/δ)) / (2π))`\nand `K = ⌈4 a / (π δ)⌉₊` for `0 < δ ≤ 1/2`, `ρ ≥ 0` achieves `‖U(-i) - V_K‖ ≤ δ` with\n`K / a ≤ (4 / π + 1) / δ = O(1 / δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem cauchy_kernel_parameter_choice : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {ρ δ : ℝ},\n  0 ≤ ρ →\n    0 < δ →\n      δ ≤ 1 / 2 →\n        ∀ (U : ℂ → E),\n          Differentiable ℂ U →\n            (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n              have a := max 1 ((ρ + Real.log (2 / δ)) / (2 * Real.pi));\n              have K := ⌈4 * a / (Real.pi * δ)⌉₊;\n              have VK := ∑ k ∈ Finset.Icc (-↑K) ↑K, ↑(Qatlib.Papers.Cbmd26.Results.CBMD.cauchyWeight a k) • U ↑(↑k / a);\n              1 ≤ a ∧\n                1 ≤ K ∧\n                  Real.exp (ρ - 2 * Real.pi * a) ≤ δ / 2 ∧\n                    2 * a / (Real.pi * ↑K) ≤ δ / 2 ∧ ‖U (-Complex.I) - VK‖ ≤ δ ∧ ↑K / a ≤ (4 / Real.pi + 1) / δ",
+    "statement_sha256": "28d879cfddd773aa9a23169e81ace841b3e51fcd81ca0743da81e9df37c5d007"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_kernel_truncation_C2": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Source Appendix C.1, Eq. (C2) & parameter choice**:\nFor `V_K = ∑_{|k| ≤ K} cauchyWeight a k • U(k/a)`:\n1. For any `a > 0`, `ρ ≤ 2 π a`, `K ≥ 1`:\n   `‖U(-i) - V_K‖ ≤ e^{ρ - 2πa} + 2 a / (π K)` (Eq. C2);\n2. For any `ρ ≥ 0` and `0 < δ ≤ 1/2`, choosing\n   `a = max 1 ((ρ + log(2/δ)) / (2 π))` and `K = ⌈4 a / (π δ)⌉₊`,\n   each term is at most `δ / 2`, so `‖U(-i) - V_K‖ ≤ δ`, the total real weight is\n   `1 + e^{-2πa}`, and `K / a ≤ (4 / π + 1) / δ = O(1 / δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem cauchy_kernel_truncation_C2 : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {a ρ : ℝ},\n  0 < a →\n    ρ ≤ 2 * Real.pi * a →\n      ∀ (U : ℂ → E),\n        Differentiable ℂ U →\n          (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n            ∀ (K : ℕ),\n              1 ≤ K →\n                have VK :=\n                  ∑ k ∈ Finset.Icc (-↑K) ↑K, ↑(Qatlib.Papers.Cbmd26.Results.CBMD.cauchyWeight a k) • U ↑(↑k / a);\n                ‖U (-Complex.I) - VK‖ ≤ Real.exp (ρ - 2 * Real.pi * a) + 2 * a / (Real.pi * ↑K)",
+    "statement_sha256": "546a2f4db55cd1368c908ff36e50f08a8211e64cb87d6ccf1519f4c7b9ce39a6"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.cauchy_total_weight_eq": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "Exact total real weight of the Cauchy kernel: setting `H = L = 0` (`U ≡ 1`) in Eq. (C1)\nyields `∑_{k ∈ ℤ} cauchyWeight a k = 1 + e^{-2πa}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem cauchy_total_weight_eq : ∀ {a : ℝ},\n  0 < a →\n    Summable (Qatlib.Papers.Cbmd26.Results.CBMD.cauchyWeight a) ∧\n      ∑' (k : ℤ), Qatlib.Papers.Cbmd26.Results.CBMD.cauchyWeight a k = 1 + Real.exp (-2 * Real.pi * a)",
+    "statement_sha256": "93d885eef2d4aa2b90241f84d7b1d5efd9335c4877f856f39283af4362eaed40"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_A_blockEncoding": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DirectTaylorBaseline.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.DirectTaylorBaseline",
+    "note": "**Appendix D.7 (two-term LCU block-encoding of `A / (βL + βH)`)**:\nGiven exact separate block-encodings of `L` (scale `βL`) and `H` (scale `βH`),\n`directTaylorABlockWord` builds an exact block-encoding of `A = L + i H` with scale `βL + βH`\n(hence a projected unitary encoding of `A / (βL + βH)`) using exactly `1` query to each\nsupplied oracle and `5` fixed gates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem direct_taylor_A_blockEncoding : ∀ {W I : Type} [inst : Fintype W] [inst_1 : DecidableEq W] [inst_2 : Fintype I] [inst_3 : DecidableEq I]\n  (L H : Matrix I I ℂ) (UL UH : Matrix W W ℂ) (F : Matrix W I ℂ) (βL βH : ℝ),\n  Qatlib.Concepts.BlockEncoding.BlockEncoding L UL F F βL 0 →\n    Qatlib.Concepts.BlockEncoding.BlockEncoding H UH F F βH 0 →\n      Qatlib.Concepts.BlockEncoding.BlockEncoding (L + Complex.I • H)\n          (Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorABlockUnitary UL UH βL βH)\n          (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame false F)\n          (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame false F) (βL + βH) 0 ∧\n        Qatlib.Concepts.Execution.WorkspaceCP.ProjectedUnitaryEncoding ((βL + βH)⁻¹ • (L + Complex.I • H))\n            (Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorABlockUnitary UL UH βL βH)\n            (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame false F)\n            (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame false F) ∧\n          Qatlib.Concepts.LchsSimulation.StaticLchs.evaluatePrepared\n                (Qatlib.Concepts.LocalMachine.LocalTransport.controlOracle UH)\n                (Qatlib.Concepts.LocalMachine.LocalTransport.controlOracle UL)\n                (Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorABlockWord βL βH) =\n              Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorABlockUnitary UL UH βL βH ∧\n            Qatlib.Concepts.LchsSimulation.StaticLchs.preparedDataQueries\n                  (Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorABlockWord βL βH) =\n                1 ∧\n              Qatlib.Concepts.LchsSimulation.StaticLchs.preparedInputQueries\n                    (Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorABlockWord βL βH) =\n                  1 ∧\n                Qatlib.Concepts.LchsSimulation.StaticLchs.preparedFixedGates\n                    (Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorABlockWord βL βH) =\n                  5",
+    "statement_sha256": "7d79f52936529343a2b0add5cfaabff96902bbf1f4e0254daa006b129ba80e7d"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_baseline_eqs_D31_to_D33": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DirectTaylorBaseline.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.DirectTaylorBaseline",
+    "note": "**Source Appendix D.7, Eqs. (D31)–(D33)**:\nFor any `kind : SecondOrderFamily`, `t > 0`, matrices `L, H` with `β = ‖L‖ + ‖H‖`,\nnormalized input `|ψ₀⟩`, `0 < ε ≤ 1`, and `0 < η ≤ ‖G(L + i H) |ψ₀⟩‖`, setting\n`M = directTaylorDegree kind β t ε η`:\n1. `M` satisfies the Eq. (D31) linear-plus-log bound\n   `M ≤ (e² / 2) τ √(‖L‖ + ‖H‖) + (1/2) log(16 / (ε η)) + 1`;\n2. The omitted scalar absolute-coefficient sum `taylorTailAbsSum kind β t M` is at most\n   `ε η / 8`, and hence the operator error `‖G(A) - G_M(A)‖ ≤ ε η / 8`;\n3. `taylorFullAbsSum kind β t ≥ ‖G(A) |ψ₀⟩‖ ≥ η` and\n   `taylorRetainedAbsSum kind β t M ≥ (1 - ε / 8) * taylorFullAbsSum kind β t`;\n4. Unamplified output-norm error: `|‖G_M(A) |ψ₀⟩‖ - ‖G(A) |ψ₀⟩‖| ≤ ε η / 8`;\n5. Wave matrix-query upper bound (Eqs. D32–D33): for `kind = .wave`,\n   `(taylorRetainedAbsSum .wave β t M / η) * (M + 1) ≤\n      (cosh(t √β) / η) * (e² t √β + log(16 / (ε η)) + 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem direct_taylor_baseline_eqs_D31_to_D33 : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (kind : Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily)\n  (L H : Matrix I I ℂ) (t ε η : ℝ),\n  0 < t →\n    0 < ε →\n      ε ≤ 1 →\n        0 < η →\n          ∀ (ψ₀ : Qatlib.Foundations.PureStateMath.QState I),\n            Qatlib.Foundations.PureStateMath.Normalized ψ₀ →\n              η ≤\n                  ‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                      ((Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderPropagator kind (L + Complex.I • H) t).mulVec\n                        ψ₀)‖ →\n                have A := L + Complex.I • H;\n                have β := ‖L‖ + ‖H‖;\n                have τ := Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderTimeScale kind t;\n                have M := Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorDegree kind β t ε η;\n                ↑M ≤ Real.exp 2 / 2 * (τ * √β) + 1 / 2 * max 0 (Real.log (16 / (ε * η))) + 1 ∧\n                  Qatlib.Papers.Cbmd26.Results.CBMD.taylorTailAbsSum kind β t M ≤ ε * η / 8 ∧\n                    ‖Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderPropagator kind A t -\n                            Qatlib.Papers.Cbmd26.Results.CBMD.taylorPartialPropagator kind A t M‖ ≤\n                        ε * η / 8 ∧\n                      η ≤ Qatlib.Papers.Cbmd26.Results.CBMD.taylorFullAbsSum kind β t ∧\n                        (1 - ε / 8) * Qatlib.Papers.Cbmd26.Results.CBMD.taylorFullAbsSum kind β t ≤\n                            Qatlib.Papers.Cbmd26.Results.CBMD.taylorRetainedAbsSum kind β t M ∧\n                          |‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                                      ((Qatlib.Papers.Cbmd26.Results.CBMD.taylorPartialPropagator kind A t M).mulVec\n                                        ψ₀)‖ -\n                                  ‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                                      ((Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderPropagator kind A t).mulVec\n                                        ψ₀)‖| ≤\n                              ε * η / 8 ∧\n                            (kind = Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.wave →\n                              Qatlib.Papers.Cbmd26.Results.CBMD.taylorRetainedAbsSum\n                                      Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.wave β t M /\n                                    η *\n                                  (↑M + 1) ≤\n                                Real.cosh (t * √β) / η * (Real.exp 2 * (t * √β) + max 0 (Real.log (16 / (ε * η))) + 2))",
+    "statement_sha256": "1aa949929a0fbcf2d6b265e3d88cdf25eea3c0fad3372ad39b6de58515266b5d"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_eq_D30_and_pochhammer_ratios": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DirectTaylorBaseline.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.DirectTaylorBaseline",
+    "note": "**Source Appendix D.7, Eq. (D30) & Pochhammer comparisons**:\nFor `β ≥ 0` and `t ≥ 0`, setting `x = secondOrderTimeScale kind t * √β`:\n1. Wave full sum equals `cosh(t √β)`;\n2. Bessel full sum equals `I₀(t √β) = ∑_n ((t √β / 2)^n / n!)²`;\n3. Normalized Airy full sum equals `₀F₁(; 2/3; β t³ / 9) = ∑_n (β t³ / 9)^n / (n! (2/3)_n)`;\n4. For every `n`, the Bessel and Airy terms equal `(1/2)_n / (1)_n` and `(1/2)_n / (2/3)_n`\n   times `x^{2n} / (2n)!`, with both Pochhammer ratios `≤ 1`;\n5. Hence for all three families, `taylorAbsCoeff kind t n * β^n ≤ x^{2n} / (2n)!` and\n   `taylorFullAbsSum kind β t ≤ cosh x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem direct_taylor_eq_D30_and_pochhammer_ratios : ∀ (β t : ℝ),\n  0 ≤ β →\n    0 ≤ t →\n      Qatlib.Papers.Cbmd26.Results.CBMD.taylorFullAbsSum Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.wave β\n            t =\n          Real.cosh (t * √β) ∧\n        Qatlib.Papers.Cbmd26.Results.CBMD.taylorFullAbsSum Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.bessel\n              β t =\n            ∑' (n : ℕ), ((t * √β / 2) ^ n / ↑n.factorial) ^ 2 ∧\n          Qatlib.Papers.Cbmd26.Results.CBMD.taylorFullAbsSum Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.airy\n                β t =\n              ∑' (n : ℕ), (β * t ^ 3 / 9) ^ n / (↑n.factorial * Polynomial.eval (2 / 3) (ascPochhammer ℝ n)) ∧\n            (∀ (n : ℕ),\n                have x :=\n                  Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderTimeScale\n                      Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.bessel t *\n                    √β;\n                Qatlib.Papers.Cbmd26.Results.CBMD.taylorAbsCoeff\n                        Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.bessel t n *\n                      β ^ n =\n                    Polynomial.eval (1 / 2) (ascPochhammer ℝ n) / Polynomial.eval 1 (ascPochhammer ℝ n) *\n                      (x ^ (2 * n) / ↑(2 * n).factorial) ∧\n                  Polynomial.eval (1 / 2) (ascPochhammer ℝ n) / Polynomial.eval 1 (ascPochhammer ℝ n) ≤ 1) ∧\n              (∀ (n : ℕ),\n                  have x :=\n                    Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderTimeScale\n                        Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.airy t *\n                      √β;\n                  Qatlib.Papers.Cbmd26.Results.CBMD.taylorAbsCoeff\n                          Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.airy t n *\n                        β ^ n =\n                      Polynomial.eval (1 / 2) (ascPochhammer ℝ n) / Polynomial.eval (2 / 3) (ascPochhammer ℝ n) *\n                        (x ^ (2 * n) / ↑(2 * n).factorial) ∧\n                    Polynomial.eval (1 / 2) (ascPochhammer ℝ n) / Polynomial.eval (2 / 3) (ascPochhammer ℝ n) ≤ 1) ∧\n                ∀ (kind : Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily) (n : ℕ),\n                  have x := Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderTimeScale kind t * √β;\n                  Qatlib.Papers.Cbmd26.Results.CBMD.taylorAbsCoeff kind t n * β ^ n ≤ x ^ (2 * n) / ↑(2 * n).factorial",
+    "statement_sha256": "1ab4d4ad9d4fcea7d8212b1ee8a6e7bb982a5c118fb2555aa9083ebd5f29bf1e"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.direct_taylor_exponential_separation_instance": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DirectTaylorBaseline.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.DirectTaylorBaseline",
+    "note": "**Source Appendix D.7 (explicit `2×2` exponential separation instance)**:\nFor `t = 1`, `H = I`, `L_n = diag((2πn)², ((2n+1)π)²)`, `|u₀⟩ = (1/√2, 1/√2)ᵀ`, and any\n`n ≥ 1` and fixed precision `0 < ε ≤ 1/2`:\n1. `H` and `L_n` are positive definite, `|u₀⟩` is normalized, `‖H‖ = 1`,\n   `‖L_n‖ = ((2n+1)π)² = Θ(n²)`, and `κ = max(‖L_n‖/λ_min(L_n), ‖H‖/λ_min(H)) ≤ 9/4 = O(1)`;\n2. The exact wave output `u_n(1) = cos(√(L_n + i H)) u₀` satisfies\n   `‖u_n(1) - (1/√2, -1/√2)ᵀ‖ ≤ 4 / (2 π n)` and hence `|‖u_n(1)‖ - 1| ≤ 4 / (2 π n)`\n   (so `‖u_n(1)‖ / ‖u₀‖ → 1` as `n → ∞`, and `‖u_n(1)‖ ≥ 1/3` for all `n ≥ 1`);\n3. The CBMD wave matrix-query budget (from `SecondOrderPaperStatement .wave` at `κ ≤ 9/4`,\n   `β_H = 1`, `β_L = ((2n+1)π)²`, `ν ≥ 1/3`) is bounded by `C_cbmd · (n + 1)` (linear in `n`,\n   `Õ(n)` at fixed `ε`);\n4. The direct Taylor retained sum `S_M` at degree `M = directTaylorDegree .wave (‖L_n‖+1) 1 ε (1/3)`\n   grows exponentially: `S_M ≥ (1/4) exp((2n + 1) π)`;\n5. Consequently, the unamplified direct-Taylor success probability\n   `p_n = (‖G_M u₀‖ / S_M)²` decays exponentially: `p_n ≤ 64 exp(-2 (2n + 1) π)`,\n   and any `j`-iteration ordinary amplitude amplification (with success probability\n   `≤ (2 j + 1)² p_n`) achieving constant success probability `c₀ > 0` requires\n   `2 j + 1 ≥ (√c₀ / 8) exp((2n + 1) π)` calls — exponential in `n`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem direct_taylor_exponential_separation_instance : ∀ (n : ℕ),\n  1 ≤ n →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ε ≤ 1 / 2 →\n          have A := Qatlib.Papers.Cbmd26.Results.CBMD.sepL n + Complex.I • Qatlib.Papers.Cbmd26.Results.CBMD.sepH;\n          have u1 :=\n            Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n              ((Qatlib.Papers.Cbmd26.Algorithms.CBMD.secondOrderPropagator\n                    Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.wave A 1).mulVec\n                Qatlib.Papers.Cbmd26.Results.CBMD.sepU0);\n          have uLim := !₂[↑(1 / √2), -↑(1 / √2)];\n          have β := ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepL n‖ + ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepH‖;\n          have M :=\n            Qatlib.Papers.Cbmd26.Results.CBMD.directTaylorDegree\n              Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.wave β 1 ε (1 / 3);\n          have S_M :=\n            Qatlib.Papers.Cbmd26.Results.CBMD.taylorRetainedAbsSum\n              Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.wave β 1 M;\n          have p_unamp :=\n            (‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                    ((Qatlib.Papers.Cbmd26.Results.CBMD.taylorPartialPropagator\n                          Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.wave A 1 M).mulVec\n                      Qatlib.Papers.Cbmd26.Results.CBMD.sepU0)‖ /\n                S_M) ^\n              2;\n          (Qatlib.Papers.Cbmd26.Results.CBMD.sepH.PosDef ∧\n              (Qatlib.Papers.Cbmd26.Results.CBMD.sepL n).PosDef ∧\n                Qatlib.Foundations.PureStateMath.Normalized Qatlib.Papers.Cbmd26.Results.CBMD.sepU0 ∧\n                  ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepH‖ = 1 ∧\n                    ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepL n‖ = ((2 * ↑n + 1) * Real.pi) ^ 2 ∧\n                      ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepL n‖ / (2 * ↑n * Real.pi) ^ 2 ≤ 9 / 4) ∧\n            (‖u1 - uLim‖ ≤ 4 / (2 * ↑n * Real.pi) ∧ |‖u1‖ - 1| ≤ 4 / (2 * ↑n * Real.pi) ∧ 1 / 3 ≤ ‖u1‖ ∧ ‖u1‖ ≤ 2) ∧\n              Qatlib.Papers.Cbmd26.Algorithms.CBMD.cosineDisplayedDegreeBound ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepL n‖\n                    ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepH‖ ‖Qatlib.Papers.Cbmd26.Results.CBMD.sepH‖ 1 ε (1 / 3)\n                    (9 / 4) ≤\n                  ((√(2 * (((2 * ↑n + 1) * Real.pi) ^ 2 + 1352 * (Real.exp √(1 / 2) * 3) / ε)) +\n                          Real.log (2 + 1024 * (Real.exp √(1 / 2) * 3) * Real.log 3 / ε)) /\n                        Real.log 2 +\n                      1) *\n                    (5 + 2048 * (9 / 4)) ∧\n                1 / 4 * Real.exp ((2 * ↑n + 1) * Real.pi) ≤ S_M ∧\n                  p_unamp ≤ 64 * Real.exp (-2 * ((2 * ↑n + 1) * Real.pi)) ∧\n                    ∀ (c₀ : ℝ) (j : ℕ),\n                      0 < c₀ →\n                        c₀ ≤ (2 * ↑j + 1) ^ 2 * p_unamp → √c₀ / 8 * Real.exp ((2 * ↑n + 1) * Real.pi) ≤ 2 * ↑j + 1",
+    "statement_sha256": "88245146be9c32d6a3d352787260851bee2a4fc8b9ef26cb88a49f71ef604181"
+  },
   "Qatlib.Papers.Cbmd26.Results.CBMD.dynamic_cbmd_paper_theorem4": {
     "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DynamicCBMDPaperTheorem.lean",
     "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.DynamicCBMDPaperTheorem",
@@ -17428,6 +17572,22 @@
     "statement": "theorem dynamic_cbmd_paper_theorem4 : ∀ {Anc I : Type} [inst : Fintype Anc] [inst_1 : DecidableEq Anc] [inst_2 : Fintype I] [inst_3 : DecidableEq I]\n  (a₀ : Anc) (α T ε η c : ℝ),\n  0 < α →\n    0 < T →\n      0 < ε →\n        ε ≤ 1 / 2 →\n          0 < η →\n            1 ≤ c →\n              ∀ (τ : ℕ → ℝ) (N : ℕ),\n                Monotone τ →\n                  τ 0 = 0 →\n                    τ N = T →\n                      ∀ (L H : ℝ → Matrix I I ℂ)\n                        (P :\n                          Qatlib.Foundations.CbmdAnalysis.Core.CBMD.FinitePiecewiseContinuousOn (fun u => (H u, L u)) 0\n                            T),\n                        (∀ t ∈ Set.Icc 0 T, (L t).PosSemidef) →\n                          (∀ t ∈ Set.Icc 0 T, (H t).IsHermitian) →\n                            ∀ (U : ℝ → Matrix (Anc × I) (Anc × I) ℂ),\n                              (∀ t ∈ Set.Icc 0 T,\n                                  Qatlib.Concepts.BlockEncoding.BlockEncoding (L t + Complex.I • H t) (U t)\n                                    (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame a₀ 1)\n                                    (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame a₀ 1) α 0) →\n                                ∑ j,\n                                      ‖Qatlib.Papers.Cbmd26.Algorithms.CBMD.staticKernelWeight α T\n                                            (Qatlib.Papers.Cbmd26.Algorithms.CBMD.staticAnalyticBudget ε η) j‖ *\n                                        ‖Qatlib.Papers.Cbmd26.Algorithms.CBMD.dynamicKernelSample P α\n                                              (Qatlib.Papers.Cbmd26.Algorithms.CBMD.staticAnalyticBudget ε η) j -\n                                            Qatlib.Papers.Cbmd26.Algorithms.CBMD.dynamicSuppliedGridSample H L τ N α T\n                                              (Qatlib.Papers.Cbmd26.Algorithms.CBMD.staticAnalyticBudget ε η) j‖ ≤\n                                    ε * η / 16 →\n                                  ∀ B ∈ 𝐔[I],\n                                    ∀ (i₀ : I) (ψ : Qatlib.Foundations.PureStateMath.QState I),\n                                      Qatlib.Foundations.PureStateMath.ApplyGate B\n                                            (Qatlib.Foundations.PureStateMath.Ket i₀) =\n                                          ψ →\n                                        η ≤\n                                            ‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                                                ((P.evolution (-Complex.I) T).mulVec ψ)‖ →\n                                          ‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                                                  ((P.evolution (-Complex.I) T).mulVec ψ)‖ ≤\n                                              c * η →\n                                            have ν :=\n                                              ‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                                                  ((P.evolution (-Complex.I) T).mulVec ψ)‖;\n                                            Qatlib.Papers.Cbmd26.Algorithms.CBMD.BudgetedComputationalAmplificationResult\n                                              (Qatlib.Papers.Cbmd26.Algorithms.CBMD.dynamicCBMDEquiv Anc I α T N ε η)\n                                              (Qatlib.Papers.Cbmd26.Algorithms.CBMD.dynamicCBMDCleanAux a₀ α T N ε η)\n                                              (Qatlib.Papers.Cbmd26.Algorithms.CBMD.dynamicCBMDSource U τ α T N ε η)\n                                              (Qatlib.Papers.Cbmd26.Algorithms.CBMD.dynamicCBMDWord a₀ α T N ε η) B i₀ ψ\n                                              (P.evolution (-Complex.I) T) ε η\n                                              (c *\n                                                ((4 * Qatlib.Papers.Cbmd26.Algorithms.CBMD.staticMassBudget + 1) / ν))\n                                              (18 * Qatlib.Papers.Cbmd26.Algorithms.CBMD.dynamicPaperQueryConstant * c *\n                                                      Qatlib.Papers.Cbmd26.Algorithms.CBMD.outputEstimateLogFactor c ^\n                                                        2 *\n                                                    ((1 + α * T) / ν) *\n                                                  Real.log (2 / (ε * ν)) *\n                                                (Real.log (2 + α * T) + Real.log (2 / (ε * ν))))",
     "statement_sha256": "f8448b7b982244f75fbd36e641ab5505577d8c9d3cf068a48d20d8fa1b7e6263"
   },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_index_qubits_bound": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LcuIndexQubits.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LcuIndexQubits",
+    "note": "**Source Appendix B.4 (piecewise-continuous input version via Lemma 3)**:\nFor any piecewise-continuous dissipative evolution `(H, L)` on `[0, T]` with `‖L(t)‖ ≤ α`\n(so `ρ = ∫₀ᵀ ‖L(t)‖ dt ≤ α T`), the Lemma 3 finite LCU index set `Finset.Icc (-(K:ℤ)) K`\nat analytic budget `δ = ε / (8 r)` requires at most `C · log(2 + (α T + ℓ) ℓ)` qubits.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem fast_lcu_index_qubits_bound : ∃ C,\n  0 < C ∧\n    ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {H L : ℝ → Matrix I I ℂ} {α T r ε : ℝ}\n      (a : Qatlib.Foundations.CbmdAnalysis.Core.CBMD.FinitePiecewiseContinuousOn (fun t => (H t, L t)) 0 T),\n      0 < α →\n        0 < T →\n          1 ≤ r →\n            0 < ε →\n              ε ≤ 1 / 2 →\n                (∀ t ∈ Set.Icc 0 T, (H t).IsHermitian) →\n                  (∀ t ∈ Set.Icc 0 T, (L t).PosSemidef) →\n                    ∫ (t : ℝ) in 0..T, ‖L t‖ ≤ α * T →\n                      have δ := Qatlib.Papers.Cbmd26.Algorithms.CBMD.staticAnalyticBudget ε (1 / r);\n                      have ρ := ∫ (t : ℝ) in 0..T, ‖L t‖;\n                      have K :=\n                        Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelCutoff\n                          (Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelSpacing ρ (δ / 2)\n                            (Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelOrder (δ / 2)))\n                          (δ / 2);\n                      have ℓ := Real.log (2 * r / ε);\n                      ↑(Qatlib.Papers.Cbmd26.Results.CBMD.lcuIndexQubits (Finset.Icc (-↑K) ↑K).card) ≤\n                        C * Real.log (2 + (α * T + ℓ) * ℓ)",
+    "statement_sha256": "0ec35a36fc6dbd28e0d03d7c0aab82e76fc67983625993bae83fc587b3a5381a"
+  },
   "Qatlib.Papers.Cbmd26.Results.CBMD.fast_lcu_original_input": {
     "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/AnalysisResults.lean",
     "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.AnalysisResults",
@@ -17449,6 +17609,86 @@
     ],
     "statement": "theorem fast_lcu_original_input : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {H L : ℝ → Matrix I I ℂ} {a b : ℝ}\n  (P : Qatlib.Foundations.CbmdAnalysis.Core.CBMD.FinitePiecewiseContinuousOn (fun t => (H t, L t)) a b),\n  (∀ t ∈ Set.Icc a b, (H t).IsHermitian) →\n    (∀ t ∈ Set.Icc a b, (L t).PosSemidef) →\n      ∀ {δ : ℝ},\n        0 < δ →\n          δ ≤ 1 →\n            have ρ := ∫ (t : ℝ) in a..b, ‖L t‖;\n            have m := Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelOrder (δ / 2);\n            have spacing := Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelSpacing ρ (δ / 2) m;\n            have K := Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelCutoff spacing (δ / 2);\n            have U := fun z => P.evolution z b;\n            have B := max 0 (Real.log (Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelTailConstant / (δ / 2)) / 2) + 2;\n            ‖U (-Complex.I) - Qatlib.Foundations.CbmdAnalysis.Core.CBMD.integerLCUSum m spacing K U‖ ≤ δ ∧\n              (∀ (k : ℤ), U ↑(↑k / spacing) ∈ 𝐔[I]) ∧\n                ∑ k ∈ Finset.Icc (-↑K) ↑K,\n                      ‖Qatlib.Foundations.CbmdAnalysis.Core.CBMD.integerWeight m spacing (↑k / spacing)‖ ≤\n                    5 * Qatlib.Foundations.CbmdAnalysis.Core.CBMD.integerWeightConstant ∧\n                  (∀ k ∈ Finset.Icc (-↑K) ↑K,\n                      |↑k / spacing| <\n                        2 *\n                            max 0\n                              (Real.log (Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelTailConstant / (δ / 2)) / 2) +\n                          5) ∧\n                    (Finset.Icc (-↑K) ↑K).card = 2 * K + 1 ∧\n                      ↑(Finset.Icc (-↑K) ↑K).card <\n                        4 *\n                              (1 +\n                                (ρ +\n                                      Real.log\n                                        (Qatlib.Foundations.CbmdAnalysis.Core.CBMD.kernelAuxiliaryConstant / (δ / 2)) +\n                                    B) /\n                                  (2 * Real.pi)) *\n                            B +\n                          3",
     "statement_sha256": "b4dd964e497795573471241e7884744586463dd7fed961d04a584f897e3ade19"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.gaussianRegulator_at_neg_I": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "Source Eq. (C7) normalization: `h₂(-i) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem gaussianRegulator_at_neg_I : ∀ (c g : ℝ), Qatlib.Papers.Cbmd26.Results.CBMD.gaussianRegulator c g (-Complex.I) = 1",
+    "statement_sha256": "5f455a865942bbbbf6f6f3b20257457a323d0ab782afaf9e83665a1609b15d19"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_contour_identity_C10": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Source Appendix C.3, Eq. (C10) (exact Gaussian rectangular contour identity)**:\nFor `c > 0`, `g > 0`, `a ≥ 1`, `y = 2 c g² ≥ 2`, `2 c ≤ 2 π a - ρ`, and holomorphic `U : ℂ → E`\nsatisfying `‖U z‖ ≤ exp(max z.im 0 * ρ)`:\n`U(-i) - ∑_{k ∈ ℤ} w_k^{(G)} • U(k/a) + e^{2c - 2πa} • U(i) = ∫_{-∞}^∞ J(x - i y) dx - ∫_{-∞}^∞ J(x + i y) dx`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem gaussian_contour_identity_C10 : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {c g a ρ : ℝ},\n  0 < c →\n    0 < g →\n      1 ≤ a →\n        2 ≤ 2 * c * g ^ 2 →\n          2 * c ≤ 2 * Real.pi * a - ρ →\n            ∀ (U : ℂ → E),\n              Differentiable ℂ U →\n                (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n                  have y := 2 * c * g ^ 2;\n                  U (-Complex.I) - ∑' (k : ℤ), Qatlib.Papers.Cbmd26.Results.CBMD.gaussianWeight c g a k • U ↑(↑k / a) +\n                      ↑(Real.exp (2 * c - 2 * Real.pi * a)) • U Complex.I =\n                    (∫ (x : ℝ), Qatlib.Papers.Cbmd26.Results.CBMD.gaussianIntegrand c g a U (↑x - ↑y * Complex.I)) -\n                      ∫ (x : ℝ), Qatlib.Papers.Cbmd26.Results.CBMD.gaussianIntegrand c g a U (↑x + ↑y * Complex.I)",
+    "statement_sha256": "76cd7c8539b50ed29f5469010774471070a676e7c394d0a87d8edc39aa12a3e4"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_edge_and_pole_bounds_C11_C13": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Source Appendix C.3, Eqs. (C11)–(C13)**:\nFor `a ≥ 1`, `c > 0`, `g > 0`, `y = 2 c g² ≥ 2`, and `b = 2 π a - ρ ≥ 2 c`:\n1. `∫_{-∞}^∞ ‖J(x - i y)‖ dx ≤ e^{c - c² g²}` (Eq. C11);\n2. `∫_{-∞}^∞ ‖J(x + i y)‖ dx ≤ e^{c + 3 c² g² - 2 b c g²} ≤ e^{c - c² g²}` (Eq. C12);\n3. `‖e^{2 c - 2 π a} • U(i)‖ ≤ e^{2 c - b}` (Eq. C13);\n4. Both horizontal-edge integrands `x ↦ J(x ± i y)` are Bochner integrable on `ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem gaussian_edge_and_pole_bounds_C11_C13 : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {c g a ρ : ℝ},\n  0 < c →\n    0 < g →\n      1 ≤ a →\n        2 ≤ 2 * c * g ^ 2 →\n          2 * c ≤ 2 * Real.pi * a - ρ →\n            ∀ (U : ℂ → E),\n              Continuous U →\n                (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n                  have y := 2 * c * g ^ 2;\n                  have b := 2 * Real.pi * a - ρ;\n                  MeasureTheory.Integrable\n                      (fun x => Qatlib.Papers.Cbmd26.Results.CBMD.gaussianIntegrand c g a U (↑x - ↑y * Complex.I))\n                      MeasureTheory.volume ∧\n                    MeasureTheory.Integrable\n                        (fun x => Qatlib.Papers.Cbmd26.Results.CBMD.gaussianIntegrand c g a U (↑x + ↑y * Complex.I))\n                        MeasureTheory.volume ∧\n                      ‖∫ (x : ℝ), Qatlib.Papers.Cbmd26.Results.CBMD.gaussianIntegrand c g a U (↑x - ↑y * Complex.I)‖ ≤\n                          Real.exp (c - c ^ 2 * g ^ 2) ∧\n                        ‖∫ (x : ℝ), Qatlib.Papers.Cbmd26.Results.CBMD.gaussianIntegrand c g a U (↑x + ↑y * Complex.I)‖ ≤\n                            Real.exp (c - c ^ 2 * g ^ 2) ∧\n                          ‖↑(Real.exp (2 * c - 2 * Real.pi * a)) • U Complex.I‖ ≤ Real.exp (2 * c - b)",
+    "statement_sha256": "fc83cf2154d4869b8cb015ac5bf267578855dce859bd314a1f9c06644397aca7"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_kernel_parameter_choice": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Source Appendix C.3 parameter choice & `K / a = O_c(log(1 / δ))`**:\nFor `c > 0`, `ρ ≥ 0`, `0 < δ ≤ 1/2`, choosing:\n- `g² = max (1/c) ((c + log(8/δ)) / c²)` (so `g = √(g²) > 0`, `y = 2 c g² ≥ 2`),\n- `a = max 1 ((ρ + 2 c + log(8/δ)) / (2 π))`,\n- `K = ⌈2 a g √(log(8 e^c / δ))⌉₊`,\neach horizontal-edge error and the auxiliary-pole error are at most `δ / 8`, the real tail is\nat most `δ / 4`, the total operator error `‖U(-i) - ∑_{|k|≤K} w_k^{(G)} U(k/a)‖ ≤ δ`, the\ntotal weight is at most `2 e^c`, and `K / a ≤ C_c * log(8 / δ)` (`O_c(log(1/δ))`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem gaussian_kernel_parameter_choice : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {c ρ δ : ℝ},\n  0 < c →\n    0 ≤ ρ →\n      0 < δ →\n        δ ≤ 1 / 2 →\n          ∀ (U : ℂ → E),\n            Differentiable ℂ U →\n              (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n                have gSq := max (1 / c) ((c + Real.log (8 / δ)) / c ^ 2);\n                have g := √gSq;\n                have a := max 1 ((ρ + 2 * c + Real.log (8 / δ)) / (2 * Real.pi));\n                have K := ⌈2 * a * g * √(Real.log (8 * Real.exp c / δ))⌉₊;\n                have VK :=\n                  ∑ k ∈ Finset.Icc (-↑K) ↑K, Qatlib.Papers.Cbmd26.Results.CBMD.gaussianWeight c g a k • U ↑(↑k / a);\n                ‖U (-Complex.I) - VK‖ ≤ δ ∧\n                  ∑' (k : ℤ), ‖Qatlib.Papers.Cbmd26.Results.CBMD.gaussianWeight c g a k‖ ≤ 2 * Real.exp c ∧\n                    ↑K / a ≤ (2 * √(max (1 / c) ((c + 1) / c ^ 2)) * √(1 + c) + 1) * Real.log (8 / δ)",
+    "statement_sha256": "85903bfc78070598fdd7617ab4aeb2cf631762a330baf6072f7d988e822b715b"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.gaussian_weight_and_tail_C14": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Source Appendix C.3, Eq. (C14) & real-tail bound**:\nFor `c > 0`, `g > 0`, `a > 0`:\n1. `∑_{k ∈ ℤ} ‖w_k^{(G)}‖ ≤ e^c (1 + e^{-2πa})` (Eq. C14);\n2. For any `K : ℕ` and bounded real samples `‖U(k/a)‖ ≤ 1`,\n   `∑_{|k| > K} ‖w_k^{(G)} • U(k/a)‖ ≤ 2 e^c exp(-(K/a)² / (4 g²))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem gaussian_weight_and_tail_C14 : ∀ {c g a : ℝ},\n  0 < c →\n    0 < g →\n      0 < a →\n        (Summable fun k => ‖Qatlib.Papers.Cbmd26.Results.CBMD.gaussianWeight c g a k‖) ∧\n          ∑' (k : ℤ), ‖Qatlib.Papers.Cbmd26.Results.CBMD.gaussianWeight c g a k‖ ≤\n              Real.exp c * (1 + Real.exp (-2 * Real.pi * a)) ∧\n            ∀ (K : ℕ),\n              (∑' (k : ℤ),\n                  if k ∈ Finset.Icc (-↑K) ↑K then 0 else ‖Qatlib.Papers.Cbmd26.Results.CBMD.gaussianWeight c g a k‖) ≤\n                2 * Real.exp c * Real.exp (-(↑K / a) ^ 2 / (4 * g ^ 2))",
+    "statement_sha256": "fe74e69b80d7ddb31fe36cd2c541eb978fbbf4683fba3bfedd94799f99e50711"
   },
   "Qatlib.Papers.Cbmd26.Results.CBMD.matrix_residue_on_open": {
     "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/AnalysisResults.lean",
@@ -17494,6 +17734,70 @@
     "statement": "theorem matrix_series_original_input : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {H L : ℝ → Matrix I I ℂ} {a b : ℝ}\n  (P : Qatlib.Foundations.CbmdAnalysis.Core.CBMD.FinitePiecewiseContinuousOn (fun t => (H t, L t)) a b),\n  (∀ t ∈ Set.Icc a b, (H t).IsHermitian) →\n    (∀ t ∈ Set.Icc a b, (L t).PosSemidef) →\n      ∀ (s : Finset ℂ),\n        s.Nonempty →\n          -Complex.I ∉ s →\n            ∀ {spacing : ℝ},\n              0 < spacing →\n                (∀ p ∈ s, ∀ (k : ℤ), p ≠ ↑(↑k / spacing)) →\n                  ∫ (t : ℝ) in a..b, ‖L t‖ ≤ 2 * Real.pi * spacing →\n                    have U := fun z => P.evolution z b;\n                    (Summable fun k => ‖Qatlib.Foundations.CbmdAnalysis.Core.CBMD.auxSample s spacing U k‖) ∧\n                      U (-Complex.I) - ∑' (k : ℤ), Qatlib.Foundations.CbmdAnalysis.Core.CBMD.auxSample s spacing U k -\n                          ∑ p ∈ s,\n                            (↑(Real.exp (-2 * Real.pi * spacing) - 1) /\n                                ((Complex.exp (-2 * ↑Real.pi * Complex.I * ↑spacing * p) - 1) *\n                                  Qatlib.Foundations.CbmdAnalysis.Core.CBMD.auxDeletedPoleProduct s p)) •\n                              U p =\n                        0",
     "statement_sha256": "8acb176452210e8afc93800e92a7022da99ccda40d3f00b654b16ae5b176e7c1"
   },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral_analytic_regulator": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "**Rectangular simple-pole residue theorem**:\nLet `R = [a₁, a₂] × [b₁, b₂]` (`a₁ < a₂`, `b₁ < b₂`) lie inside an open set `U ⊆ ℂ` on which\n`F : ℂ → E` and `h : ℂ → ℂ` are holomorphic, such that the zeros of `h` on `R` are precisely\na finite set `S` contained in the open interior `(a₁, a₂) × (b₁, b₂)`, all simple\n(`deriv h p ≠ 0`). Then\n`rectBoundaryIntegral (fun z => (h z)⁻¹ • F z) a₁ a₂ b₁ b₂ = (2 π i) • ∑ p ∈ S, (deriv h p)⁻¹ • F p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem rectBoundaryIntegral_analytic_regulator : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] (a₁ a₂ b₁ b₂ : ℝ),\n  a₁ < a₂ →\n    b₁ < b₂ →\n      ∀ (U : Set ℂ),\n        IsOpen U →\n          Set.Icc a₁ a₂ ×ℂ Set.Icc b₁ b₂ ⊆ U →\n            ∀ (F : ℂ → E) (h : ℂ → ℂ),\n              DifferentiableOn ℂ F U →\n                DifferentiableOn ℂ h U →\n                  ∀ (S : Finset ℂ),\n                    (∀ p ∈ S, a₁ < p.re ∧ p.re < a₂ ∧ b₁ < p.im ∧ p.im < b₂) →\n                      (∀ z ∈ Set.Icc a₁ a₂ ×ℂ Set.Icc b₁ b₂, h z = 0 ↔ z ∈ S) →\n                        (∀ p ∈ S, deriv h p ≠ 0) →\n                          Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral (fun z => (h z)⁻¹ • F z) a₁ a₂ b₁ b₂ =\n                            (2 * ↑Real.pi * Complex.I) • ∑ p ∈ S, (deriv h p)⁻¹ • F p",
+    "statement_sha256": "7c59bedd577d6707822d8310ef053503ba6f12325a1cb7a9136e456a7f167655"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral_inv_sub": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "Exact contour integral `∮_{∂R} (z - p)⁻¹ dz = 2 π i` for any `p` strictly inside the\nrectangle `(a₁, a₂) × (b₁, b₂)`, proved directly by FTC with `Complex.log`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem rectBoundaryIntegral_inv_sub : ∀ (a₁ a₂ b₁ b₂ : ℝ) (p : ℂ),\n  a₁ < p.re →\n    p.re < a₂ →\n      b₁ < p.im →\n        p.im < b₂ →\n          Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral (fun z => (z - p)⁻¹) a₁ a₂ b₁ b₂ =\n            2 * ↑Real.pi * Complex.I",
+    "statement_sha256": "5be46ae3d296b121b2457b3555a0ab0e30787a7328f33a862ab5ee4658a673a4"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral_smul": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "theorem rectBoundaryIntegral_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] (f : ℂ → ℂ) (v : E)\n  (a₁ a₂ b₁ b₂ : ℝ),\n  Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral (fun z => f z • v) a₁ a₂ b₁ b₂ =\n    Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral f a₁ a₂ b₁ b₂ • v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem rectBoundaryIntegral_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] (f : ℂ → ℂ) (v : E)\n  (a₁ a₂ b₁ b₂ : ℝ),\n  Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral (fun z => f z • v) a₁ a₂ b₁ b₂ =\n    Qatlib.Papers.Cbmd26.Results.CBMD.rectBoundaryIntegral f a₁ a₂ b₁ b₂ • v",
+    "statement_sha256": "b84c0a5917d1e30bd970dbd0fc3047a826dcda9ecd803f036734ceada9d099cd"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.rpow_le_linear_add_const": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "Elementary sublinear domination: for `0 < β < 1`, `c > 0`, and all `s ≥ 0`,\n`s^β ≤ c * s + c^{-β / (1 - β)}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem rpow_le_linear_add_const : ∀ {β c : ℝ}, 0 < β → β < 1 → 0 < c → ∀ {s : ℝ}, 0 ≤ s → s ^ β ≤ c * s + c ^ (-(β / (1 - β)))",
+    "statement_sha256": "2bb93bf341f1908d25c0a5521d9f14dbfac8fb0f22baa125e39583206294bb06"
+  },
   "Qatlib.Papers.Cbmd26.Results.CBMD.secondOrder_paper_theorem": {
     "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
     "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.CosineSecondOrderPaper",
@@ -17533,6 +17837,166 @@
     ],
     "statement": "theorem static_cbmd_paper_theorem4 : ∀ {Anc I : Type} [inst : Fintype Anc] [inst_1 : DecidableEq Anc] [inst_2 : Fintype I] [inst_3 : DecidableEq I]\n  (a₀ : Anc) (α t ε η c : ℝ),\n  0 < α →\n    0 ≤ t →\n      0 < ε →\n        ε ≤ 1 / 2 →\n          0 < η →\n            1 ≤ c →\n              ∃ P base zs,\n                ∀ (L H : Matrix I I ℂ) (U : Matrix (Anc × I) (Anc × I) ℂ),\n                  L.PosSemidef →\n                    H.IsHermitian →\n                      Qatlib.Concepts.BlockEncoding.BlockEncoding (L + Complex.I • H) U\n                          (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame a₀ 1)\n                          (Qatlib.Concepts.LcuPostselect.ScaledLCU.tagFrame a₀ 1) α 0 →\n                        ∀ B ∈ 𝐔[I],\n                          ∀ (i₀ : I) (ψ : Qatlib.Foundations.PureStateMath.QState I),\n                            Qatlib.Foundations.PureStateMath.ApplyGate B (Qatlib.Foundations.PureStateMath.Ket i₀) = ψ →\n                              η ≤\n                                  ‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                                      ((NormedSpace.exp (t • -(L + Complex.I • H))).mulVec ψ)‖ →\n                                ‖Qatlib.Concepts.BlockEncoding.Postselection.stateVector\n                                        ((NormedSpace.exp (t • -(L + Complex.I • H))).mulVec ψ)‖ ≤\n                                    c * η →\n                                  Qatlib.Papers.Cbmd26.Results.CBMD.StaticCBMDPaperResult a₀ α t ε η c P base zs L H U B\n                                    i₀ ψ",
     "statement_sha256": "6b1261f35857f037ee6cd926de96c8ca265df84b4cd3c075d6e06b1e0f26f226"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.stirling_monomial_tail_le_exp": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/DirectTaylorBaseline.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.DirectTaylorBaseline",
+    "note": "Elementary Stirling factorial lower bound `k! ≥ (k / e)^k`, yielding\n`x^k / k! ≤ e^{-k}` whenever `k ≥ e² x` (`x ≥ 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem stirling_monomial_tail_le_exp : ∀ (x : ℝ), 0 ≤ x → ∀ (k : ℕ), Real.exp 2 * x ≤ ↑k → x ^ k / ↑k.factorial ≤ Real.exp (-↑k)",
+    "statement_sha256": "1956160bc966c1e77cc32138f634e037eacbee0698c7db227b9c6a1e03d7cec8"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexpRegulator_at_neg_I": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "Source Eq. (C3) normalization: `h_β(-i) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexpRegulator_at_neg_I : ∀ (β : ℝ), Qatlib.Papers.Cbmd26.Results.CBMD.subexpRegulator β (-Complex.I) = 1",
+    "statement_sha256": "5103ec9baf1d615d0b75602338aef2de358b29282b55449e47d7c6951c7f61a9"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight_norm_le": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "Real-axis weight norm bound: for `0 < β < 1`, `a ≥ 1`, `k : ℤ`:\n`‖w_k^{(β)}‖ ≤ (e^{2^β} / (2 π a)) * (1 + (k/a)²)^{-1/2} * exp(-cos(πβ/2) |k/a|^β)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexpWeight_norm_le : ∀ {β a : ℝ},\n  0 < β →\n    β < 1 →\n      0 < a →\n        ∀ (k : ℤ),\n          ‖Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a k‖ ≤\n            Real.exp (2 ^ β) / (2 * Real.pi * a * √(1 + (↑k / a) ^ 2)) *\n              Real.exp (-(Real.cos (Real.pi * β / 2) * |↑k / a| ^ β))",
+    "statement_sha256": "6da54acc5734c64ddf0d568262e6c2ecdc7653494ba05910ed6b65eb7a47424f"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_cut_identity_C4": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "**Source Appendix C.2, Eq. (C4) (exact branch-cut identity)**:\nFor `0 < β < 1`, `a ≥ 1`, `b = 2 π a - ρ ≥ 1`, and holomorphic `U : ℂ → E` satisfying\n`‖U z‖ ≤ exp(max z.im 0 * ρ)`:\n`U(-i) - ∑_{k ∈ ℤ} w_k^{(β)} • U(k/a) = ((e^{-2πa} - 1) e^{2^β} / π) • ∫ s in Ioi 0, subexpBranchIntegrand β a U s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexp_branch_cut_identity_C4 : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {β a ρ : ℝ},\n  0 < β →\n    β < 1 →\n      1 ≤ a →\n        1 ≤ 2 * Real.pi * a - ρ →\n          ∀ (U : ℂ → E),\n            Differentiable ℂ U →\n              (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n                U (-Complex.I) - ∑' (k : ℤ), Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a k • U ↑(↑k / a) =\n                  ↑((Real.exp (-2 * Real.pi * a) - 1) * Real.exp (2 ^ β) / Real.pi) •\n                    ∫ (s : ℝ) in Set.Ioi 0, Qatlib.Papers.Cbmd26.Results.CBMD.subexpBranchIntegrand β a U s",
+    "statement_sha256": "18808ba7c43dde1c5d565c813cedd13cf38649395d517c0a165fb24497dadcda"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_branch_integral_bound_C5": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "**Source Appendix C.2, Eq. (C5)**:\nFor fixed `0 < β < 1`, there exists `C_β' > 0` depending only on `β` such that for all\n`a ≥ 1`, `ρ : ℝ` with `b = 2 π a - ρ ≥ 1`, and continuous `U : ℂ → E` satisfying\n`‖U z‖ ≤ exp(max z.im 0 * ρ)`, the Eq. (C4) branch-cut integrand is integrable on `Ioi 0` and\nits integral (with the Eq. (C4) prefactor `((e^{-2πa} - 1) e^{2^β} / π)`) has norm at most\n`C_β' * e^{-b}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexp_branch_integral_bound_C5 : ∀ {β : ℝ},\n  0 < β →\n    β < 1 →\n      ∃ C_branch,\n        0 < C_branch ∧\n          ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {a ρ : ℝ},\n            1 ≤ a →\n              1 ≤ 2 * Real.pi * a - ρ →\n                ∀ (U : ℂ → E),\n                  Continuous U →\n                    (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n                      have b := 2 * Real.pi * a - ρ;\n                      MeasureTheory.IntegrableOn (Qatlib.Papers.Cbmd26.Results.CBMD.subexpBranchIntegrand β a U)\n                          (Set.Ioi 0) MeasureTheory.volume ∧\n                        ‖↑((Real.exp (-2 * Real.pi * a) - 1) * Real.exp (2 ^ β) / Real.pi) •\n                              ∫ (s : ℝ) in Set.Ioi 0, Qatlib.Papers.Cbmd26.Results.CBMD.subexpBranchIntegrand β a U s‖ ≤\n                          C_branch * Real.exp (-b)",
+    "statement_sha256": "11da9250b2aab67812535685c9df10b09204257d268d93117de88e6f94e14df5"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_one_sided_tail_le": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "Monotone integral comparison for the one-sided real tail: for `0 < β < 1`, `d > 0`,\n`a ≥ 1`, `K : ℕ` with `B = K / a ≥ 1`:\n`∑_{m=0}^∞ ‖w_{K + 1 + m}^{(β)}‖ ≤ (e^{2^β} / (2 π β d B^β)) * exp(-d B^β)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexp_one_sided_tail_le : ∀ {β a : ℝ},\n  0 < β →\n    β < 1 →\n      1 ≤ a →\n        ∀ (K : ℕ),\n          a ≤ ↑K →\n            have d := Real.cos (Real.pi * β / 2);\n            have B := ↑K / a;\n            (Summable fun m => ‖Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a ↑(K + 1 + m)‖) ∧\n              ∑' (m : ℕ), ‖Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a ↑(K + 1 + m)‖ ≤\n                Real.exp (2 ^ β) / (2 * Real.pi * β * d * B ^ β) * Real.exp (-d * B ^ β)",
+    "statement_sha256": "aa5d9eb94840f1d1d141d11d79472c4341c47e00c02d904ed8c433329d0e0ad2"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_parameter_choice_C6": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "**Source Appendix C.2, Eq. (C6) (parameter choice & `K / a = O_β(log^{1/β}(1 / δ))`)**:\nFor any fixed `0 < β < 1`, there exist constants `C_β ≥ 1`, `C_wt > 0`, and `C_Ka > 0`\ndepending only on `β` such that for all `ρ ≥ 0`, `0 < δ ≤ 1/2`, and holomorphic `U : ℂ → E`\nsatisfying `‖U z‖ ≤ exp(max z.im 0 * ρ)`, choosing Eq. (C6)'s parameters\n- `a = max 1 ((ρ + log(C_β / δ)) / (2 π))`,\n- `K = ⌈a · max 1 ((log(C_β / δ) / d_β)^{1 / β})⌉₊` (`d_β = cos(π β / 2)`),\nthe branch and real-tail errors sum to at most `δ`, the total weight is at most `C_wt`, and\n`K / a ≤ C_Ka · (log(2 / δ))^{1 / β}` (`O_β(log^{1/β}(1/δ))`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexp_parameter_choice_C6 : ∀ {β : ℝ},\n  0 < β →\n    β < 1 →\n      have d := Real.cos (Real.pi * β / 2);\n      ∃ C_β C_wt C_Ka,\n        1 ≤ C_β ∧\n          0 < C_wt ∧\n            0 < C_Ka ∧\n              ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {ρ δ : ℝ},\n                0 ≤ ρ →\n                  0 < δ →\n                    δ ≤ 1 / 2 →\n                      ∀ (U : ℂ → E),\n                        Differentiable ℂ U →\n                          (∀ (z : ℂ), ‖U z‖ ≤ Real.exp (max z.im 0 * ρ)) →\n                            have a := max 1 ((ρ + Real.log (C_β / δ)) / (2 * Real.pi));\n                            have K := ⌈a * max 1 ((Real.log (C_β / δ) / d) ^ (1 / β))⌉₊;\n                            have VK :=\n                              ∑ k ∈ Finset.Icc (-↑K) ↑K,\n                                Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a k • U ↑(↑k / a);\n                            ‖U (-Complex.I) - VK‖ ≤ δ ∧\n                              ∑' (k : ℤ), ‖Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a k‖ ≤ C_wt ∧\n                                ↑K / a ≤ C_Ka * Real.log (2 / δ) ^ (1 / β)",
+    "statement_sha256": "541bec86315563800ba94cec954af9395634c680aca7685d31ce70e47067ac59"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_real_axis_re_ge": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "Real-axis lower bound (Appendix C.2): for `0 < β < 1` and `x : ℝ`,\n`Re((1 + i x)^β) ≥ cos(π β / 2) * |x|^β`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexp_real_axis_re_ge : ∀ {β : ℝ}, 0 < β → β < 1 → ∀ (x : ℝ), Real.cos (Real.pi * β / 2) * |x| ^ β ≤ ((1 + Complex.I * ↑x) ^ ↑β).re",
+    "statement_sha256": "3053cacc4c27eb69ab9cd70eb145031c2b7e683c350bc3a4dc72290691031fca"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.subexp_total_weight_and_tail": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsSubexponential.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsSubexponential",
+    "note": "**Constant total weight `O_β(1)` and symmetric real tail bound (Appendix C.2)**:\nFor `0 < β < 1` and `a ≥ 1`:\n1. `∑_{k ∈ ℤ} ‖w_k^{(β)}‖ ≤ C_w(β)` uniformly in `a ≥ 1`;\n2. For any `K : ℕ` with `B = K / a ≥ 1`,\n   `∑_{|k| > K} ‖w_k^{(β)}‖ ≤ (e^{2^β} / (π β d_β B^β)) * exp(-d_β B^β)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem subexp_total_weight_and_tail : ∀ {β : ℝ},\n  0 < β →\n    β < 1 →\n      have d := Real.cos (Real.pi * β / 2);\n      have C_wt := 5 * Real.exp (2 ^ β) / (2 * Real.pi) + Real.exp (2 ^ β) / (Real.pi * β * d);\n      0 < C_wt ∧\n        ∀ {a : ℝ},\n          1 ≤ a →\n            (Summable fun k => ‖Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a k‖) ∧\n              ∑' (k : ℤ), ‖Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a k‖ ≤ C_wt ∧\n                ∀ (K : ℕ),\n                  a ≤ ↑K →\n                    have B := ↑K / a;\n                    (∑' (k : ℤ),\n                        if k ∈ Finset.Icc (-↑K) ↑K then 0 else ‖Qatlib.Papers.Cbmd26.Results.CBMD.subexpWeight β a k‖) ≤\n                      Real.exp (2 ^ β) / (Real.pi * β * d * B ^ β) * Real.exp (-d * B ^ β)",
+    "statement_sha256": "a236a0eee4529f577f2ce92c60d18b498bea9ea0a546d7764f4de0eb0347db44"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.theorem4_lcu_index_qubits_bound": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LcuIndexQubits.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LcuIndexQubits",
+    "note": "**Source Appendix B.4 (LCU index qubit bound for Theorem 4)**:\nThere exists a universal constant `C > 0` such that for every `α > 0`, `T > 0`, norm-ratio\nestimate `r ≥ 1`, and target precision `0 < ε ≤ 1 / 2`, letting `ℓ = log(2r/ε)` and\n`δ = staticAnalyticBudget ε (1/r) = ε/(8r)`, the compiled Theorem 4 LCU index type\n`StaticKernelIndex α T δ` embeds into a binary qubit register `Fin q → Bool` of width\n`q = lcuIndexQubits (Fintype.card (StaticKernelIndex α T δ))` satisfying\n`q ≤ C · log(2 + (α T + ℓ) ℓ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem theorem4_lcu_index_qubits_bound : ∃ C,\n  0 < C ∧\n    ∀ (α T r ε : ℝ),\n      0 < α →\n        0 < T →\n          1 ≤ r →\n            0 < ε →\n              ε ≤ 1 / 2 →\n                have ℓ := Real.log (2 * r / ε);\n                have δ := Qatlib.Papers.Cbmd26.Algorithms.CBMD.staticAnalyticBudget ε (1 / r);\n                have q :=\n                  Qatlib.Papers.Cbmd26.Results.CBMD.lcuIndexQubits\n                    (Fintype.card (Qatlib.Papers.Cbmd26.Algorithms.CBMD.StaticKernelIndex α T δ));\n                Nonempty (Qatlib.Papers.Cbmd26.Algorithms.CBMD.StaticKernelIndex α T δ ↪ Fin q → Bool) ∧\n                  ↑q ≤ C * Real.log (2 + (α * T + ℓ) * ℓ)",
+    "statement_sha256": "f8dcb579e82b195eb208fdd52ae7292a753e3f74cfa872afa45019a5d35131b1"
   },
   "Qatlib.Papers.Cbmd26.Results.CBMD.theorem5_wave": {
     "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/CosineSecondOrderPaper.lean",
@@ -17581,6 +18045,22 @@
     ],
     "statement": "theorem theorem7_airy : ∀ {Anc I : Type} [inst : Fintype Anc] [inst_1 : DecidableEq Anc] [inst_2 : Fintype I] [inst_3 : DecidableEq I]\n  [inst_4 : Nonempty I] (a₀ : Anc) (t βL βH μL μH ε η cout cκ : ℝ),\n  0 < t →\n    0 < βL →\n      0 < βH →\n        0 < μL →\n          0 < μH →\n            0 < ε →\n              ε < 1 / 2 →\n                0 < η →\n                  1 ≤ cout →\n                    1 ≤ cκ →\n                      Qatlib.Papers.Cbmd26.Results.CBMD.SecondOrderPaperStatement\n                        Qatlib.Papers.Cbmd26.Algorithms.CBMD.SecondOrderFamily.airy a₀ t βL βH μL μH ε η cout cκ",
     "statement_sha256": "7f3918558cd1fead2ff70e5bfea2e0940fe39f0f3b5785402eb481a1c03fc158"
+  },
+  "Qatlib.Papers.Cbmd26.Results.CBMD.tsum_inv_sq_tail_le": {
+    "file": "QatlibQuantumSimulation/Papers/Cbmd26/Results/LchsCauchyAndGaussian.lean",
+    "module": "QatlibQuantumSimulation.Papers.Cbmd26.Results.LchsCauchyAndGaussian",
+    "note": "Telescoping bound `∑_{m=0}^∞ 1 / (K + 1 + m)² ≤ 1 / K` for `K ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "Cbmd26"
+      }
+    ],
+    "statement": "theorem tsum_inv_sq_tail_le : ∀ (K : ℕ), 1 ≤ K → ∑' (m : ℕ), 1 / ↑(K + 1 + m) ^ 2 ≤ 1 / ↑K",
+    "statement_sha256": "07fce651727e8fff275370990d4fd3284b2d39b815604ce542d4b4558b505f76"
   },
   "Qatlib.Papers.CircDepthShen26.DepthLowerBound.XXZInstance.herm": {
     "file": "QatlibQuantumSimulation/Papers/CircDepthShen26/DepthLowerBound/Model.lean",

@@ -1,0 +1,112 @@
+{
+  "claims": {
+    "c001": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c002": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c003": {
+      "aspects": {
+        "asymptotic": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c004": {
+      "aspects": {
+        "asymptotic": "A",
+        "circuit": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c005": {
+      "aspects": {
+        "asymptotic": "A",
+        "circuit": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c006": {
+      "aspects": {
+        "asymptotic": "A",
+        "circuit": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c007": {
+      "aspects": {
+        "asymptotic": "A",
+        "circuit": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c008": {
+      "aspects": {
+        "asymptotic": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c009": {
+      "aspects": {
+        "asymptotic": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c010": {
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    }
+  },
+  "library_commit": "b7ebabe617b953858757444dda544a0a66bfcbbe",
+  "open_claims": [],
+  "paper_id": "Cbmd26",
+  "paper_rank": "A",
+  "passed": true,
+  "scope": "paper",
+  "source_sha256": "1a073f1bc937a525295877457b42b2553ba2aa0048074c48a6a4541b202eb8cf",
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009",
+    "c010"
+  ]
+}
