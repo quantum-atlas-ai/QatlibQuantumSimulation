@@ -1,0 +1,200 @@
+{
+  "claims": {
+    "c001": {
+      "aspects": {
+        "asymptotic": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c002": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e005"
+      ],
+      "rank": "A"
+    },
+    "c003": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c004": {
+      "aspects": {
+        "asymptotic": "B",
+        "math": "B",
+        "resource": "B"
+      },
+      "errata": [
+        "e001"
+      ],
+      "rank": "B"
+    },
+    "c005": {
+      "aspects": {
+        "asymptotic": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c006": {
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c007": {
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c008": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c009": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c010": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c011": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c012": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c013": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c014": {
+      "aspects": {
+        "circuit": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c015": {
+      "aspects": {
+        "circuit": "A",
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c016": {
+      "aspects": {
+        "circuit": "A",
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c017": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c018": {
+      "aspects": {
+        "circuit": "B",
+        "math": "B"
+      },
+      "errata": [
+        "e004"
+      ],
+      "rank": "B"
+    },
+    "c019": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c020": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c021": {
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e002"
+      ],
+      "rank": "B"
+    }
+  },
+  "library_commit": "d27891bda14aa286cf4c28e41edbe03fff0066ac",
+  "open_claims": [],
+  "paper_id": "CompQSPBernt25",
+  "paper_rank": "B",
+  "passed": true,
+  "scope": "paper",
+  "source_sha256": "8a7142e9e330a83755a496560bd52c5e6fae34326d9a0085353e1ff921b66753",
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009",
+    "c010",
+    "c011",
+    "c012",
+    "c013",
+    "c014",
+    "c015",
+    "c016",
+    "c017",
+    "c018",
+    "c019",
+    "c020",
+    "c021"
+  ]
+}

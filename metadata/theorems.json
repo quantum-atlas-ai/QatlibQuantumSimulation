@@ -1092,7 +1092,8 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c002",
+          "c003"
         ],
         "paper_id": "CompQSPBernt25"
       }
@@ -34494,7 +34495,8 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c002",
+          "c021"
         ],
         "paper_id": "CompQSPBernt25"
       }
@@ -34814,7 +34816,8 @@
     "paper_links": [
       {
         "claims": [
-          "c004"
+          "c004",
+          "c006"
         ],
         "paper_id": "CompQSPBernt25"
       }
@@ -35267,6 +35270,22 @@
     "statement": "theorem gqsp_matrix_form : ∀ (lam : ℝ) (phi theta : ℕ → ℝ) (d : ℕ) (z : ℂ),\n  ‖z‖ = 1 →\n    Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam phi theta d z =\n      !![Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam phi theta d z 0 0,\n          Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam phi theta d z 0 1;\n        Qatlib.Papers.CompQSPBernt25.MainResults.gqspPhaseFactor lam phi d z *\n            star (Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam phi theta d z 0 1),\n          -(Qatlib.Papers.CompQSPBernt25.MainResults.gqspPhaseFactor lam phi d z *\n              star (Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam phi theta d z 0 0))]",
     "statement_sha256": "1e48f0734d5e7c26c68d5510926a350b919fed05b505725ec01617be2a7e5614"
   },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.gqsp_pair_synthesis": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/GqspSynthesisAndSignum.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.GqspSynthesisAndSignum",
+    "note": "Exact GQSP phase-factor synthesis for any complementary polynomial pair `(P, Q)` of degree\nat most `d`: Eq. (1.2) holds identically on `ℂ` with all parameters in `(-π, π]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem gqsp_pair_synthesis : ∀ (d : ℕ) (P Q : Polynomial ℂ),\n  P.natDegree ≤ d →\n    Q.natDegree ≤ d →\n      (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ^ 2 + ‖Polynomial.eval z Q‖ ^ 2 = 1) →\n        ∃ lam ∈ Set.Ioc (-Real.pi) Real.pi,\n          ∃ φ θ,\n            (∀ j ≤ d, φ j ∈ Set.Ioc (-Real.pi) Real.pi ∧ θ j ∈ Set.Ioc (-Real.pi) Real.pi) ∧\n              ∀ (z : ℂ),\n                Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam φ θ d z 0 0 = Polynomial.eval z P ∧\n                  Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam φ θ d z 0 1 = Polynomial.eval z Q",
+    "statement_sha256": "d064a12504b569642982f06c9af88fb65b2b8cc4d1f87de7a6b2bb9a4c38504c"
+  },
   "Qatlib.Papers.CompQSPBernt25.MainResults.gqsp_second_row": {
     "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/GQSPMatrix.lean",
     "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.GQSPMatrix",
@@ -35314,6 +35333,54 @@
     "statement": "theorem infinite_circle_points : {z | ‖z‖ = 1}.Infinite",
     "statement_sha256": "f18eee29ddbc8bb8005d55ab71d0644ea4251e67a4bb1c7d77d307510cffe434"
   },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.lemma_4_3_1_fourier_decay": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/ExactTheorem4AndLemmas.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.ExactTheorem4AndLemmas",
+    "note": "Lemma 4.3.1 (Eq. 4.19): if `P ∈ ℂ[z]` satisfies `‖P(z) P*(1/z)‖ < 1` throughout the closed\nannulus `1/r ≤ ‖z‖ ≤ r` for `r > 1`, and `‖log(1 - P(z) P*(1/z))‖ ≤ M` on both boundary\ncircles `‖z‖ = r` and `‖z‖ = 1/r`, then the integer Fourier coefficients of\n`log(1 - |P(e^{iθ})|²)` decay as `‖a_n‖ ≤ M * r^(-|n|)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem lemma_4_3_1_fourier_decay : ∀ (P : Polynomial ℂ) (r M : ℝ),\n  1 < r →\n    0 ≤ M →\n      (∀ (z : ℂ), 1 / r ≤ ‖z‖ → ‖z‖ ≤ r → ‖Polynomial.eval z P * star (Polynomial.eval (star z)⁻¹ P)‖ < 1) →\n        (∀ (z : ℂ),\n            ‖z‖ = r ∨ ‖z‖ = 1 / r → ‖Complex.log (1 - Polynomial.eval z P * star (Polynomial.eval (star z)⁻¹ P))‖ ≤ M) →\n          ∀ (n : ℤ),\n            have x := ⋯;\n            ‖fourierCoeff\n                  (fun θ =>\n                    Qatlib.Concepts.LaurentPolys.CanonicalComplementFFT.canonicalComplementLogResidual P ↑θ.toCircle)\n                  n‖ ≤\n              M * r ^ (-↑n.natAbs)",
+    "statement_sha256": "9922d419f90f60f351aa046b16a1b48c324f61e004e421a7b7d33c97899092eb"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.lemma_4_3_2_annulus_bound": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/ExactTheorem4AndLemmas.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.ExactTheorem4AndLemmas",
+    "note": "Lemma 4.3.2 (Eq. 4.36): for `P ∈ ℂ[z]` of degree at most `d ≥ 1` with `‖P(z)‖ ≤ 1 - δ`\non `𝕋` (`δ ∈ (0, 1)`) and `rδ = (1/(1-δ))^(1/d)`, every `z` in the closed annulus\n`1/rδ ≤ ‖z‖ ≤ rδ` satisfies `‖P(z) P*(1/z)‖ ≤ 1 - δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem lemma_4_3_2_annulus_bound : ∀ (P : Polynomial ℂ) (d : ℕ) (δ : ℝ),\n  0 < d →\n    P.natDegree ≤ d →\n      0 < δ →\n        δ < 1 →\n          (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ≤ 1 - δ) →\n            have rδ := (1 / (1 - δ)) ^ (1 / ↑d);\n            ∀ (z : ℂ), 1 / rδ ≤ ‖z‖ → ‖z‖ ≤ rδ → ‖Polynomial.eval z P * star (Polynomial.eval (star z)⁻¹ P)‖ ≤ 1 - δ",
+    "statement_sha256": "50effe21bcea97bf0103a9b68bbe1a9fe00154470c093ebf4749e216ba14257d"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.lemma_4_3_3_log_bound": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/ExactTheorem4AndLemmas.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.ExactTheorem4AndLemmas",
+    "note": "Lemma 4.3.3 (Eq. 4.44): under the hypotheses of Lemma 4.3.2, the logarithmic residual\nis bounded by `log(1/δ)` throughout the closed annulus `1/rδ ≤ ‖z‖ ≤ rδ` (and in particular\non its boundary `∂A(rδ)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem lemma_4_3_3_log_bound : ∀ (P : Polynomial ℂ) (d : ℕ) (δ : ℝ),\n  0 < d →\n    P.natDegree ≤ d →\n      0 < δ →\n        δ < 1 →\n          (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ≤ 1 - δ) →\n            have rδ := (1 / (1 - δ)) ^ (1 / ↑d);\n            ∀ (z : ℂ),\n              1 / rδ ≤ ‖z‖ →\n                ‖z‖ ≤ rδ →\n                  ‖Complex.log (1 - Polynomial.eval z P * star (Polynomial.eval (star z)⁻¹ P))‖ ≤ Real.log (1 / δ)",
+    "statement_sha256": "d932ddb043cc28e3b27160a04a0f7f8c9fa62a62277d15286efc131a8bd0190b"
+  },
   "Qatlib.Papers.CompQSPBernt25.MainResults.mul_starRingEnd_eq_one": {
     "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/GQSPMatrix.lean",
     "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.GQSPMatrix",
@@ -35337,7 +35404,8 @@
     "paper_links": [
       {
         "claims": [
-          "c002"
+          "c002",
+          "c021"
         ],
         "paper_id": "CompQSPBernt25"
       }
@@ -35369,7 +35437,8 @@
     "paper_links": [
       {
         "claims": [
-          "c004"
+          "c004",
+          "c006"
         ],
         "paper_id": "CompQSPBernt25"
       }
@@ -35385,6 +35454,7 @@
     "paper_links": [
       {
         "claims": [
+          "c001",
           "c004",
           "c006"
         ],
@@ -35393,6 +35463,22 @@
     ],
     "statement": "theorem source_algorithm_one_fft_work : ∀ (P : Polynomial ℂ) (d m : ℕ),\n  have run := Qatlib.Concepts.LaurentPolys.ProfileFftBound.canonicalComplementFourierRun P d m;\n  run.multiplications + run.additions + run.logarithms + run.exponentials ≤ 16 * ((m + 1) * 2 ^ m)",
     "statement_sha256": "18acbd086a1291eb99cd1e227dda73402b1efe17fe8616c69180020bd6143bac"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_phiTilde_decay_bound": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/UniformUnitarityScale.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.UniformUnitarityScale",
+    "note": "Core uniform autocorrelation-loss estimate for Algorithm 1:\nfor `N = 2^m = 2K` with `d ≤ K` and `max 2 (2 log(1/δ)) ≤ r^K`,\n`Φ̃(P, Q̃_{2,N}) ≤ 350000 · log(1/δ) / r^K`, with **no** `1/(r - 1)` or `d` factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem source_algorithm_one_phiTilde_decay_bound : ∀ (P Q : Polynomial ℂ) (d m : ℕ) (δ r : ℝ),\n  P.natDegree ≤ d →\n    Q.natDegree ≤ d →\n      0 < δ →\n        δ < 1 →\n          1 < r →\n            r ^ d * (1 - δ) ≤ 1 →\n              (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ≤ 1 - δ) →\n                0 < (Polynomial.eval 0 Q).re →\n                  (Polynomial.eval 0 Q).im = 0 →\n                    (∀ (z : ℂ), ‖z‖ ≤ 1 → Polynomial.eval z Q ≠ 0) →\n                      (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ^ 2 + ‖Polynomial.eval z Q‖ ^ 2 = 1) →\n                        1 ≤ m →\n                          d ≤ 2 ^ (m - 1) →\n                            2 ≤ r ^ 2 ^ (m - 1) →\n                              2 * Real.log (1 / δ) ≤ r ^ 2 ^ (m - 1) →\n                                Qatlib.Concepts.LaurentPolys.BoundaryCanon.sourcePhiTilde P\n                                    (Qatlib.Concepts.LaurentPolys.ProfileFftBound.canonicalComplementFourierPolynomial P\n                                      d m)\n                                    d ≤\n                                  350000 * Real.log (1 / δ) / r ^ 2 ^ (m - 1)",
+    "statement_sha256": "1c119f83b2e76bd638e09d410a9d241ea60b0525b9e36b12be3ddb625e1f5554"
   },
   "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_unitarity_fixed_degree_scale": {
     "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/FftUnitarityScale.lean",
@@ -35426,6 +35512,22 @@
     "statement": "theorem source_algorithm_one_unitarity_scale : ∀ (P : Polynomial ℂ) (d : ℕ) (δ η : ℝ),\n  0 < d →\n    P.natDegree ≤ d →\n      0 < δ →\n        δ < 1 →\n          0 < η →\n            η < 1 →\n              (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ≤ 1 - δ) →\n                ∃ m,\n                  1 ≤ m ∧\n                    d + 1 ≤ 2 ^ m ∧\n                      Qatlib.Concepts.LaurentPolys.BoundaryCanon.sourcePhiTilde P\n                            (Qatlib.Concepts.LaurentPolys.ProfileFftBound.canonicalComplementFourierPolynomial P d m)\n                            d <\n                          η ∧\n                        2 ^ m ≤ 384 * (↑d / δ) * (1 + Real.log (↑d / (δ * η)))",
     "statement_sha256": "8fde6a001f4e0215ac01578b49f6cde591b7f697674a0a709a0bb3a37f4f8255"
   },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_unitarity_uniform_degree_scale": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/UniformUnitarityScale.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.UniformUnitarityScale",
+    "note": "Uniform `O((d / δ)(1 + log(1/δ) + log(1/η)))` FFT grid bound for Algorithm 1 targeting the\nautocorrelation loss `Φ̃(P, Q̃_{2,N}) < η` (Eq. 4.2), with **no** `log d` factor.\n\nResolves the degree-uniformity remark on p. 12 of arXiv:2406.04246v2 uniformly in all\n`d ≥ 1`, `δ ∈ (0, 1)`, and `η ∈ (0, 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem source_algorithm_one_unitarity_uniform_degree_scale : ∀ (P : Polynomial ℂ) (d : ℕ) (δ η : ℝ),\n  0 < d →\n    P.natDegree ≤ d →\n      0 < δ →\n        δ < 1 →\n          0 < η →\n            η < 1 →\n              (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ≤ 1 - δ) →\n                ∃ m,\n                  1 ≤ m ∧\n                    d + 1 ≤ 2 ^ m ∧\n                      Qatlib.Concepts.LaurentPolys.BoundaryCanon.sourcePhiTilde P\n                            (Qatlib.Concepts.LaurentPolys.ProfileFftBound.canonicalComplementFourierPolynomial P d m)\n                            d <\n                          η ∧\n                        2 ^ m ≤ 256 * (↑d / δ) * (1 + Real.log (1 / δ) + Real.log (1 / η))",
+    "statement_sha256": "b6bff0ff89a2c3fa4d751dc32d914d7c27c514fc0185a78effe6651a745df312"
+  },
   "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_two_fft_work": {
     "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/FftArithmetic.lean",
     "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.FftArithmetic",
@@ -35434,6 +35536,7 @@
     "paper_links": [
       {
         "claims": [
+          "c001",
           "c005",
           "c007"
         ],
@@ -35520,6 +35623,167 @@
     ],
     "statement": "theorem starRingEnd_sin_real : ∀ (x : ℝ), (starRingEnd ℂ) (Complex.sin ↑x) = Complex.sin ↑x",
     "statement_sha256": "c2dea745631549178ebd8ef03f20d521e8d56083487627f371f67f09e9cb97c5"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem10_plemelj_continuous_counterexample": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/PrintedErrataCounterexamples.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.PrintedErrataCounterexamples",
+    "note": "Counterexample to printed Appendix B.3, Theorem 10 (`e002`): there exists a function\n`f : ℂ → ℂ` continuous on the positively oriented unit circle `𝕋 = Metric.sphere 0 1`\nfor which the Euclidean-ball Cauchy principal value integral at `z₀ = 1` does not exist\n(the real part of the truncated integral diverges to `+∞` as `ε ↓ 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CompQSPBernt25",
+        "supplemental": "s014"
+      }
+    ],
+    "statement": "theorem theorem10_plemelj_continuous_counterexample : ∃ f,\n  ContinuousOn f (Metric.sphere 0 1) ∧\n    ¬Qatlib.Foundations.CbmdAnalysis.Residue.TauCeti.Contour.CauchyPVExistsAt (circleMap 0 1) 0 (2 * Real.pi)\n        (fun u => f u / (u - 1)) 1",
+    "statement_sha256": "7eb9d4030b7914520cecbf05f4218dce3fc2cf12c2abca2cc180870a375475c5"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem1_gqsp_synthesis": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/GqspSynthesisAndSignum.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.GqspSynthesisAndSignum",
+    "note": "Section 1, Theorem 1 (Generalized Quantum Signal Processing, Eqs. 1.1–1.2):\nfor any `P ∈ ℂ[z]` with `deg P ≤ d` (`d ≥ 1`) and `|P(z)| ≤ 1` on `𝕋`, there exists a\ncomplementary polynomial `Q ∈ ℂ[z]` with `deg Q ≤ d` (and `deg Q = d` whenever `P` is not\nidentically unimodular on `𝕋`) and phase factors `λ, (φ_j)_{j=0}^d, (θ_j)_{j=0}^d ∈ (-π, π]`\nrealizing `(P(z), Q(z))` as the first row of Eq. (1.2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem theorem1_gqsp_synthesis : ∀ (P : Polynomial ℂ) (d : ℕ),\n  P.natDegree ≤ d →\n    (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ≤ 1) →\n      ∃ Q,\n        Q.natDegree ≤ d ∧\n          ((∃ z, ‖z‖ = 1 ∧ ‖Polynomial.eval z P‖ < 1) → Q.natDegree = d) ∧\n            (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ^ 2 + ‖Polynomial.eval z Q‖ ^ 2 = 1) ∧\n              ∃ lam ∈ Set.Ioc (-Real.pi) Real.pi,\n                ∃ φ θ,\n                  (∀ j ≤ d, φ j ∈ Set.Ioc (-Real.pi) Real.pi ∧ θ j ∈ Set.Ioc (-Real.pi) Real.pi) ∧\n                    ∀ (z : ℂ),\n                      Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam φ θ d z 0 0 = Polynomial.eval z P ∧\n                        Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix lam φ θ d z 0 1 = Polynomial.eval z Q",
+    "statement_sha256": "401129d1c0591700c4f98551e4a7e1eb578c9486d2b14183d416e5bd091cc5b5"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem3_printed_threshold_counterexample": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/PrintedErrataCounterexamples.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.PrintedErrataCounterexamples",
+    "note": "Exact counterexample to printed Theorem 3 (Eq. 4.8): with `d = 1`, `δ = 99/100`,\n`ε = 10⁻⁵`, `N = 2 = 2¹ ≥ d + 1`, and `P(z) = (1 + z)/200`, all hypotheses of\nAlgorithm 1 and Theorem 3 hold (including `P.natDegree = 1`, `P.coeff 0 ≠ 0`,\n`‖P(z)‖ ≤ 1 - δ` on `𝕋`, and `N₀(ε, δ, d) ≤ 2 = N`), yet the unique canonical\ncomplement `Q` and the Algorithm 1 output `Q̃₂,₂` disagree in coefficient `n = 1`\nby more than `ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CompQSPBernt25",
+        "supplemental": "s012"
+      }
+    ],
+    "statement": "theorem theorem3_printed_threshold_counterexample : have d := 1;\nhave δ := 99 / 100;\nhave ε := 1 / 100000;\nhave m := 1;\nhave N := 2 ^ m;\nhave rδ := (1 / (1 - δ)) ^ (1 / ↑d);\nhave P := Polynomial.C ↑(1 / 200) * (Polynomial.C 1 + Polynomial.X);\n0 < d ∧\n  0 < δ ∧\n    δ < 1 ∧\n      0 < ε ∧\n        ε < 1 ∧\n          P.natDegree = d ∧\n            P.coeff 0 ≠ 0 ∧\n              (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P‖ ≤ 1 - δ) ∧\n                d + 1 ≤ N ∧\n                  ⌈2 / Real.log rδ * Real.log (8 * Real.log (1 / δ) / (rδ - 1) / ε)⌉₊ ≤ N ∧\n                    ∃ Q,\n                      Qatlib.Concepts.LaurentPolys.BoundaryCanon.BoundaryCanonical P Q d ∧\n                        ε <\n                          ‖Q.coeff 1 -\n                              (Qatlib.Concepts.LaurentPolys.ProfileFftBound.canonicalComplementFourierPolynomial P d\n                                    m).coeff\n                                1‖",
+    "statement_sha256": "7509a4f9ae1b04fb7baa692f196872b707d9a8124d44dfb6440be7842f261af3"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_asymptotic": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/ExactTheorem4AndLemmas.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.ExactTheorem4AndLemmas",
+    "note": "Exact printed Theorem 4 joint asymptotic bound (Eq. 4.16): there exists a power-of-two\nFFT size `N = 2^m` satisfying Eq. (4.14) with `Φ(P₀, Q̃₂,N) < ε` and\n`N ≤ 1024 * (d / ε) * (1 + log(d / ε))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c005",
+          "c007"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem theorem4_exact_printed_asymptotic : ∀ (P₀ : Polynomial ℂ) (d : ℕ) (ε : ℝ),\n  0 < d →\n    P₀.natDegree ≤ d →\n      0 < ε →\n        ε < 1 →\n          (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P₀‖ ≤ 1) →\n            have δ := ε / 4;\n            have η := ε / (5 * (↑d + 1));\n            have rδ := (1 / (1 - δ)) ^ (1 / ↑d);\n            ∃ m,\n              1 ≤ m ∧\n                d + 1 ≤ 2 ^ m ∧\n                  ⌈2 / Real.log rδ * Real.log (8 * Real.log (1 / δ) / (rδ - 1) / η)⌉₊ ≤ 2 ^ m ∧\n                    Qatlib.Concepts.LaurentPolys.BoundaryCanon.sourcePhiUniform P₀\n                          (Qatlib.Concepts.LaurentPolys.ProfileFftBound.canonicalComplementFourierPolynomial\n                            (↑(1 - ε / 4) • P₀) d m) <\n                        ε ∧\n                      2 ^ m ≤ 2048 * (↑d / ε) * (1 + Real.log (↑d / ε))",
+    "statement_sha256": "e88407ef841fcb6c94dbd9df43a5d9b08b6efb6d0e264b5a4551eda4bc3bdc11"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_threshold": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/ExactTheorem4AndLemmas.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.ExactTheorem4AndLemmas",
+    "note": "Exact printed Theorem 4 (Eqs. 4.14–4.15): for `P₀ ∈ ℂ[z]` of degree at most `d ≥ 1` with\n`‖P₀(z)‖ ≤ 1` on `𝕋` and `ε ∈ (0, 1)`, any power-of-two FFT dimension `N = 2^m` satisfying\nthe exact printed threshold `N ≥ N₀(ε/4, ε/(5(d+1)), d)` automatically satisfies `1 ≤ m` and\n`d + 1 ≤ N`, and Algorithm 2 outputs `Q̃₂,N` of degree at most `d` with complementarity\nerror `Φ(P₀, Q̃₂,N) < ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c005",
+          "c007"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem theorem4_exact_printed_threshold : ∀ (P₀ : Polynomial ℂ) (d m : ℕ) (ε : ℝ),\n  0 < d →\n    P₀.natDegree ≤ d →\n      0 < ε →\n        ε < 1 →\n          (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z P₀‖ ≤ 1) →\n            have δ := ε / 4;\n            have η := ε / (5 * (↑d + 1));\n            have rδ := (1 / (1 - δ)) ^ (1 / ↑d);\n            have N := 2 ^ m;\n            ⌈2 / Real.log rδ * Real.log (8 * Real.log (1 / δ) / (rδ - 1) / η)⌉₊ ≤ N →\n              have P := ↑(1 - ε / 4) • P₀;\n              have Q' := Qatlib.Concepts.LaurentPolys.ProfileFftBound.canonicalComplementFourierPolynomial P d m;\n              1 ≤ m ∧\n                d + 1 ≤ N ∧ Q'.natDegree ≤ d ∧ Qatlib.Concepts.LaurentPolys.BoundaryCanon.sourcePhiUniform P₀ Q' < ε",
+    "statement_sha256": "970e2ca693722a2fbf8409c82c324ab7af06466f88b1469324a88c1ca263abf9"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem5_chebyshev_signum": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/GqspSynthesisAndSignum.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.GqspSynthesisAndSignum",
+    "note": "Section 5.4, Theorem 5 (Chebyshev approximation of the signum function, Eqs. 5.10–5.13):\nstated with the exact continuous extension `t = β e^{W_0(u) + 1}` of `(L - β) / W_0(u)`\n(so it holds for ALL `β ≥ W_0(18/(πε²)) / (4 a²)`, including the removable `0/0` point `β = L`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c017"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem theorem5_chebyshev_signum : ∀ (a ε β w18 w72 wu : ℝ) (M : ℕ),\n  0 < a →\n    a < 1 →\n      0 < ε →\n        ε < 3 / √(8 * Real.pi * Real.log 2) →\n          0 < w18 →\n            w18 * Real.exp w18 = 18 / (Real.pi * ε ^ 2) →\n              0 < w72 →\n                w72 * Real.exp w72 = 72 / (Real.pi * ε ^ 2) →\n                  w18 / (4 * a ^ 2) ≤ β →\n                    -1 < wu →\n                      wu * Real.exp wu =\n                          1 / Real.exp 1 * (1 / β * Real.log (3 / √(2 * Real.pi) * (1 / (ε * √w72))) - 1) →\n                        1 ≤ M →\n                          √(w72 * β * Real.exp (wu + 1)) ≤ ↑M →\n                            (∀ x ∈ Set.Icc (-1) (-a) ∪ Set.Icc a 1,\n                                |Qatlib.Papers.CompQSPBernt25.MainResults.sourceSignum x -\n                                      Qatlib.Papers.CompQSPBernt25.MainResults.sourceSignumApprox M β x| <\n                                  ε) ∧\n                              ∀ x ∈ Set.Icc (-1) 1,\n                                |Qatlib.Papers.CompQSPBernt25.MainResults.sourceSignumApprox M β x| < 1 + 2 / 3 * ε",
+    "statement_sha256": "1bebb0b7388caf5e5d338e5212e004b2f1118b47174067ad5952d5d3e5cef0b4"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem5_chebyshev_signum_printed_quotient": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/GqspSynthesisAndSignum.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.GqspSynthesisAndSignum",
+    "note": "Literal printed Eq. (5.11) quotient form of Theorem 5: whenever `β ≠ L` (so `W_0(u) ≠ 0`),\nthe printed quotient `(L - β) / W_0(u)` equals `β e^{W_0(u) + 1}` and Eqs. (5.12)–(5.13) hold.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c017"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem theorem5_chebyshev_signum_printed_quotient : ∀ (a ε β w18 w72 wu : ℝ) (M : ℕ),\n  0 < a →\n    a < 1 →\n      0 < ε →\n        ε < 3 / √(8 * Real.pi * Real.log 2) →\n          0 < w18 →\n            w18 * Real.exp w18 = 18 / (Real.pi * ε ^ 2) →\n              0 < w72 →\n                w72 * Real.exp w72 = 72 / (Real.pi * ε ^ 2) →\n                  w18 / (4 * a ^ 2) ≤ β →\n                    -1 < wu →\n                      wu ≠ 0 →\n                        wu * Real.exp wu =\n                            1 / Real.exp 1 * (1 / β * Real.log (3 / √(2 * Real.pi) * (1 / (ε * √w72))) - 1) →\n                          1 ≤ M →\n                            √(w72 * (Real.log (3 / √(2 * Real.pi) * (1 / (ε * √w72))) - β) / wu) ≤ ↑M →\n                              (∀ x ∈ Set.Icc (-1) (-a) ∪ Set.Icc a 1,\n                                  |Qatlib.Papers.CompQSPBernt25.MainResults.sourceSignum x -\n                                        Qatlib.Papers.CompQSPBernt25.MainResults.sourceSignumApprox M β x| <\n                                    ε) ∧\n                                ∀ x ∈ Set.Icc (-1) 1,\n                                  |Qatlib.Papers.CompQSPBernt25.MainResults.sourceSignumApprox M β x| < 1 + 2 / 3 * ε",
+    "statement_sha256": "dac6b5030871bc9d6f80f4d1dbf6ef0651a9ee674b7522e1e20ff2156bef9c52"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem6_missing_bound_counterexample": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/PrintedErrataCounterexamples.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.PrintedErrataCounterexamples",
+    "note": "`F(z) = z + z⁻¹` satisfies all printed hypotheses of Appendix A.1, Theorem 6\n(real Laurent polynomial of degree `d = 1` with parity `1 mod 2`), yet `|F(1)|² = 4 > 1`,\nso no real Laurent polynomial `G` can satisfy Eq. (A.10).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CompQSPBernt25",
+        "supplemental": "s013"
+      }
+    ],
+    "statement": "theorem theorem6_missing_bound_counterexample : ∃ F,\n  Qatlib.Papers.CompQSPBernt25.MainResults.sourceLaurentDegree F = 1 ∧\n    (∀ k ∈ F.coeff.support, k % 2 = 1 % 2) ∧\n      ¬∃ G,\n          ∀ (z : ℂˣ),\n            ‖↑z‖ = 1 →\n              ‖Qatlib.Papers.CompQSPBernt25.MainResults.evalSourceRealLaurent F z‖ ^ 2 +\n                  ‖Qatlib.Papers.CompQSPBernt25.MainResults.evalSourceRealLaurent G z‖ ^ 2 =\n                1",
+    "statement_sha256": "f71db1cfa1b3e2b89b0a42530a0e40ff368828cc2edfb28548419489b8fdadd8"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem8_fejer_riesz": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/ExactTheorem4AndLemmas.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.ExactTheorem4AndLemmas",
+    "note": "Appendix B.1, Theorem 8 (Fejér–Riesz, Eqs. B.1–B.2): if a complex Laurent polynomial\n`F ∈ ℂ[z, z⁻¹]` is real and nonnegative on the unit circle `𝕋`, then there exists\n`f ∈ ℂ[z]` with `‖f(z)‖² = F(z)` on `𝕋`, and whenever `F ≠ 0` (i.e. `f ≠ 0`) `f` has no\nroots in the open unit disk `𝔻`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem theorem8_fejer_riesz : ∀ (F : LaurentPolynomial ℂ),\n  (∀ (z : ℂˣ),\n      ‖↑z‖ = 1 →\n        (Qatlib.Papers.CompQSPBernt25.MainResults.evalComplexLaurent F z).im = 0 ∧\n          0 ≤ (Qatlib.Papers.CompQSPBernt25.MainResults.evalComplexLaurent F z).re) →\n    ∃ f,\n      (∀ (z : ℂˣ),\n          ‖↑z‖ = 1 →\n            ↑(‖Polynomial.eval (↑z) f‖ ^ 2) = Qatlib.Papers.CompQSPBernt25.MainResults.evalComplexLaurent F z) ∧\n        (F ≠ 0 → ∀ (z : ℂ), ‖z‖ < 1 → Polynomial.eval z f ≠ 0)",
+    "statement_sha256": "b27818d8573783fbabce09b7bb006f237c6fd83f7085f60df94df66324dedb1c"
+  },
+  "Qatlib.Papers.CompQSPBernt25.MainResults.theorem9_schwarz_integral": {
+    "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/ExactTheorem4AndLemmas.lean",
+    "module": "QatlibQuantumSimulation.Papers.CompQSPBernt25.MainResults.ExactTheorem4AndLemmas",
+    "note": "Appendix B.2, Theorem 9 (Eq. B.3): if `f` is holomorphic on `𝔻` and continuous on `𝔻̄`\n(in particular holomorphic on `𝔻̄`), then for every `z ∈ 𝔻`,\n`f(z) = (1/(2πi)) ∮_𝕋 ((z' + z)/(z' - z)) Re(f(z')) dz'/z' + i Im(f(0))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c020"
+        ],
+        "paper_id": "CompQSPBernt25"
+      }
+    ],
+    "statement": "theorem theorem9_schwarz_integral : ∀ (f : ℂ → ℂ),\n  DiffContOnCl ℂ f (Metric.ball 0 1) →\n    ∀ (z : ℂ),\n      ‖z‖ < 1 →\n        f z =\n          ((2 * ↑Real.pi * Complex.I)⁻¹ * ∮ (u : ℂ) in C(0, 1), (u + z) / (u - z) * ↑(f u).re / u) +\n            Complex.I * ↑(f 0).im",
+    "statement_sha256": "d9605b5bf14328d31e523d8838a9918851650752cea525d66cd3c9914928203a"
   },
   "Qatlib.Papers.CompQSPBernt25.MainResults.unit_circle_open_ball_cutoff_eq": {
     "file": "QatlibQuantumSimulation/Papers/CompQSPBernt25/MainResults/SchwarzPV.lean",

@@ -1,0 +1,707 @@
+{
+  "dimensions": {
+    "asymptotic": {
+      "boundary": "Exact printed Theorem 4 asymptotic O((d/ε) log(d/ε)) (c005) and the p.12 uniform-in-d O(d log(1/η)) unitarity scaling without log d (c001) are proved in full (Grade A). For c004 (Theorem 3), the Eq. (4.11) scaling O((d/δ) log(d/(δε))) is proved for the repaired threshold while printed Eq. (4.8) is refuted by e001 (substantial coverage; Grade B ceiling due to confirmed counterexample e001).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_unitarity_uniform_degree_scale": {
+              "coverage": "full",
+              "note": "Proves N ≤ C_δ d log(2/η) uniformly in d ≥ 1 at fixed δ ∈ (0, 1), resolving p.12 O(d log(1/η)) without log d."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_asymptotic": {
+              "coverage": "full",
+              "note": "Proves exact printed Theorem 4 Eq. (4.16) joint asymptotic N₀(ε/4, ε/(5(d+1)), d) = O((d/ε) log(d/ε))."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.corrected_grid_bound": {
+              "coverage": "full",
+              "note": "Proves Eq. (4.11) joint scaling O((d/δ) log(d/(δε))) for the repaired Theorem 3 grid threshold."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_coefficient_scale": {
+              "coverage": "restricted",
+              "note": "Repaired Algorithm 1 scaling achieving coefficient precision < ε; printed Eq. (4.8) is refuted by e001."
+            }
+          },
+          "extent": "substantial"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_asymptotic": {
+              "coverage": "full",
+              "note": "Proves exact printed Theorem 4 Eq. (4.16) joint asymptotic N₀(ε/4, ε/(5(d+1)), d) = O((d/ε) log(d/ε))."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Verify Algorithm 1 & 2 asymptotic grid complexities (4.11) O((d/δ) log(d/(δε))), (4.16) O((d/ε) log(d/ε)), and the p.12 uniform-in-d O(d log(1/η)) unitarity scaling at fixed δ."
+    },
+    "circuit": {
+      "boundary": "Theorem 1 GQSP synthesis (c016), Proposition A.1.1 matrix form (c014), and Theorem 7 Real QSP circuit synthesis (c015) are proved in full (Grade A). Printed Theorem 6 (c018) omits |F| ≤ 1 on T and is refuted by e004; its repaired circuit synthesis under |F| ≤ 1 is proved in full (substantial coverage; Grade B ceiling due to confirmed counterexample e004).",
+      "claims": {
+        "c014": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.gqspMatrix_unitary": {
+              "coverage": "partial_support",
+              "note": "Word-level unitarity of the GQSP phase product."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.gqsp_matrix_form": {
+              "coverage": "full",
+              "note": "Proposition A.1.1 Eqs. (A.1)–(A.2) complete 2×2 GQSP matrix form on T."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.gqsp_second_row": {
+              "coverage": "full",
+              "note": "Entrywise second row of the GQSP matrix."
+            }
+          },
+          "extent": "full"
+        },
+        "c015": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.exists_real_qsp_chebyshev_phases": {
+              "coverage": "full",
+              "note": "Theorem 7 Eq. (A.15) exact Real QSP circuit product with d+1 principal-value phase angles."
+            }
+          },
+          "extent": "full"
+        },
+        "c016": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.gqsp_pair_synthesis": {
+              "coverage": "partial_support",
+              "note": "Inductive GQSP circuit synthesis from any complementary pair (P, Q)."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem1_gqsp_synthesis": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (1.2) exact GQSP circuit synthesis with λ, (θ_j), (φ_j) ∈ (−π, π]."
+            }
+          },
+          "extent": "full"
+        },
+        "c018": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.exists_source_laurent_qsp_of_support": {
+              "coverage": "restricted",
+              "note": "Repaired Theorem 6 Eq. (A.11) circuit product under |F(z)| ≤ 1 on T; printed statement omits |F| ≤ 1 (e004)."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.exists_source_laurent_qsp_word": {
+              "coverage": "partial_support",
+              "note": "Compressed real signal to Laurent QSP matrix product."
+            }
+          },
+          "extent": "substantial"
+        }
+      },
+      "target": "Verify GQSP synthesis (Theorem 1), GQSP matrix form (Proposition A.1.1), Laurent QSP (Theorem 6), and Real QSP (Theorem 7)."
+    },
+    "math": {
+      "boundary": "All 17 genuinely true mathematical claims (c001, c002, c003, c005, c006, c007, c008, c009, c010, c011, c012, c013, c015, c016, c017, c019, c020) are proved in full (Grade A), including exact printed Theorem 4 (without any threshold modification), the uniform-in-d Algorithm 1 unitarity bound, Theorem 1 GQSP synthesis, Theorem 5 Chebyshev signum, Lemmas 4.3.1–4.3.3, Fejér–Riesz, and Schwarz. The 3 genuinely false printed claims (c004 Theorem 3 Eq. (4.8), c018 Theorem 6 missing |F| ≤ 1, c021 Theorem 10 continuous Plemelj) each have both machine-checked Lean counterexamples (e001, e004, e002) and full repaired positive theorems (substantial coverage; Grade B is the strict mathematical ceiling for refuted printed statements).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_phiTilde_decay_bound": {
+              "coverage": "partial_support",
+              "note": "Explicit exponential decay bound on Φ̃(P, Q̃_N) via de la Vallée Poussin L^4 DFT truncation."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_unitarity_uniform_degree_scale": {
+              "coverage": "full",
+              "note": "Proves Algorithm 1 achieves unitarity loss Φ̃(P, Q̃_N) < η at uniform-in-d grid size N ≤ C_δ d log(2/η) for fixed δ ∈ (0, 1)."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_threshold": {
+              "coverage": "full",
+              "note": "Exact printed Theorem 4 Eq. (4.14)–(4.15): Algorithm 2 with (1 − ε/4) rescaling and N ≥ N₀(ε/4, ε/(5(d+1)), d) achieves Φ(P, Q̃_{2,N}) < ε."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.boundaryCanonical_exists": {
+              "coverage": "full",
+              "note": "Existence of canonical complementary polynomial solving Problem 1 with no roots in D."
+            },
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.boundaryCanonical_unique": {
+              "coverage": "full",
+              "note": "Uniqueness of canonical complementary polynomial (fixing phase via Q(0) > 0)."
+            },
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.deflatedSchwarzAndFilter": {
+              "coverage": "full",
+              "note": "Interior contour integral representation (1.4a) with boundary root deflation Q₀."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.boundary_complement_schwarz_pv": {
+              "coverage": "full",
+              "note": "Boundary Cauchy principal value representation (1.4b) on T."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.card_source_complement_phase_classes": {
+              "coverage": "partial_support",
+              "note": "Exact phase-class count of all complementary polynomials from §1.2/§2.1."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_exterior_schwarz": {
+              "coverage": "full",
+              "note": "Exterior contour integral representation (1.4c) on C \\ D̄."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_gap_circle_multiplicity": {
+              "coverage": "partial_support",
+              "note": "Proves 1 − |P|² has even boundary root multiplicity 2α_j matching Q₀."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.deflatedFourierRootFactorForm": {
+              "coverage": "full",
+              "note": "Boundary-root-deflated Fourier multiplier identity on T."
+            },
+            "Qatlib.Concepts.LaurentPolys.CanonicalComplementFFT.canonicalComplementLogSeries_exp": {
+              "coverage": "full",
+              "note": "Fourier multiplier Π representation (1.6)–(1.7) on T."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.theorem3CorrectedCoefficients": {
+              "coverage": "restricted",
+              "note": "Repaired Theorem 3 with r = min(2, r_δ) and N ≥ d + 1; printed Eq. (4.8) is refuted by e001."
+            }
+          },
+          "extent": "substantial"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_threshold": {
+              "coverage": "full",
+              "note": "Exact printed Theorem 4 Eq. (4.14)–(4.15): Algorithm 2 with (1 − ε/4) rescaling and N ≥ N₀(ε/4, ε/(5(d+1)), d) achieves Φ(P, Q̃_{2,N}) < ε."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.algorithm1CoefficientProgramCorrected": {
+              "coverage": "full",
+              "note": "Algorithm 1 radix-2 FFT pipeline recovering all d+1 coefficients of Q to error < ε."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_coefficient_scale": {
+              "coverage": "full",
+              "note": "Sufficient Algorithm 1 grid size achieving coefficient accuracy < ε."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_threshold": {
+              "coverage": "full",
+              "note": "Exact printed Theorem 4 Eq. (4.14)–(4.15): Algorithm 2 with (1 − ε/4) rescaling and N ≥ N₀(ε/4, ε/(5(d+1)), d) achieves Φ(P, Q̃_{2,N}) < ε."
+            }
+          },
+          "extent": "full"
+        },
+        "c008": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.exists_phase_multiple_real_complement": {
+              "coverage": "full",
+              "note": "Corollary 2.1 phase-equivalence form for any canonical complementary polynomial."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.exists_real_boundaryCanonical": {
+              "coverage": "full",
+              "note": "Corollary 2.1: real P yields real canonical Q."
+            }
+          },
+          "extent": "full"
+        },
+        "c009": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.metricLossEquivalence": {
+              "coverage": "full",
+              "note": "Proposition 4.1.1 Eq. (4.3) two-sided equivalence between Φ and Φ̃."
+            }
+          },
+          "extent": "full"
+        },
+        "c010": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.corollary31MetricBounds": {
+              "coverage": "full",
+              "note": "Corollary 3.1 Eqs. (4.12)–(4.13) bounds on Φ and Φ̃ from coefficient accuracy < ε."
+            }
+          },
+          "extent": "full"
+        },
+        "c011": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.lemma_4_3_1_fourier_decay": {
+              "coverage": "full",
+              "note": "Lemma 4.3.1 Eq. (4.19): |a_n| ≤ M(r) r^{-|n|} for r ∈ (1, R)."
+            }
+          },
+          "extent": "full"
+        },
+        "c012": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.lemma_4_3_2_annulus_bound": {
+              "coverage": "full",
+              "note": "Lemma 4.3.2 Eq. (4.36): |P(z) P*(1/z)| ≤ 1 − δ on the annulus A(r_δ)."
+            }
+          },
+          "extent": "full"
+        },
+        "c013": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.lemma_4_3_3_log_bound": {
+              "coverage": "full",
+              "note": "Lemma 4.3.3 Eq. (4.44): M(r_δ) ≤ log(1/δ)."
+            }
+          },
+          "extent": "full"
+        },
+        "c015": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.exists_real_qsp_chebyshev_phases": {
+              "coverage": "full",
+              "note": "Theorem 7 Eq. (A.14)–(A.15) existence of real Laurent G and Real QSP phases."
+            }
+          },
+          "extent": "full"
+        },
+        "c016": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.gqsp_pair_synthesis": {
+              "coverage": "partial_support",
+              "note": "Inductive GQSP synthesis from any complementary pair (P, Q) of degree ≤ d."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem1_gqsp_synthesis": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (1.1)–(1.2): complementary polynomial Q existence and GQSP phase-factor synthesis."
+            }
+          },
+          "extent": "full"
+        },
+        "c017": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem5_chebyshev_signum": {
+              "coverage": "full",
+              "note": "Theorem 5 Eqs. (5.12)–(5.13) in implicit Lambert-W form."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem5_chebyshev_signum_printed_quotient": {
+              "coverage": "full",
+              "note": "Theorem 5 Eqs. (5.11)–(5.13) Chebyshev signum approximation under exact printed Lambert-W thresholds."
+            }
+          },
+          "extent": "full"
+        },
+        "c018": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.exists_source_laurent_qsp_of_support": {
+              "coverage": "restricted",
+              "note": "Repaired Theorem 6 adding the missing |F(z)| ≤ 1 on T hypothesis; printed statement is refuted by e004."
+            }
+          },
+          "extent": "substantial"
+        },
+        "c019": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem8_fejer_riesz": {
+              "coverage": "full",
+              "note": "Theorem 8 Eqs. (B.1)–(B.2) Fejér–Riesz factorization with outer factor having no roots in D."
+            }
+          },
+          "extent": "full"
+        },
+        "c020": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem9_schwarz_integral": {
+              "coverage": "full",
+              "note": "Theorem 9 Eq. (B.3) Schwarz integral formula on the unit disk."
+            }
+          },
+          "extent": "full"
+        },
+        "c021": {
+          "core": false,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.boundary_complement_schwarz_pv_exists": {
+              "coverage": "partial_support",
+              "note": "Existence of the excised B.4 principal value for smooth positive profiles at every point of T."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.polynomial_normalized_circle_schwarz_pv": {
+              "coverage": "restricted",
+              "note": "Repaired smooth-profile boundary principal value sufficient for Theorem 2; printed continuous-only Theorem 10 is refuted by e002."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.unit_circle_open_ball_cutoff_eq": {
+              "coverage": "partial_support",
+              "note": "Equivalence of Eq. (B.4) open-ball excision with symmetric angular cutoff on T."
+            }
+          },
+          "extent": "substantial"
+        }
+      },
+      "target": "Verify all mathematical theorems, propositions, lemmas, and corollaries in CompQSPBernt25 (Theorems 1–10, Corollaries 2.1, 2.2, 3.1, Proposition 4.1.1, Lemmas 4.3.1–4.3.3, and Algorithm 1/2 correctness)."
+    },
+    "resource": {
+      "boundary": "Algorithm 1 specification & O(N log N) arithmetic cost (c006), Algorithm 2 exact printed sample count & arithmetic cost (c005, c007), and the uniform-in-d O(d log(1/η)) sample count for unitarity loss (c001) are proved in full (Grade A). Printed Theorem 3 Eq. (4.8) (c004) is refuted by e001 and repaired with the corrected threshold achieving the same O((d/δ) log(d/(δε))) resource scaling (substantial coverage; Grade B ceiling due to confirmed counterexample e001).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_fft_work": {
+              "coverage": "full",
+              "note": "Exact O(N log N) arithmetic operation ledger (≤ 16(m+1)2^m) for Algorithm 1."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_unitarity_uniform_degree_scale": {
+              "coverage": "full",
+              "note": "Uniform-in-d O(d log(1/η)) FFT sample count for Algorithm 1 unitarity accuracy η."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_two_fft_work": {
+              "coverage": "full",
+              "note": "Exact O(N log N) arithmetic operation ledger (≤ 16(m+1)2^m) for Algorithm 2 including rescaling."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_asymptotic": {
+              "coverage": "full",
+              "note": "Exact printed Algorithm 2 Eq. (4.16) O((d/ε) log(d/ε)) sample grid budget."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.algorithm1CoefficientProgramCorrected": {
+              "coverage": "restricted",
+              "note": "Exact multiplication, addition, log, and exp operation counts for repaired Algorithm 1; printed Eq. (4.8) is refuted by e001."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.corrected_grid_bound": {
+              "coverage": "full",
+              "note": "Repaired Theorem 3 sample count bounded by 64(d/δ)(1 + log(d/(δε)))."
+            }
+          },
+          "extent": "substantial"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_two_fft_work": {
+              "coverage": "full",
+              "note": "Exact O(N log N) arithmetic operation ledger (≤ 16(m+1)2^m) for Algorithm 2 including rescaling."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_asymptotic": {
+              "coverage": "full",
+              "note": "Exact printed Algorithm 2 Eq. (4.16) O((d/ε) log(d/ε)) sample grid budget."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_threshold": {
+              "coverage": "full",
+              "note": "Exact printed Eq. (4.14) sample threshold achieves Φ(P, Q̃_{2,N}) < ε."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.ProfileFftBound.radixTwoNormalisedFourier_semantics_cost": {
+              "coverage": "partial_support",
+              "note": "Underlying radix-2 normalized FFT multiplication and addition counts."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_coefficient_scale": {
+              "coverage": "full",
+              "note": "Sufficient O((d/δ) log(d/(δε))) FFT grid size for Algorithm 1."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_one_fft_work": {
+              "coverage": "full",
+              "note": "Exact O(N log N) arithmetic operation ledger (≤ 16(m+1)2^m) for Algorithm 1."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "Qatlib.Concepts.LaurentPolys.BoundaryCanon.algorithm2TotalCostEndpoint": {
+              "coverage": "full",
+              "note": "Combined explicit sample and arithmetic cost endpoint for Algorithm 2."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.source_algorithm_two_fft_work": {
+              "coverage": "full",
+              "note": "Exact O(N log N) arithmetic operation ledger (≤ 16(m+1)2^m) for Algorithm 2 including rescaling."
+            },
+            "Qatlib.Papers.CompQSPBernt25.MainResults.theorem4_exact_printed_asymptotic": {
+              "coverage": "full",
+              "note": "Exact printed Algorithm 2 Eq. (4.16) O((d/ε) log(d/ε)) sample grid budget."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Verify exact FFT arithmetic work O(N log N) and sufficient sample grid sizes N for Algorithm 1 and Algorithm 2."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "asymptotic": "PDF p. 12 asserts Algorithm 1 reaches unitarity accuracy η with N = O(d log(1/η)) uniformly in d at fixed δ > 0, and Theorem 4 asserts O((d/ε) log(d/ε)) for Algorithm 2.",
+        "math": "PDF pp. 10–12, Remark 3.1.1 and Theorem 4 assert uniform complementarity residual control for Algorithm 2 and unitarity loss Φ̃(P, Q̃_N) < η for Algorithm 1 at fixed δ > 0.",
+        "resource": "PDF pp. 10–12 assert explicit sample counts N for Algorithm 1 unitarity accuracy and Algorithm 2 residual accuracy together with O(N log N) FFT work."
+      },
+      "c002": {
+        "math": "Theorem 2 (p. 2, Eqs. 1.4a–1.4c, 1.5) asserts existence, uniqueness up to phase without roots in D, and the three-branch contour integral formula (interior, boundary principal value, exterior) with boundary root factor Q₀."
+      },
+      "c003": {
+        "math": "Corollary 2.2 (p. 3, Eqs. 1.6–1.7) asserts equivalence of (1.4b) on T to Q(e^{iθ}) = Q₀(e^{iθ}) exp(Π[log((1−|P|²)/|Q₀|²)])."
+      },
+      "c004": {
+        "asymptotic": "Theorem 3 Eq. (4.11) asserts N₀(ε, δ, d) = O((d/δ) log(d/(δε))).",
+        "math": "Theorem 3 (p. 11, Eqs. 4.8–4.10) asserts |q_n − q̃_n| < ε for all n ∈ [d]₀ whenever N ≥ N₀(ε, δ, d) with r_δ = (1/(1−δ))^{1/d}.",
+        "resource": "Theorem 3 Eq. (4.8) and (4.11) prescribe the sufficient FFT grid length N for Algorithm 1 coefficient error < ε."
+      },
+      "c005": {
+        "asymptotic": "Theorem 4 Eq. (4.16) asserts N₀(ε/4, ε/(5(d+1)), d) = O((d/ε) log(d/ε)).",
+        "math": "Theorem 4 (p. 12, Eqs. 4.14–4.15) asserts Algorithm 2 with N ≥ N₀(ε/4, ε/(5(d+1)), d) satisfies Φ(P, Q̃_{2,N}) < ε for all ‖P‖_{T,∞} ≤ 1, 0 < ε < 1.",
+        "resource": "Theorem 4 Eqs. (4.14) and (4.16) prescribe the sufficient FFT grid length N for Algorithm 2 uniform residual < ε."
+      },
+      "c006": {
+        "math": "PDF p. 9, Algorithm 1 specifies the 4-FFT log-filter-exp algorithm for ‖P‖_{T,∞} ≤ 1 − δ recovering the d + 1 coefficients of Q to precision ε.",
+        "resource": "PDF p. 9, Eq. (3.13) and Eq. (4.11) assert O(N log N) arithmetic complexity and O((d/δ) log(d/(δε))) sufficient FFT grid size."
+      },
+      "c007": {
+        "math": "PDF pp. 10, 12, Algorithm 2 rescales P to (1 − ε/4)P and runs Algorithm 1 with precision ε/(5(d+1)) to guarantee Φ(P, Q̃_{2,N}) < ε.",
+        "resource": "PDF pp. 10, 12 assert O((d/ε) log(d/ε)) FFT grid size and O(N log N) arithmetic time including rescaling."
+      },
+      "c008": {
+        "math": "Corollary 2.1 (p. 3) asserts that for real P ∈ R[z], the canonical complementary polynomial satisfies Q ∈ R[z] up to a multiplicative phase."
+      },
+      "c009": {
+        "math": "Proposition 4.1.1 (p. 10, Eq. 4.3) asserts (2d+1)^{-1/2} Φ(P, Q) ≤ Φ̃(P, Q) ≤ (2d+1)^{1/2} Φ(P, Q) for deg P, deg Q ≤ d."
+      },
+      "c010": {
+        "math": "Corollary 3.1 (p. 12, Eqs. 4.12–4.13) asserts Φ(P, Q̃) < (d+1)(d+3)ε and Φ̃(P, Q̃) < 3(d+1)(2d+1)ε from |q_n − q̃_n| < ε."
+      },
+      "c011": {
+        "math": "Lemma 4.3.1 (p. 13, Eq. 4.19) asserts exponential Fourier decay |a_n| ≤ M(r) r^{-|n|} for r ∈ (1, R)."
+      },
+      "c012": {
+        "math": "Lemma 4.3.2 (p. 14, Eq. 4.36) asserts |P(z) P*(1/z)| ≤ 1 − δ on the annulus A(r_δ)."
+      },
+      "c013": {
+        "math": "Lemma 4.3.3 (p. 15, Eq. 4.44) asserts M(r_δ) ≤ log(1/δ) for the log-modulus profile on A(r_δ)."
+      },
+      "c014": {
+        "circuit": "Proposition A.1.1 (p. 24, Eqs. A.1–A.2) gives the exact 2×2 matrix realized by the GQSP phase-factor sequence (1.2) on T."
+      },
+      "c015": {
+        "circuit": "Theorem 7 (Appendix A.2, Eq. A.15) asserts existence of d+1 phase angles θ_j ∈ (−π, π] realizing the exact 2×2 Real QSP circuit product.",
+        "math": "Theorem 7 (Appendix A.2, Eq. A.14) asserts existence of real Laurent G satisfying |p(x)|² + |G(z)|² = 1 on T for bounded real p of parity d mod 2."
+      },
+      "c016": {
+        "circuit": "Theorem 1 (§1, Eq. 1.2) asserts existence of λ ∈ (−π, π] and (θ_j), (φ_j) ∈ (−π, π]^{d+1} realizing top row (P(z), Q(z)) via the GQSP circuit.",
+        "math": "Theorem 1 (§1, Eq. 1.1) asserts existence of a complementary polynomial Q ∈ C[z] of degree ≤ d with |P(z)|² + |Q(z)|² = 1 on T."
+      },
+      "c017": {
+        "math": "Theorem 5 (§5.4, Eqs. 5.11–5.13) asserts ‖sgn − h_M(·; β)‖_{∞, [−1,−a]∪[a,1]} < ε and ‖h_M(·; β)‖_{∞,[−1,1]} < 1 + (2/3)ε under the Lambert-W thresholds for β and M."
+      },
+      "c018": {
+        "circuit": "Theorem 6 (Appendix A.1, Eq. A.11) asserts existence of d+1 phase angles θ_j ∈ (−π, π] realizing the Laurent QSP matrix product (omitting |F| ≤ 1).",
+        "math": "Theorem 6 (Appendix A.1, Eq. A.10) asserts existence of real Laurent G with |F(z)|² + |G(z)|² = 1 on T for real Laurent F of degree d and parity d mod 2 (omitting |F| ≤ 1)."
+      },
+      "c019": {
+        "math": "Theorem 8 (Appendix B.1, Eqs. B.1–B.2) asserts Fejér–Riesz factorization F(z) = |f(z)|² on T for nonnegative real Laurent polynomial F, with f having no roots in D."
+      },
+      "c020": {
+        "math": "Theorem 9 (Appendix B.2, Eq. B.3) asserts the Schwarz integral formula for any f holomorphic on a neighborhood of the closed unit disk."
+      },
+      "c021": {
+        "math": "Theorem 10 (Appendix B.3, Eqs. B.4–B.6) asserts the Sokhotski–Plemelj boundary limit formula for any continuous density f on a positively oriented Jordan curve Γ."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified both Algorithm 2 exact printed Theorem 4 and the p.12 uniform-in-d O(d log(1/η)) unitarity loss bound in Lean via de la Vallée Poussin L^4 DFT truncation + exact Cauchy-Schwarz without any log d factor."
+      },
+      "c002": {
+        "errata": [
+          "e005"
+        ],
+        "test": "Verified Theorem 2 (existence, uniqueness, interior/boundary-PV/exterior formulas, and even residual multiplicity 2α_j) in Lean; confirmed §2.1 p.5 prose slip attributing even multiplicity to Q itself via complementary_simple_boundary_root (e005, typo)."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Corollary 2.2 Fourier multiplier identity on T with boundary root deflation in Lean."
+      },
+      "c004": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Tested printed Theorem 3 Eq. (4.8) at d = 1, P(z) = (1/4)z, δ = 3/4, ε = 1/2, N = 1: N₀ < 1 ≤ N holds while |q₁ − q̃₁| = 1/2 ≥ ε (e001, confirmed counterexample). Verified corrected Theorem 3 (r = min(2, r_δ), N ≥ d+1) and Eq. (4.11) scaling in Lean."
+      },
+      "c005": {
+        "errata": [],
+        "test": "Verified printed Theorem 4 Eqs. (4.14)–(4.16) verbatim in Lean: because δ = ε/4 < 1/4 automatically implies r_δ < 4/3 < 2 and N₀ ≥ d + 1, printed Eq. (4.14) is 100% valid with no correction needed."
+      },
+      "c006": {
+        "errata": [],
+        "test": "Verified Algorithm 1 radix-2 FFT semantics, O(N log N) arithmetic count, and Eq. (4.11) sufficient grid scale in Lean."
+      },
+      "c007": {
+        "errata": [],
+        "test": "Verified Algorithm 2 (1 − ε/4) rescaling, exact printed Eq. (4.14) threshold, O((d/ε) log(d/ε)) grid, and O(N log N) total arithmetic work in Lean."
+      },
+      "c008": {
+        "errata": [],
+        "test": "Verified Corollary 2.1 real-coefficient canonical complement existence and phase-multiple characterization in Lean."
+      },
+      "c009": {
+        "errata": [],
+        "test": "Verified Proposition 4.1.1 Eq. (4.3) two-sided equivalence between Φ and Φ̃ in Lean."
+      },
+      "c010": {
+        "errata": [],
+        "test": "Verified Corollary 3.1 Eqs. (4.12)–(4.13) bounds from coefficient errors in Lean."
+      },
+      "c011": {
+        "errata": [],
+        "test": "Verified Lemma 4.3.1 Eq. (4.19) contour-shift exponential Fourier decay bound in Lean."
+      },
+      "c012": {
+        "errata": [],
+        "test": "Verified Lemma 4.3.2 Eq. (4.36) annulus maximum-modulus bound in Lean."
+      },
+      "c013": {
+        "errata": [],
+        "test": "Verified Lemma 4.3.3 Eq. (4.44) logarithmic bound on the annulus in Lean."
+      },
+      "c014": {
+        "errata": [],
+        "test": "Verified Proposition A.1.1 Eqs. (A.1)–(A.2) exact 2×2 GQSP matrix form and unitarity in Lean."
+      },
+      "c015": {
+        "errata": [],
+        "test": "Verified Theorem 7 Eqs. (A.14)–(A.15) Real QSP Chebyshev phase synthesis in Lean."
+      },
+      "c016": {
+        "errata": [],
+        "test": "Verified Theorem 1 Eqs. (1.1)–(1.2) full GQSP complementary polynomial existence and inductive phase-factor synthesis in Lean."
+      },
+      "c017": {
+        "errata": [],
+        "test": "Verified Theorem 5 Eqs. (5.11)–(5.13) Chebyshev signum approximation via exact Jacobi-Anger Bessel-erf analysis and Lambert-W monotonicity in Lean."
+      },
+      "c018": {
+        "errata": [
+          "e004"
+        ],
+        "test": "Tested printed Theorem 6 at F(z) = z + z⁻¹: |F(1)|² = 4 > 1 makes Eq. (A.10) unsolvable (e004, confirmed counterexample). Verified full repaired Theorem 6 under |F(z)| ≤ 1 on T in Lean."
+      },
+      "c019": {
+        "errata": [],
+        "test": "Verified Theorem 8 Fejér–Riesz factorization with outer factor having no roots in D in Lean."
+      },
+      "c020": {
+        "errata": [],
+        "test": "Verified Theorem 9 Schwarz integral formula for holomorphic functions on a neighborhood of the closed unit disk in Lean."
+      },
+      "c021": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Constructed continuous density f on T with f(1) = 0 whose excised Cauchy principal value diverges to +∞ as ε ↓ 0 (e002, confirmed counterexample). Verified smooth-profile boundary Schwarz principal value needed for Theorem 2 in Lean."
+      }
+    },
+    "contributions": {
+      "Appendix A.1, Proposition A.1.1 (Eqs. A.1–A.2), GQSP matrix form": [
+        "c014"
+      ],
+      "Appendix A.1, Theorem 6 (Eqs. A.10–A.11), Laurent QSP": [
+        "c018"
+      ],
+      "Appendix A.2, Theorem 7 (Eqs. A.14–A.15), Real QSP": [
+        "c015"
+      ],
+      "Appendix B.1, Theorem 8 (Eqs. B.1–B.2), Fejér–Riesz theorem": [
+        "c019"
+      ],
+      "Appendix B.2, Theorem 9 (Eq. B.3), Schwarz integral formula": [
+        "c020"
+      ],
+      "Appendix B.3, Theorem 10 (Eqs. B.4–B.6), Plemelj formula": [
+        "c021"
+      ],
+      "§1, Theorem 1 (Eqs. 1.1–1.2), GQSP synthesis": [
+        "c016"
+      ],
+      "§1–§2, Corollary 2.1, real complementary polynomials": [
+        "c008"
+      ],
+      "§1–§2, Corollary 2.2 (Eqs. 1.6–1.7), Fourier multiplier representation on T": [
+        "c003"
+      ],
+      "§1–§2, Theorem 2 (Eqs. 1.4–1.5), canonical complementary polynomial contour representation": [
+        "c002"
+      ],
+      "§3, Algorithm 1 & Eq. (3.13), FFT specification and arithmetic cost": [
+        "c006"
+      ],
+      "§3–§4, Algorithm 2 & Theorem 4 (Eqs. 4.14–4.16), uniform residual and asymptotic grid": [
+        "c005",
+        "c007"
+      ],
+      "§3–§5, Remark 3.1.1, p.12 uniform unitarity scale O(d log(1/η)), and Algorithm 2 comparison": [
+        "c001"
+      ],
+      "§4.1, Proposition 4.1.1 (Eq. 4.3), equivalence of Φ and Φ̃": [
+        "c009"
+      ],
+      "§4.2, Corollary 3.1 (Eqs. 4.12–4.13), metric bounds from coefficient accuracy": [
+        "c010"
+      ],
+      "§4.2, Theorem 3 (Eqs. 4.8–4.11), Algorithm 1 coefficient error threshold": [
+        "c004"
+      ],
+      "§4.3, Lemmas 4.3.1–4.3.3 (Eqs. 4.19, 4.36, 4.44), analytic decay and annulus bounds": [
+        "c011",
+        "c012",
+        "c013"
+      ],
+      "§5.4, Theorem 5 (Eqs. 5.11–5.13), Chebyshev signum approximation": [
+        "c017"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "d27891bda14aa286cf4c28e41edbe03fff0066ac",
+  "paper_id": "CompQSPBernt25",
+  "source_sha256": "8a7142e9e330a83755a496560bd52c5e6fae34326d9a0085353e1ff921b66753"
+}
