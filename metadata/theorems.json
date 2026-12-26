@@ -80888,6 +80888,102 @@
     "statement": "theorem binary_power : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (A B : Matrix I I ℂ) {n : ℕ},\n  0 < n →\n    have b := ‖A‖ + ‖B‖;\n    ‖((1 / 2) •\n              (Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiExponentialWord [A, B] (1 / ↑n) +\n                Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiExponentialWord [B, A] (1 / ↑n))) ^\n            n -\n          NormedSpace.exp (A + B)‖ ≤\n      b ^ 3 * Real.exp b / (3 * ↑n ^ 2)",
     "statement_sha256": "7ac4b5b8abf54fe5ef6e4b8e8809d62365f5490a14b56ef0b85cdd5ed06cf584"
   },
+  "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_binary_limit": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Corollary 2.2, `m = 2` specialization (p. 4)**:\n`exp(A + B) = lim_{n → ∞} [(1/2) (exp(A/n) exp(B/n) + exp(B/n) exp(A/n))]^n` in any unital\nBanach algebra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem corollary_2_2_binary_limit : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] (X Y : A),\n  Filter.Tendsto\n    (fun n =>\n      ((1 / 2) •\n          (NormedSpace.exp ((1 / ↑n) • X) * NormedSpace.exp ((1 / ↑n) • Y) +\n            NormedSpace.exp ((1 / ↑n) • Y) * NormedSpace.exp ((1 / ↑n) • X))) ^\n        n)\n    Filter.atTop (nhds (NormedSpace.exp (X + Y)))",
+    "statement_sha256": "83de8683147640f047fb409bb0c01cba1318c6bd9bd8fc74ab86f1a37082f5b2"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_fin_limit": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Corollary 2.2 (p. 4, indexed `Fin m` form)**.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem corollary_2_2_jordan_fin_limit : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] {m : ℕ}\n  (f : Fin m → A),\n  Filter.Tendsto (fun n => QatlibQuantumSimulation.BanachSuzuki23.jordanApproxFin n f) Filter.atTop\n    (nhds (NormedSpace.exp (∑ j, f j)))",
+    "statement_sha256": "d8fd16487e3b6e07383667a006ac06978f20b44ec2be55238bb487e51c8aa0fa"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_limit": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Corollary 2.2 (p. 4, list form)**: Generalized Lie-Trotter convergence for any finite list\nof elements in a unital Banach algebra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem corollary_2_2_jordan_limit : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] (xs : List A),\n  Filter.Tendsto (fun n => QatlibQuantumSimulation.BanachSuzuki23.jordanApprox n xs) Filter.atTop\n    (nhds (NormedSpace.exp xs.sum))",
+    "statement_sha256": "63ef2145e0adaf93f5b5a066831ecc4714da8590d3805ae62760e63bf9fb2ab5"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_suzuki_symmetrized_limit": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Remark 3.2 + Corollary 3.3 (p. 7)**: Convergence of Suzuki's symmetrized product\napproximations in any unital Banach algebra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem corollary_3_3_suzuki_symmetrized_limit : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] (B₀ : A)\n  (Bs : List A),\n  Filter.Tendsto (fun n => QatlibQuantumSimulation.BanachSuzuki23.suzukiSymmetrizedApprox n B₀ Bs) Filter.atTop\n    (nhds (NormedSpace.exp (B₀ + Bs.sum)))",
+    "statement_sha256": "e411b51f8a00542e4e1c4b75e42a9a5080f6d35cce21f93a77a60ae211c91217"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_fin_limit": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Corollary 3.3 (p. 7, indexed `Fin (2 * p + 1)` form)**.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem corollary_3_3_triple_fin_limit : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] {p : ℕ}\n  (f : Fin (2 * p + 1) → A),\n  Filter.Tendsto (fun n => QatlibQuantumSimulation.BanachSuzuki23.tripleApproxFin n f) Filter.atTop\n    (nhds (NormedSpace.exp (∑ j, f j)))",
+    "statement_sha256": "6f7be719b101447e8d1fe6e3b7ae15ae7a46cfb78c838489fd7bef0d25646bfd"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_limit": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Corollary 3.3 (p. 7, pair-list form)**: Generalized Lie-Trotter convergence for nested\nJordan triple products in any unital Banach algebra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem corollary_3_3_triple_limit : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] (a₀ : A)\n  (pairs : List (A × A)),\n  Filter.Tendsto (fun n => QatlibQuantumSimulation.BanachSuzuki23.tripleApprox n a₀ pairs) Filter.atTop\n    (nhds (NormedSpace.exp (a₀ + (List.map (fun pq => pq.1 + pq.2) pairs).sum)))",
+    "statement_sha256": "419a44e39ff2673e933845aac71be18f6c016891fd14c4f5bff841d4eb7aca1f"
+  },
   "QatlibQuantumSimulation.BanachSuzuki23.join_init": {
     "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/Coefficients.lean",
     "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.Coefficients",
@@ -80904,6 +81000,54 @@
     "statement": "theorem join_init : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : Algebra ℝ R] (A B : R),\n  QatlibQuantumSimulation.BanachSuzuki23.join (QatlibQuantumSimulation.BanachSuzuki23.init A)\n      (QatlibQuantumSimulation.BanachSuzuki23.init B) =\n    QatlibQuantumSimulation.BanachSuzuki23.init (A + B)",
     "statement_sha256": "726360234a04ba2d166770d65f30edffe1527969a7d06b9d1996e1c90c75290b"
   },
+  "QatlibQuantumSimulation.BanachSuzuki23.jordanProd_comm": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "Commutativity of the Jordan product: `X ∘ Y = Y ∘ X` (p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem jordanProd_comm : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : Algebra ℝ A] (X Y : A),\n  QatlibQuantumSimulation.BanachSuzuki23.jordanProd X Y = QatlibQuantumSimulation.BanachSuzuki23.jordanProd Y X",
+    "statement_sha256": "aef89c1c07f83970d656eda3bbc532bbe34ba058b20b596f6e8e36cb48cdf508"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_eq_jordanProd": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "Equivalence of the Jordan triple product with the Jordan-product formula\n`{ABC} = (A ∘ B) ∘ C + (C ∘ B) ∘ A - (A ∘ C) ∘ B = (ABC + CBA) / 2` (p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem jordanTriple_eq_jordanProd : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : Algebra ℝ A] (X Y Z : A),\n  QatlibQuantumSimulation.BanachSuzuki23.jordanTriple X Y Z =\n    QatlibQuantumSimulation.BanachSuzuki23.jordanProd (QatlibQuantumSimulation.BanachSuzuki23.jordanProd X Y) Z +\n        QatlibQuantumSimulation.BanachSuzuki23.jordanProd (QatlibQuantumSimulation.BanachSuzuki23.jordanProd Z Y) X -\n      QatlibQuantumSimulation.BanachSuzuki23.jordanProd (QatlibQuantumSimulation.BanachSuzuki23.jordanProd X Z) Y",
+    "statement_sha256": "47078d06a74cae5514ddbd01093bceb54e798f23407659bcaadaac058c772f94"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_symm_eq": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "When the two outer factors coincide, `{XYX} = XYX` (used in Remark 3.2, p. 7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem jordanTriple_symm_eq : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : Algebra ℝ A] (X Y : A),\n  QatlibQuantumSimulation.BanachSuzuki23.jordanTriple X Y X = X * Y * X",
+    "statement_sha256": "17a12875376d57cbd89264ecdff535b6444e6928b8dfaef0ee039fcd0c65d7a0"
+  },
   "QatlibQuantumSimulation.BanachSuzuki23.left_coefficients": {
     "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/Coefficients.lean",
     "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.Coefficients",
@@ -80919,6 +81063,54 @@
     ],
     "statement": "theorem left_coefficients : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : Algebra ℝ R] (A : R) (xs : List R),\n  List.foldl (fun v B => QatlibQuantumSimulation.BanachSuzuki23.join v (QatlibQuantumSimulation.BanachSuzuki23.init B))\n      (QatlibQuantumSimulation.BanachSuzuki23.init A) xs =\n    QatlibQuantumSimulation.BanachSuzuki23.init (A + xs.sum)",
     "statement_sha256": "e9e2372c5143dcb4d93ed8ef7fefa19eabbcef5b4533ece264cbb67e49922bbf"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanProd_le": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "Norm bound `‖X ∘ Y‖ ≤ ‖X‖ ‖Y‖` (p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem norm_jordanProd_le : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℝ A] (X Y : A),\n  ‖QatlibQuantumSimulation.BanachSuzuki23.jordanProd X Y‖ ≤ ‖X‖ * ‖Y‖",
+    "statement_sha256": "114036b6c907f73b0cfc5073e4137c2ca45f8ab4b869b4787222abcd905e9434"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanTriple_le": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "Norm bound `‖{XYZ}‖ ≤ ‖X‖ ‖Y‖ ‖Z‖` (p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem norm_jordanTriple_le : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℝ A] (X Y Z : A),\n  ‖QatlibQuantumSimulation.BanachSuzuki23.jordanTriple X Y Z‖ ≤ ‖X‖ * ‖Y‖ * ‖Z‖",
+    "statement_sha256": "b4a55392688874ac97632e771b1f2eb1da3cf51b5eab645a8ef989fea7625110"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.norm_pow_sub_pow_le": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "General Banach-algebra power difference inequality\n`‖x^n - y^n‖ ≤ n * ‖x - y‖ * M^(n - 1)` when `‖x‖ ≤ M` and `‖y‖ ≤ M` (Eqs. (2.2), (3.1)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem norm_pow_sub_pow_le : ∀ {A : Type u_1} [inst : NormedRing A] {x y : A} {M : ℝ},\n  0 ≤ M → ‖x‖ ≤ M → ‖y‖ ≤ M → ∀ (n : ℕ), ‖x ^ n - y ^ n‖ ≤ ↑n * ‖x - y‖ * M ^ (n - 1)",
+    "statement_sha256": "a8325774fe73522301ae99d04faa07f4a500c932b0f506ce108a9bac20634cb8"
   },
   "QatlibQuantumSimulation.BanachSuzuki23.odd_coefficients": {
     "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/Coefficients.lean",
@@ -80951,6 +81143,102 @@
     ],
     "statement": "theorem power_bound : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (xs ys : List (Matrix I I ℂ)) (H : Matrix I I ℂ) (b : ℝ)\n  (n : ℕ),\n  0 < n →\n    Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiMass xs ≤ b →\n      Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiMass ys ≤ b →\n        ‖H‖ ≤ b →\n          (∀ (t : ℝ),\n              ‖(1 / 2) •\n                      (Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiExponentialWord xs t +\n                        Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiExponentialWord ys t) -\n                    NormedSpace.exp (t • H)‖ ≤\n                Real.exp (|t| * b) * (|t| * b) ^ 3 / 3) →\n            ‖((1 / 2) •\n                      (Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiExponentialWord xs (1 / ↑n) +\n                        Qatlib.Concepts.TrotterFormula.SuzukiFourth.suzukiExponentialWord ys (1 / ↑n))) ^\n                    n -\n                  NormedSpace.exp H‖ ≤\n              b ^ 3 * Real.exp b / (3 * ↑n ^ 2)",
     "statement_sha256": "bb4b1bdbf2ab39ed541541a0e2b225267bba59a88dd1143ffafbefb72d72ac0b"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_eq": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Remark 3.2 (p. 7, reduction identity)**: Setting each outer pair to equal half-terms\n`((1/2) • B, (1/2) • B)` reduces the nested Jordan triple product directly to Suzuki's 1985\nsymmetrized exponential product `[11, Formula 3, Eq. (1.15)]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem remark_3_2_suzuki_symmetrized_eq : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℝ A] (t : ℝ) (B₀ : A) (Bs : List A),\n  QatlibQuantumSimulation.BanachSuzuki23.tripleStep t B₀ (List.map (fun B => ((1 / 2) • B, (1 / 2) • B)) Bs) =\n    QatlibQuantumSimulation.BanachSuzuki23.suzukiSymmetrizedStep t B₀ Bs",
+    "statement_sha256": "dbd689b90a72a6e9f137f23e967b9281a89496997cf9dfb5c09097c7a1336ece"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_error": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Remark 3.2 (p. 7, Suzuki symmetrized error bound)**: Direct consequence of Theorem 3.1\nfor Suzuki's 1985 symmetrized product `exp(B_p/(2n)) ⋯ exp(B_0/n) ⋯ exp(B_p/(2n))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem remark_3_2_suzuki_symmetrized_error : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] (B₀ : A)\n  (Bs : List A) {n : ℕ},\n  0 < n →\n    have b := ‖B₀‖ + (List.map norm Bs).sum;\n    ‖NormedSpace.exp (B₀ + Bs.sum) - QatlibQuantumSimulation.BanachSuzuki23.suzukiSymmetrizedApprox n B₀ Bs‖ ≤\n      1 / (3 * ↑n ^ 2) * b ^ 3 * Real.exp b",
+    "statement_sha256": "ea9aba4c03a1230485ddede0cf643fa565eb8c7491a31cf4221fa35e531bb2c7"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_fin": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Theorem 2.1 (pp. 2–4, indexed `Fin m` form)**: Exact indexed version for `A₁, …, Aₘ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem theorem_2_1_jordan_fin : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] {m : ℕ}\n  (f : Fin m → A) {n : ℕ},\n  0 < n →\n    ‖NormedSpace.exp (∑ j, f j) - QatlibQuantumSimulation.BanachSuzuki23.jordanApproxFin n f‖ ≤\n      1 / (3 * ↑n ^ 2) * (∑ j, ‖f j‖) ^ 3 * Real.exp (∑ j, ‖f j‖)",
+    "statement_sha256": "d9444689ac56e27bb40a3b68a63cfc5878057d729276301991f85337e6f0b5b6"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_list": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Theorem 2.1 (pp. 2–4, list form)**: For any finite list `xs` in a unital Banach algebra `A`\nand any `n ≥ 1`, the left-associated Jordan-Trotter product `g_n` satisfies\n`‖exp(∑ A_j) - g_n({A_j})‖ ≤ (1 / (3 n²)) (∑ ‖A_j‖)³ exp(∑ ‖A_j‖)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem theorem_2_1_jordan_list : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] (xs : List A)\n  {n : ℕ},\n  0 < n →\n    ‖NormedSpace.exp xs.sum - QatlibQuantumSimulation.BanachSuzuki23.jordanApprox n xs‖ ≤\n      1 / (3 * ↑n ^ 2) * (List.map norm xs).sum ^ 3 * Real.exp (List.map norm xs).sum",
+    "statement_sha256": "febc87113a8764a0895f8b387a84e7be71d890fc0b2f7102391dcf9487e47942"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_fin": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Theorem 3.1 (pp. 4–7, indexed `Fin (2 * p + 1)` form)**: Exact indexed statement matching\n`A₁, A₂, A₃, …, A_{2p}, A_{2p+1}` in Theorem 3.1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem theorem_3_1_triple_fin : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] {p : ℕ}\n  (f : Fin (2 * p + 1) → A) {n : ℕ},\n  0 < n →\n    ‖NormedSpace.exp (∑ j, f j) - QatlibQuantumSimulation.BanachSuzuki23.tripleApproxFin n f‖ ≤\n      1 / (3 * ↑n ^ 2) * (∑ j, ‖f j‖) ^ 3 * Real.exp (∑ j, ‖f j‖)",
+    "statement_sha256": "2c243cfe13285072bbc7613e42a20160bf4ba843773408b913c8b64eb6736565"
+  },
+  "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_list": {
+    "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/GeneralBanachAlgebra.lean",
+    "module": "QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra",
+    "note": "**Theorem 3.1 (pp. 4–7, pair-list form)**: For center `a₀` and any finite list of pairs\n`pairs = [(A₂, A₃), …, (A_{2p}, A_{2p+1})]` in a unital Banach algebra `A` and any `n ≥ 1`,\n`‖exp(∑ A_j) - h_n({A_j})‖ ≤ (1 / (3 n²)) (∑ ‖A_j‖)³ exp(∑ ‖A_j‖)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BanachSuzuki23"
+      }
+    ],
+    "statement": "theorem theorem_3_1_triple_list : ∀ {A : Type u_1} [inst : NormedRing A] [NormOneClass A] [inst_2 : NormedAlgebra ℝ A] [CompleteSpace A] (a₀ : A)\n  (pairs : List (A × A)) {n : ℕ},\n  0 < n →\n    have S := a₀ + (List.map (fun pq => pq.1 + pq.2) pairs).sum;\n    have b := ‖a₀‖ + (List.map (fun pq => ‖pq.1‖ + ‖pq.2‖) pairs).sum;\n    ‖NormedSpace.exp S - QatlibQuantumSimulation.BanachSuzuki23.tripleApprox n a₀ pairs‖ ≤\n      1 / (3 * ↑n ^ 2) * b ^ 3 * Real.exp b",
+    "statement_sha256": "7497290d8992903d808a2d198a00a8031d2bc5171787c552745cc9cb903a0e8c"
   },
   "QatlibQuantumSimulation.BanachSuzuki23.triple_error": {
     "file": "QatlibQuantumSimulation/Papers/BanachSuzuki23/LocalError.lean",

@@ -52,39 +52,11 @@
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.join_init",
-      "claims": [
-        "c001"
-      ],
-      "note": "The Jordan average agrees through degree two for any real associative algebra."
-    },
-    {
-      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.left_coefficients",
-      "claims": [
-        "c001"
-      ],
-      "note": "All left folds have the required degree-two coefficients. The remainder for arbitrary lengths is open."
-    },
-    {
       "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_error",
       "claims": [
         "c001"
       ],
       "note": "The one-step remainder is controlled for arbitrary finite complex matrices with two summands."
-    },
-    {
-      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.power_bound",
-      "claims": [
-        "c001"
-      ],
-      "note": "The power inequality converts the cubic local estimate to the desired constant for a controlled word pair."
-    },
-    {
-      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_power",
-      "claims": [
-        "c001"
-      ],
-      "note": "Every positive n and the stated constant are proved for two finite complex matrices. No commutation is required."
     },
     {
       "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_limit",
@@ -94,11 +66,109 @@
       "note": "The displayed two-term limit is proved for finite matrices."
     },
     {
-      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_init",
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_power",
+      "claims": [
+        "c001"
+      ],
+      "note": "Every positive n and the stated constant are proved for two finite complex matrices. No commutation is required."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_binary_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Full Corollary 2.2 m = 2 binary Lie-Trotter limit (p. 4) in any unital Banach algebra."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_fin_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Full indexed Fin m version of Corollary 2.2 (p. 4)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Full Corollary 2.2 (p. 4): generalized Lie-Trotter norm convergence for arbitrary finite lists in any unital Banach algebra."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_suzuki_symmetrized_limit",
+      "claims": [
+        "c004"
+      ],
+      "note": "Remark 3.2 + Corollary 3.3 (p. 7): norm convergence of Suzuki's symmetrized product in any unital Banach algebra."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_fin_limit",
+      "claims": [
+        "c004"
+      ],
+      "note": "Full indexed Fin (2p + 1) version of Corollary 3.3 (p. 7)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_limit",
+      "claims": [
+        "c004"
+      ],
+      "note": "Full Corollary 3.3 (p. 7): norm convergence of nested Jordan triple products for arbitrary 2p + 1 elements in any unital Banach algebra."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.join_init",
+      "claims": [
+        "c001"
+      ],
+      "note": "The Jordan average agrees through degree two for any real associative algebra."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.jordanProd_comm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Commutativity A ∘ B = B ∘ A of the Jordan product (p. 2)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_eq_jordanProd",
       "claims": [
         "c003"
       ],
-      "note": "A triple has the correct linear and quadratic terms with the middle position fixed."
+      "note": "Identity {ABC} = (A∘B)∘C + (C∘B)∘A - (A∘C)∘B = (ABC + CBA)/2 (p. 2)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_symm_eq",
+      "claims": [
+        "c004"
+      ],
+      "note": "Symmetrized triple identity {XYX} = XYX used in Remark 3.2 (p. 7)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.left_coefficients",
+      "claims": [
+        "c001"
+      ],
+      "note": "All left folds have the required degree-two coefficients. The remainder for arbitrary lengths is open."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanProd_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Submultiplicative norm bound ‖A ∘ B‖ ≤ ‖A‖ ‖B‖ (p. 2)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanTriple_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Submultiplicative norm bound ‖{ABC}‖ ≤ ‖A‖ ‖B‖ ‖C‖ (p. 2)."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.norm_pow_sub_pow_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "General Banach-algebra telescoping power inequality Eqs. (2.2), (3.1)."
     },
     {
       "fqn": "QatlibQuantumSimulation.BanachSuzuki23.odd_coefficients",
@@ -108,6 +178,55 @@
       "note": "The pair recursion covers every odd length at the coefficient level."
     },
     {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.power_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "The power inequality converts the cubic local estimate to the desired constant for a controlled word pair."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_eq",
+      "claims": [
+        "c004"
+      ],
+      "note": "Remark 3.2 (p. 7): equal outer half-terms reduce tripleStep verbatim to Suzuki's 1985 symmetrized product."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_error",
+      "claims": [
+        "c004"
+      ],
+      "note": "Remark 3.2 (p. 7): direct 1/(3n²) Suzuki symmetrized error estimate from Theorem 3.1."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_fin",
+      "claims": [
+        "c001"
+      ],
+      "note": "Full indexed Fin m version of Theorem 2.1 (pp. 2–4) in any unital Banach algebra."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_list",
+      "claims": [
+        "c001"
+      ],
+      "note": "Full Theorem 2.1 (pp. 2–4) for arbitrary finite lists in any unital Banach algebra with exact 1/(3n²) constant."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_fin",
+      "claims": [
+        "c003"
+      ],
+      "note": "Full indexed Fin (2p + 1) version of Theorem 3.1 (pp. 4–7) in any unital Banach algebra."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_list",
+      "claims": [
+        "c003"
+      ],
+      "note": "Full Theorem 3.1 (pp. 4–7) for arbitrary odd length 2p + 1 in any unital Banach algebra with exact 1/(3n²) constant."
+    },
+    {
       "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_error",
       "claims": [
         "c003"
@@ -115,11 +234,11 @@
       "note": "The single-triple local estimate uses two opposite exponential words in operator norm."
     },
     {
-      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_power",
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_init",
       "claims": [
         "c003"
       ],
-      "note": "The n-step error has the stated constant for one arbitrary finite complex matrix triple."
+      "note": "A triple has the correct linear and quadratic terms with the middle position fixed."
     },
     {
       "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_limit",
@@ -127,6 +246,13 @@
         "c004"
       ],
       "note": "Convergence for p=1 allows equal outside generators. The complete recursion in a general Banach algebra is open."
+    },
+    {
+      "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_power",
+      "claims": [
+        "c003"
+      ],
+      "note": "The n-step error has the stated constant for one arbitrary finite complex matrix triple."
     }
   ],
   "supplemental_results": [],
@@ -134,96 +260,126 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Verify Jordan and nested triple limits with their noncommutative coefficient identities.",
-      "boundary": "The coefficient argument works at all finite lengths for algebras over the reals. The analytic proof covers a binary step and a single triple in finite complex matrices. General Banach-algebra norm tails remain open.",
+      "rank": "A",
+      "target": "Verify Theorems 2.1 & 3.1, Corollaries 2.2 & 3.3, and Remark 3.2 in arbitrary unital Banach algebras for arbitrary finite lengths.",
+      "boundary": "All four paper claims (c001-c004) are proved unconditionally in any unital real (and hence complex) Banach algebra for arbitrary finite lengths, retaining the original finite-matrix modules for compatibility.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_error",
-          "coverage": "restricted",
-          "note": "The one-step remainder is controlled for arbitrary finite complex matrices with two summands."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_binary_limit",
+          "coverage": "full",
+          "note": "Displayed m = 2 Lie-Trotter formula in any unital Banach algebra."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_limit",
-          "coverage": "restricted",
-          "note": "The displayed two-term limit is proved for finite matrices."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_fin_limit",
+          "coverage": "full",
+          "note": "Indexed Fin m norm convergence."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_power",
-          "coverage": "restricted",
-          "note": "Every positive n and the stated constant are proved for two finite complex matrices. No commutation is required."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_limit",
+          "coverage": "full",
+          "note": "Arbitrary finite list norm convergence to exp(∑ A_j)."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.join_init",
-          "coverage": "restricted",
-          "note": "The Jordan average agrees through degree two for any real associative algebra."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_suzuki_symmetrized_limit",
+          "coverage": "full",
+          "note": "Norm convergence of Suzuki's symmetrized product."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.left_coefficients",
-          "coverage": "restricted",
-          "note": "All left folds have the required degree-two coefficients. The remainder for arbitrary lengths is open."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_fin_limit",
+          "coverage": "full",
+          "note": "Indexed Fin (2p + 1) nested triple convergence."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.odd_coefficients",
-          "coverage": "restricted",
-          "note": "The pair recursion covers every odd length at the coefficient level."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_limit",
+          "coverage": "full",
+          "note": "Arbitrary 2p + 1 nested triple norm convergence."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.power_bound",
-          "coverage": "restricted",
-          "note": "The power inequality converts the cubic local estimate to the desired constant for a controlled word pair."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.jordanProd_comm",
+          "coverage": "partial_support",
+          "note": "Jordan product commutativity (p. 2)."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_error",
-          "coverage": "restricted",
-          "note": "The single-triple local estimate uses two opposite exponential words in operator norm."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_eq_jordanProd",
+          "coverage": "partial_support",
+          "note": "Jordan triple product algebraic identity (p. 2)."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_init",
-          "coverage": "restricted",
-          "note": "A triple has the correct linear and quadratic terms with the middle position fixed."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_symm_eq",
+          "coverage": "partial_support",
+          "note": "Symmetrized identity {XYX} = XYX."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_limit",
-          "coverage": "restricted",
-          "note": "Convergence for p=1 allows equal outside generators. The complete recursion in a general Banach algebra is open."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanProd_le",
+          "coverage": "partial_support",
+          "note": "Jordan product norm bound (p. 2)."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_power",
-          "coverage": "restricted",
-          "note": "The n-step error has the stated constant for one arbitrary finite complex matrix triple."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanTriple_le",
+          "coverage": "partial_support",
+          "note": "Jordan triple product norm bound (p. 2)."
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.norm_pow_sub_pow_le",
+          "coverage": "partial_support",
+          "note": "Banach-algebra power telescoping inequality Eq. (2.2)."
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_eq",
+          "coverage": "partial_support",
+          "note": "Exact algebraic reduction to Suzuki's symmetrized product."
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_error",
+          "coverage": "full",
+          "note": "Direct 1/(3n²) bound for Suzuki's symmetrized product."
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_fin",
+          "coverage": "full",
+          "note": "Indexed Fin m Theorem 2.1 in any unital Banach algebra."
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_list",
+          "coverage": "full",
+          "note": "Arbitrary finite list Theorem 2.1 in any unital Banach algebra."
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_fin",
+          "coverage": "full",
+          "note": "Indexed Fin (2p + 1) Theorem 3.1 in any unital Banach algebra."
+        },
+        {
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_list",
+          "coverage": "full",
+          "note": "Arbitrary pair-list Theorem 3.1 in any unital Banach algebra."
         }
       ]
     },
     "asymptotic": {
-      "rank": "C",
-      "target": "Preserve the factor 1/(3n²) for both ordered recursions.",
-      "boundary": "The full n dependence and constant are proved for two summands and one triple. No general all-length norm estimate is claimed.",
+      "rank": "A",
+      "target": "Prove the exact 1/(3n²) scaling and (∑‖A_j‖)³ exp(∑‖A_j‖) constant for both Theorem 2.1 and Theorem 3.1 at all finite lengths.",
+      "boundary": "Exact 1/(3n²) error estimates with the source's full constant are proved for all n ≥ 1 and arbitrary finite lengths in both recursions.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_error",
-          "coverage": "restricted",
-          "note": "The one-step remainder is controlled for arbitrary finite complex matrices with two summands."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_fin",
+          "coverage": "full",
+          "note": "Exact (1/(3n²)) b³ exp(b) bound for Fin m."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.binary_power",
-          "coverage": "restricted",
-          "note": "Every positive n and the stated constant are proved for two finite complex matrices. No commutation is required."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_list",
+          "coverage": "full",
+          "note": "Exact (1/(3n²)) b³ exp(b) bound for all n ≥ 1 and arbitrary lists."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.power_bound",
-          "coverage": "restricted",
-          "note": "The power inequality converts the cubic local estimate to the desired constant for a controlled word pair."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_fin",
+          "coverage": "full",
+          "note": "Exact (1/(3n²)) b³ exp(b) bound for Fin (2p + 1)."
         },
         {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_error",
-          "coverage": "restricted",
-          "note": "The single-triple local estimate uses two opposite exponential words in operator norm."
-        },
-        {
-          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.triple_power",
-          "coverage": "restricted",
-          "note": "The n-step error has the stated constant for one arbitrary finite complex matrix triple."
+          "fqn": "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_list",
+          "coverage": "full",
+          "note": "Exact (1/(3n²)) b³ exp(b) bound for all n ≥ 1 and arbitrary p."
         }
       ]
     },
@@ -238,6 +394,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "496a0d1bc29bac4171195e9086e463e207217e74"
+    "library_commit": "55a2ddd01cbe433483cefc2b6608d33e9c3b1fd8"
   }
 }

@@ -1,0 +1,202 @@
+{
+  "paper_id": "BanachSuzuki23",
+  "source_sha256": "75f6fc54f96ed8e7a455a2074a81a603d437a5ddb9bd400eea958ad57dd0f4bf",
+  "library_commit": "55a2ddd01cbe433483cefc2b6608d33e9c3b1fd8",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section 2, Theorem 2.1 (pp. 2-4)": [
+        "c001"
+      ],
+      "Section 2, Corollary 2.2 (p. 4)": [
+        "c002"
+      ],
+      "Section 3, Theorem 3.1 (pp. 4-7)": [
+        "c003"
+      ],
+      "Section 3, Remark 3.2 & Corollary 3.3 (p. 7)": [
+        "c004"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Theorem 2.1 (pp. 2-4) proves ‖exp(∑ A_j) - (exp(A_1/n) ∘ ... ∘ exp(A_m/n))^n‖ ≤ (1/(3n²)) (∑‖A_j‖)³ exp(∑‖A_j‖) for arbitrary m elements in any unital Banach algebra.",
+        "asymptotic": "Theorem 2.1 (pp. 2-4) proves the explicit O(1/n²) rate (1/(3n²)) b³ exp(b) with exact prefactor 1/3 for all n ≥ 1."
+      },
+      "c002": {
+        "math": "Corollary 2.2 (p. 4) deduces norm convergence lim_{n→∞} (exp(A_1/n) ∘ ... ∘ exp(A_m/n))^n = exp(∑ A_j), including the m = 2 Lie-Trotter case."
+      },
+      "c003": {
+        "math": "Theorem 3.1 (pp. 4-7) proves ‖exp(∑ A_j) - {...{exp(A_p/n) exp(A_{p+1}/n) exp(A_{p+2}/n)}...}^n‖ ≤ (1/(3n²)) (∑‖A_j‖)³ exp(∑‖A_j‖) for arbitrary 2p + 1 elements in any unital Banach algebra.",
+        "asymptotic": "Theorem 3.1 (pp. 4-7) proves the explicit O(1/n²) rate (1/(3n²)) b³ exp(b) with exact prefactor 1/3 for all n ≥ 1."
+      },
+      "c004": {
+        "math": "Remark 3.2 & Corollary 3.3 (p. 7) deduce norm convergence of the nested triple-product approximants to exp(∑ A_j) and show exact reduction to Suzuki's 1985 symmetrized formula when outer half-terms coincide."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified algebraically and formally in Lean 4 for arbitrary finite lists and Fin m families in any unital Banach algebra via series majorization; constant 1/3 matches Eq. (2.4) exactly (note: the intermediate inequality e^x - 1 - x - x²/2 ≤ (x³/6)e^x holds unconditionally for x ≥ 0, giving (2/6)=1/3).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified formally in Lean 4 by squeezing Theorem 2.1's 1/(3n²) norm bound to 0 as n → ∞.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified algebraically and formally in Lean 4 for arbitrary odd lengths 2p + 1 in any unital Banach algebra via inductive matching of terms of degree 0, 1, 2 and majorized tails.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Verified formally in Lean 4 that setting equal outer half-terms makes {e^{A_j/(2n)} X e^{A_j/(2n)}} = e^{A_j/(2n)} X e^{A_j/(2n)} verbatim and yields norm convergence to exp(∑ A_j).",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify Theorems 2.1 & 3.1, Corollaries 2.2 & 3.3, and Remark 3.2 in arbitrary unital Banach algebras for arbitrary finite lengths.",
+      "boundary": "All four paper claims (c001-c004) are proved unconditionally in any unital real (and hence complex) Banach algebra for arbitrary finite lengths, retaining the original finite-matrix modules for compatibility.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_list": {
+              "coverage": "full",
+              "note": "Arbitrary finite list Theorem 2.1 in any unital Banach algebra."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_fin": {
+              "coverage": "full",
+              "note": "Indexed Fin m Theorem 2.1 in any unital Banach algebra."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.jordanProd_comm": {
+              "coverage": "partial_support",
+              "note": "Jordan product commutativity (p. 2)."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanProd_le": {
+              "coverage": "partial_support",
+              "note": "Jordan product norm bound (p. 2)."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.norm_pow_sub_pow_le": {
+              "coverage": "partial_support",
+              "note": "Banach-algebra power telescoping inequality Eq. (2.2)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_limit": {
+              "coverage": "full",
+              "note": "Arbitrary finite list norm convergence to exp(∑ A_j)."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_jordan_fin_limit": {
+              "coverage": "full",
+              "note": "Indexed Fin m norm convergence."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.corollary_2_2_binary_limit": {
+              "coverage": "full",
+              "note": "Displayed m = 2 Lie-Trotter formula in any unital Banach algebra."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_list": {
+              "coverage": "full",
+              "note": "Arbitrary pair-list Theorem 3.1 in any unital Banach algebra."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_fin": {
+              "coverage": "full",
+              "note": "Indexed Fin (2p + 1) Theorem 3.1 in any unital Banach algebra."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_eq_jordanProd": {
+              "coverage": "partial_support",
+              "note": "Jordan triple product algebraic identity (p. 2)."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.norm_jordanTriple_le": {
+              "coverage": "partial_support",
+              "note": "Jordan triple product norm bound (p. 2)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_limit": {
+              "coverage": "full",
+              "note": "Arbitrary 2p + 1 nested triple norm convergence."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_triple_fin_limit": {
+              "coverage": "full",
+              "note": "Indexed Fin (2p + 1) nested triple convergence."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_eq": {
+              "coverage": "partial_support",
+              "note": "Exact algebraic reduction to Suzuki's symmetrized product."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.remark_3_2_suzuki_symmetrized_error": {
+              "coverage": "full",
+              "note": "Direct 1/(3n²) bound for Suzuki's symmetrized product."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.corollary_3_3_suzuki_symmetrized_limit": {
+              "coverage": "full",
+              "note": "Norm convergence of Suzuki's symmetrized product."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.jordanTriple_symm_eq": {
+              "coverage": "partial_support",
+              "note": "Symmetrized identity {XYX} = XYX."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Prove the exact 1/(3n²) scaling and (∑‖A_j‖)³ exp(∑‖A_j‖) constant for both Theorem 2.1 and Theorem 3.1 at all finite lengths.",
+      "boundary": "Exact 1/(3n²) error estimates with the source's full constant are proved for all n ≥ 1 and arbitrary finite lengths in both recursions.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_list": {
+              "coverage": "full",
+              "note": "Exact (1/(3n²)) b³ exp(b) bound for all n ≥ 1 and arbitrary lists."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_2_1_jordan_fin": {
+              "coverage": "full",
+              "note": "Exact (1/(3n²)) b³ exp(b) bound for Fin m."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_list": {
+              "coverage": "full",
+              "note": "Exact (1/(3n²)) b³ exp(b) bound for all n ≥ 1 and arbitrary p."
+            },
+            "QatlibQuantumSimulation.BanachSuzuki23.theorem_3_1_triple_fin": {
+              "coverage": "full",
+              "note": "Exact (1/(3n²)) b³ exp(b) bound for Fin (2p + 1)."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The source estimates elements of a Banach algebra. It gives no circuit implementation objective.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The integer n indexes analytic approximants. The paper has no separate query, gate or computational resource bound.",
+      "claims": {}
+    }
+  }
+}
