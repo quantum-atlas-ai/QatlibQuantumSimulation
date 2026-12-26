@@ -7,6 +7,7 @@ public import QatlibQuantumSimulation.Papers.AltQAOAHad19.IndepMoves
 public import QatlibQuantumSimulation.Papers.AltQAOAHad19.ParitySchedule
 public import QatlibQuantumSimulation.Papers.AltQAOAHad19.QuditMix.WeightPreservation
 public import QatlibQuantumSimulation.Papers.BanachSuzuki23.Coefficients
+public import QatlibQuantumSimulation.Papers.BanachSuzuki23.GeneralBanachAlgebra
 public import QatlibQuantumSimulation.Papers.BanachSuzuki23.Limits
 public import QatlibQuantumSimulation.Papers.BanachSuzuki23.LocalError
 public import QatlibQuantumSimulation.Papers.BanachSuzuki23.PowerError
