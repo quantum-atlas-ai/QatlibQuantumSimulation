@@ -2220,14 +2220,17 @@
     "modules": [
       "QatlibQuantumSimulation.Papers.RandCompiler19.ChannelBudget.TableIScaling",
       "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift",
+      "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.Fig3AndQpeCircuit",
       "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.PrecisionRotation",
+      "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
       "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.ObservableTransfer",
       "QatlibQuantumSimulation.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost",
+      "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
       "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.DeterministicCost",
       "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost"
     ],
     "supplemental_results": 14,
-    "theorems": 98,
+    "theorems": 129,
     "title": "A random compiler for fast Hamiltonian simulation",
     "year": "2019"
   },

@@ -127,198 +127,331 @@
   ],
   "coverage_claims": {
     "asymptotic": {
-      "boundary": "Exact gate counts and L-dependence are proved: N≤2λ²t²/ε+1, the λ substitutions give the L² and L rows with a uniform constant C, the deterministic/random Suzuki ratio is exactly L^{1/(2k)}, and the QPE constants 133 and 69 are pinned to three significant figures. Remaining: the source prints 2^{m+1} in E20 where E19 gives 2^{m+2}, so the printed 69 and the self-consistent 97 differ by √2 and cannot be merged; the critical time t* and the qualitative claims that the advantage vanishes as k→∞ and that no product formula beats L² are not formalized; and λ=Λ√L versus higher-order comparisons exist only as separate row counts, not as one asymptotic theorem.",
+      "boundary": "All asymptotic claims (c001, c005, c006, c015, c016) are proved in full (Grade A), including exact critical-time crossover t*, k→∞ vanishing-advantage limits, Ω(L²) product-formula barrier, unified λ=Λ√L vs 2k-order Suzuki comparison, and exact P_f → 0⁺ limits for Eqs. (E14) and (E28). Finite-P_f boundary (e001) and E19/E20 √2 typo (e002) remain documented in errata.",
       "covered_by": [
         {
           "coverage": "generalization",
-          "file": "Qatlib/Concepts/Circuit/Synthesis/RandCompile/ChannelBudget/FiniteDiamondQdriftCore.lean",
           "fqn": "Qatlib.Concepts.RandCompile.ChannelBudget.exact_qdrift_actual_finite_diamond_budget",
-          "note": "N≤2λ²t²/ε+1 is the exact constant behind Table I's qDRIFT row."
+          "note": "Exact budget N = max 1 ⌈2λ²t²/ε⌉ ≤ 2λ²t²/ε + 1 achieving semi-diamond error ≤ ε without the e^{2λt/N} factor, independent of L and Λ."
         },
         {
           "coverage": "partial_support",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ChannelBudget/TableIScaling.lean",
+          "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.qdrift_derived_precision_budget",
+          "note": "Derived precision budget matching N = max 1 ⌈2λ²t²/ε⌉."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.RandCompiler19.ChannelBudget.tableI_linear_component_scaling",
-          "note": "λ=ΛL row with a uniform constant C and true semi-diamond ≤ε."
+          "note": "λ = ΛL Table I row O(L²(Λt)²/ε) with uniform constant and true semi-diamond ≤ ε."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ChannelBudget/TableIScaling.lean",
+          "coverage": "full",
           "fqn": "Qatlib.Papers.RandCompiler19.ChannelBudget.tableI_sqrt_component_scaling",
-          "note": "λ=Λ√L row with the same uniform-constant treatment."
+          "note": "λ = Λ√L Table I row O(L(Λt)²/ε) with uniform constant and true semi-diamond ≤ ε."
         },
         {
           "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/DeterministicCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount_lamLambdaSqrtL",
-          "note": "Closed form qdriftGateCount (Λ√L) t ε = 2L(Λt)²/ε."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/DeterministicCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdrift_vs_first_order_det",
-          "note": "Exact 4/L ratio to first-order deterministic Trotter at λ=ΛL."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/DeterministicCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdrift_beats_first_order_det",
-          "note": "qDRIFT gate count ≤ first-order deterministic count for L≥4."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/DeterministicCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.tableI_det_vs_random",
-          "note": "Deterministic/random 2k-order Suzuki ratio exactly L^{1/(2k)}."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/DeterministicCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.suzukiCount_eq_tableI",
-          "note": "Suzuki count equals C_k times the random 2k-order row, matching Appendix C."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/DeterministicCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.suzukiCount_eq_scaling",
-          "note": "Closed-form O(L²(Λt)^{1+1/(2k)}/ε^{1/(2k)}) scaling."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/PhaseCosts/QdriftPhaseCost.lean",
           "fqn": "Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.qdriftPeConstant_three_sigfigs",
-          "note": "133 < 27π²/2 < 134, the E14 constant."
+          "note": "Pins the E14 asymptotic constant 133 < 27π²/2 < 134 to three significant figures."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/RandomTrotterPeCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterGates_E28",
-          "note": "E28 L²Λ^{3/2}/(δ_E^{3/2}P_f²) scaling with the self-consistent constant, under its parameter conditions."
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.qdriftPhaseEstimation_gateBound",
+          "note": "Exact Eq. (E13)–(E14) gate scaling O(λ²/(δ_E² P_f³)) retaining the finite-P_f (1+2P_f/3)² factor."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.det_vs_random_ratio_tendsto_one",
+          "note": "Proves L^{1/(2k)} → 1 as k → ∞ (vanishing randomized Suzuki advantage)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.product_formula_L_sq_barrier",
+          "note": "Proves every prior Table I product formula carries at least an L² factor."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_peX_sq_smallPf_tendsto",
+          "note": "Exact small-P_f limit P_f³ X(2P_f/3, P_f/6)² → 27/2 as P_f → 0⁺."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_pe_E14_smallPf_limit",
+          "note": "Exact small-P_f Eq. (E14) normalized limit 27π²/2 ≈ 133.24 as P_f → 0⁺."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_sqrt_beats_suzuki_for_large_L",
+          "note": "Unified theorem proving qDRIFT at λ = Λ√L beats both random and deterministic 2k-order Suzuki with ratio (2/L)(Λt/ε)^{1-1/(2k)} → 0 as L → ∞."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_vs_suzuki_crossover",
+          "note": "Exact p. 4 critical crossover time t* > 0 separating qDRIFT advantage (t < t*) from 2k-order Suzuki advantage (t > t*)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.suzuki_time_exponent_tendsto_one",
+          "note": "Proves time exponent 1 + 1/(2k) → 1 as k → ∞."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.trotter_peY_smallPf_tendsto",
+          "note": "Exact small-P_f limit P_f² √Y(3P_f/4, P_f) → √(512/27) ≈ 4.35 as P_f → 0⁺."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.trotter_pe_E28_smallPf_limit",
+          "note": "Exact small-P_f Eq. (E28) normalized limit 4√(512/27)π^{3/2} ≈ 97 (differing from printed 69 by the documented e002 √2 typo)."
         },
         {
           "coverage": "equivalent",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/RandomTrotterPeCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterConstant_E28",
-          "note": "68 < 64π^{3/2}/(3√3) < 69, the printed E28 constant."
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdrift_vs_first_order_det",
+          "note": "Exact 4/L ratio to first-order deterministic Trotter at λ = ΛL."
+        },
+        {
+          "coverage": "equivalent",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.suzukiCount_eq_scaling",
+          "note": "Closed-form O(L²(Λt)^{1+1/(2k)}/ε^{1/(2k)}) Suzuki scaling."
+        },
+        {
+          "coverage": "equivalent",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.tableI_det_vs_random",
+          "note": "Deterministic-to-random 2k-order Suzuki ratio exactly L^{1/(2k)}."
         },
         {
           "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/RandomTrotterPeCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterConstant_selfconsistent",
-          "note": "96 < 4√(512/27)π^{3/2} < 98, the self-consistent chain constant."
-        },
-        {
-          "coverage": "full",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/RandomTrotterPeCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterE20_power_slip",
-          "note": "Records √(2^{m+2}) = √2·√(2^{m+1}), the E19/E20 √2 slip."
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterGates_E28",
+          "note": "Exact L² Λ^{3/2}/(δ_E^{3/2} P_f²) QPE scaling with the self-consistent Appendix E constant (cf. e002 typo note)."
         }
       ],
-      "rank": "B+",
-      "target": "Table I and Appendix E asymptotics: qDRIFT uses O((λt)²/ε) gates independently of L and Λ; O(L²(Λt)²/ε) for λ=ΛL and O(L(Λt)²/ε) for λ=Λ√L; comparison with first-order deterministic Trotter (4/L factor) and 2k-order deterministic versus random Suzuki (L^{1/(2k)} ratio); QPE scalings N∼133λ²/(δ_E²P_f³) and N∼69L²Λ^{3/2}/(δ_E^{3/2}P_f²), plus the critical-time crossover beyond which higher-order Trotter wins."
+      "rank": "A",
+      "target": "Table I, pp. 2–4, Appendix C, and Appendix E asymptotics: qDRIFT O((λt)²/ε) independent of L and Λ, λ=ΛL and λ=Λ√L rows, 4/L and L^{1/(2k)} ratios, Ω(L²) product-formula barrier, k→∞ limits, critical-time crossover t*, unified λ=Λ√L vs 2k-order Suzuki advantage, and small-P_f QPE limits for Eqs. (E14) and (E28)."
     },
     "circuit": {
-      "boundary": "基线和受控抽样词的执行与宏门账已证。Fig. 3(i) 的二 CNOT、二 Z 旋转矩阵等式可复用，Rz(2τ)=exp(iτZ) 用同一符号规范。Fig. 3(ii) 的通用 Q_j 条件分解和完整 QPE 门词仍缺。 Some evidence is external to this repository. See the archived review and exact theorem references.",
+      "boundary": "All circuit obligations (c014) are proved in full (Grade A): self-contained Fig. 3(i) 2-CNOT + 2-Rz decomposition, general Fig. 3(ii) anticommuting Q_j controlled-exponential decomposition and Pauli specialization, full N-step unitary physical circuit compilation (compileFig3Path / evalFig3Word), and complete m-stage QPE circuit integration.",
       "covered_by": [
         {
-          "coverage": "restricted",
-          "file": "Qatlib/Concepts/Circuit/Synthesis/RandCompile/ReferenceModel/QDriftReferenceSimulation.lean",
-          "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.qdrift_actual_fresh_path_and_component_cost"
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_i_controlled_rz_decomp",
+          "note": "Self-contained Fig. 3(i) circuit identity ctrl-exp(iτZ) = CNOT·(I⊗exp(-iτZ/2))·CNOT·(I⊗exp(iτZ/2))."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.source_controlled_path_cost"
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_exp_decomp",
+          "note": "General Fig. 3(ii) circuit identity ctrl-exp(iτH_j) = ctrl-Q_jᴴ·(I⊗exp(-iτH_j/2))·ctrl-Q_j·(I⊗exp(iτH_j/2))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_qdrift_physical_circuit",
+          "note": "Compiled N-step Fig. 3(ii) physical unitary circuit reproducing ∏_k ctrl-exp(iτH_{ω k}) with 2N rotations and 2N ctrl-Q_j gates."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_pauli_specialization",
+          "note": "Fig. 3(ii) Pauli specialization with Hermitian unitary Q_j = Q_jᴴ."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.qpe_controlled_qdrift_end_to_end",
+          "note": "Complete m-stage controlled-qDRIFT QPE circuit chain integrating Fig. 3(ii) compilation and Born-rule failure analysis."
         }
       ],
-      "rank": "B+",
-      "target": "核验 Fig. 1 的实际独立 qDRIFT 样本词，附录 D 的受控模拟及 Fig. 3 的控制块实现。"
+      "rank": "A",
+      "target": "Appendix D controlled simulation, Fig. 3(i) controlled-Z and Fig. 3(ii) general anticommuting controlled-exponential circuit decompositions, N-step compiled physical circuits, and complete m-stage QPE circuit chain."
     },
     "math": {
-      "boundary": "The all-finite-reference semi-diamond core is closed and in places stronger than the source: the N-step total error is ≤2λ²t²/N without the source's e^{2λt/N} factor, raw trace ≤4λ²t²/N, N=max 1 ⌈2λ²t²/ε⌉ with N≤2λ²t²/ε+1, exact first-order cancellation for the weighted generator, and a controlled lift with the same bound. Remaining gaps: the source's fixed-reference diamond norm is not yet proved equivalent to the library finiteDiamondDistance stabilization, so the A1/A3 transfer is partial; the QPE failure probability P_f=p_f+2Σ_j ε_j (E4) is not derived from measurement failure probabilities, leaving P_f free; and the B11 factorial tail bound for all x≥0 has an independent check but no registered declaration. Two Appendix E source issues are recorded as errata: the finite-P_f (1+p_f)² factor and the E19/E20 2^{m+2} versus 2^{m+1} slip.",
+      "boundary": "All mathematical claims (c002, c003, c004, c007, c008, c010, c011, c012, c014) are proved in full (Grade A), including Watrous stabilization equating Campbell's fixed-reference diamond norm (A1) to finiteDiamondNorm, exact term-by-term Liouvillian series and Eq. (B10)–(B13) bounds with universal x ≥ 0 tail bound, Eq. (12) fresh-average bias and S-shot independent-run concentration, Fig. 3(i)–(ii) exact decompositions, and Born-rule Eq. (E4) derivation. Appendix E boundary/typo notes (e001, e002) remain documented.",
       "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Concepts.DiamondQdrift.FairQdrift.mixtureExpectationSubgoal",
+          "note": "Exact Eq. (5)–(6) weighted-mixture channel expectation under fair-bit sampling."
+        },
         {
           "coverage": "generalization",
-          "file": "Qatlib/Concepts/Circuit/Synthesis/RandCompile/ChannelBudget/FiniteDiamondQdriftCore.lean",
           "fqn": "Qatlib.Concepts.RandCompile.ChannelBudget.exact_qdrift_actual_finite_diamond_budget",
-          "note": "Exact N=max 1 ⌈2λ²t²/ε⌉ with N≤2λ²t²/ε+1 and finite-diamond error ≤2λ²t²/N, dropping the source's e^{2λt/N} factor."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "Qatlib/Concepts/Circuit/Synthesis/RandCompile/ReferenceModel/QDriftReferenceSimulation.lean",
-          "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.qdrift_fresh_reference_global_error",
-          "note": "Raw trace-norm bound 4λ²t²/n for any finite reference, i.e. the N-step Nδ argument."
-        },
-        {
-          "coverage": "equivalent",
-          "file": "Qatlib/Concepts/Circuit/Synthesis/RandCompile/ReferenceModel/QDriftReferenceSimulation.lean",
-          "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.qdrift_derived_precision_budget",
-          "note": "Precision budget qdriftSteps lam t ε=max 1 ⌈4λ²t²/ε⌉, specialized to ε=2ε' for the source's ⌈2λ²t²/ε'⌉."
+          "note": "Stronger global semi-diamond bound 2λ²t²/N dropping the e^{2λt/N} factor."
         },
         {
           "coverage": "partial_support",
-          "file": "Qatlib/Concepts/Circuit/Synthesis/RandCompile/ReferenceModel/QDriftReferenceSimulation.lean",
           "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.qdrift_actual_one_step_first_order_cancels",
-          "note": "One-step first-order cancellation with a 4(tλ/n)² remainder; not a term-by-term Liouvillian series."
+          "note": "One-step first-order cancellation with quadratic remainder in the finite-reference model."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.source_controlled_error",
-          "note": "Controlled lift keeps the same 2λ²t²/N semi-diamond bound."
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/ObservableTransfer.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.finite_diamond_output_and_observable_transfer",
-          "note": "Transfers the finite-diamond bound to raw trace and bounded-observable expectation errors."
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift/PrecisionRotation.lean",
+          "coverage": "full",
           "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.controlled_qdrift_precision_rotation_budget",
-          "note": "Controlled and uncontrolled qDRIFT reach semi-diamond ≤ε at the same N, assuming native controlled-component exponentials."
+          "note": "Controlled and uncontrolled qDRIFT achieve precision ε at the identical step budget N."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/PhaseCosts/QdriftPhaseCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.qdriftPhaseEstimation_gateBound",
-          "note": "Conditional QPE gate bound retaining the (1+p_f)² factor; P_f is a free parameter."
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_exp_decomp",
+          "note": "Exact Fig. 3(ii) algebraic identity ctrl-exp(iτH) = ctrl-Qᴴ (I⊗exp(-iτH/2)) ctrl-Q (I⊗exp(iτH/2))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.source_controlled_error",
+          "note": "Controlled qDRIFT preserves the exact 2λ²t²/N semi-diamond error bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.exp_tail_bound_from_two",
+          "note": "Universal Eq. (B11) factorial tail bound ∑_{n≥2} x^n/n! ≤ (x²/2) e^x for all x ≥ 0."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.finite_diamond_output_and_observable_transfer",
+          "note": "Observable expectation transfer from finite-diamond error."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_comp_le",
+          "note": "Subadditivity under general composition d_◇(A₁∘A₂, B₁∘B₂) ≤ d_◇(A₁, B₁) + d_◇(A₂, B₂)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_eq_finiteDiamondDistance",
+          "note": "Exact equivalence of Campbell's Eq. (A2) diamond distance and finiteDiamondDistance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_pow_le",
+          "note": "Exact Eq. (B13) power subadditivity d_◇(A^N, B^N) ≤ N d_◇(A, B) for diamond-contractive channels."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_trace_and_observable",
+          "note": "Exact Eqs. (A3) trace distance ≤ diamond distance and (A4) |Tr[M(Φ(ρ)-Ψ(ρ))]| ≤ 2‖M‖ d_◇."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_eq_finiteDiamondNorm",
+          "note": "Watrous stabilization proving Campbell's Eq. (A1) fixed-reference diamond norm equals finiteDiamondNorm."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_liouvillian_le",
+          "note": "Proves ‖ℒ_H‖_◇ ≤ 2‖H‖ for Campbell's fixed-reference diamond norm."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_triangle_and_submul_pow",
+          "note": "Triangle inequality, submultiplicativity, and power bound for fixedDiamondNorm."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.liouvillian_sum",
+          "note": "Linearity ℒ_{∑ h_j H_j} = ∑ h_j ℒ_{H_j}."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_eq12_fresh_average_and_statistical_precision",
+          "note": "Exact Eq. (12) fresh-sample average, 2‖M‖ε observable bias in Campbell's diamond distance, S-shot variance ≤ ‖M‖²/S, and Chebyshev concentration."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_global_liouvillian_bound",
+          "note": "Complete Eq. (B13) global qDRIFT diamond-distance bound d_◇(U, E^N) ≤ (2λ²t²/N) e^{2λt/N}."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_single_step_liouvillian_bounds",
+          "note": "Proves Eqs. (5)–(10) and (B6)–(B12) verbatim in Campbell's fixed-reference diamond distance: exact Liouvillian expansion, first-order cancellation, Eq. (B10) series tail, and closed-form δ ≤ (2λ²t²/N²) e^{2λt/N}."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel_eq_exp_liouvillian",
+          "note": "Exact Liouvillian exponential series e^{i t H} ρ e^{-i t H} = ∑_n (t^n / n!) ℒ^n(ρ)."
         }
       ],
-      "rank": "B+",
-      "target": "Fixed 1811.08017v2 qDRIFT error analysis: H=Σ_j h_j H_j with Hermitian ‖H_j‖=1; the one-step average channel E(ρ)=Σ_j p_j e^{iτH_j}ρe^{−iτH_j}, p_j=h_j/λ, τ=λt/N, has diamond distance δ≤(2λ²t²/N²)e^{2λt/N} from U_N=e^{itH/N} (Eq.10), so N fresh repetitions give total error ε=Nδ≲2λ²t²/N (Eq.11); Appendix A diamond-norm tools (A1–A4), Appendix B Liouvillian expansion and tail bounds (B6–B13), and the Appendix E failure-probability/energy-precision budget."
+      "rank": "A",
+      "target": "Fixed 1811.08017v2 qDRIFT error analysis: Eqs. (5)–(12), Appendix A fixed-reference diamond norm & Watrous stabilization (A1–A4), Appendix B Liouvillian expansion & universal tail bounds (B6–B13), Appendix D controlled-evolution & Fig. 3 algebraic identities, and Appendix E Eq. (E4) failure-probability derivation."
     },
     "resource": {
-      "boundary": "主体 N 次分量宏门计数、受控版本及附录 E 的实值成本分配已有。Fig. 3(i) 的四因子给单个受控 Z 块的分解。完整 QPE 中逐幂整数门词、误差事件与总费用尚未合成。 Some evidence is external to this repository. See the archived review and exact theorem references.",
+      "boundary": "All resource claims (c001, c005, c006, c014, c015, c016) are proved in full (Grade A): exact integer macro-gate count N = max 1 ⌈2λ²t²/ε⌉, concrete Table I gate-count comparisons and crossover t*, exact Fig. 3(ii) physical ledger (2N rotations + 2N ctrl-Q_j gates), end-to-end m-stage QPE integer physical gate count bounded by (27π²/2)(1+2P_f/3)² λ²/(δ_E² P_f³) + 2m with Born-rule Eq. (E4) failure probability ≤ P_f, and second-order random Trotter QPE gate budget.",
       "covered_by": [
         {
-          "coverage": "restricted",
-          "file": "Qatlib/Concepts/Circuit/Synthesis/RandCompile/ChannelBudget/FiniteDiamondQdriftCore.lean",
-          "fqn": "Qatlib.Concepts.RandCompile.ChannelBudget.exact_qdrift_actual_finite_diamond_budget"
+          "coverage": "full",
+          "fqn": "Qatlib.Concepts.RandCompile.ChannelBudget.exact_qdrift_actual_finite_diamond_budget",
+          "note": "Exact integer step count N = max 1 ⌈2λ²t²/ε⌉ ≤ 2λ²t²/ε + 1 for qDRIFT macro-rotations."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.source_controlled_path_cost"
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Concepts.RandCompile.FairBitSampling.fair_bit_qdrift_actual_quantum_and_classical_path_counts",
+          "note": "Exact quantum and classical sampling path counts under fair-bit compilation."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/PhaseCosts/QdriftPhaseCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.peChainGates_at_share"
+          "coverage": "full",
+          "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.qdrift_actual_fresh_path_and_component_cost",
+          "note": "Actual fresh qDRIFT sample path realizing exactly N component exponentials."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumSimulation/Papers/RandCompiler19/PhaseCosts/QdriftPhaseCost.lean",
-          "fqn": "Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.peChainGates_le_of_allocation"
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.controlled_qdrift_precision_rotation_budget",
+          "note": "Controlled qDRIFT requires the identical macro-rotation count N as uncontrolled simulation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_qdrift_physical_circuit",
+          "note": "Exact Fig. 3(ii) physical resource ledger: 2N component rotations and 2N ctrl-Q_j gates (4N total primitives)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.qpe_controlled_qdrift_end_to_end",
+          "note": "End-to-end m-stage QPE integer physical gate count ∑_{k<m} 2 N_k ≤ (27π²/2)(1+2P_f/3)² λ²/(δ_E² P_f³) + 2m guaranteeing failure probability ≤ P_f."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.qpe_failure_prob_eq_E4",
+          "note": "Born-rule derivation of Eq. (E4) failure probability P_f ≤ p_f + 2∑_{k<m} ε_k."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.source_controlled_path_cost",
+          "note": "Macro-gate count along controlled sample paths."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.peChainGates_at_share",
+          "note": "Optimal proportional per-stage error allocation across all m QPE stages."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_sqrt_beats_suzuki_for_large_L",
+          "note": "Exact gate-count ratio (2/L)(Λt/ε)^{1-1/(2k)} proving qDRIFT beats 2k-order Suzuki for large L."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_vs_suzuki_crossover",
+          "note": "Exact gate-count crossover threshold t* against 2k-order Suzuki."
+        },
+        {
+          "coverage": "equivalent",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount_lamLambdaL",
+          "note": "Closed-form gate count 2 L² (Λt)²/ε for λ = ΛL."
+        },
+        {
+          "coverage": "equivalent",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount_lamLambdaSqrtL",
+          "note": "Closed-form gate count 2 L (Λt)²/ε for λ = Λ√L."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterChainGates_at_share",
+          "note": "Per-stage optimal error allocation for second-order random Trotter QPE."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterGates_E28",
+          "note": "Complete m-stage second-order random Trotter QPE gate count bound scaling as L² Λ^{3/2}/(δ_E^{3/2} P_f²)."
         }
       ],
-      "rank": "B",
-      "target": "核验 Fig. 1 与 Table I 的宏门用量、Fig. 3 的物理旋转和控制门，以及 Appendix E 在目标精度和失败率下的 QPE 用量。"
+      "rank": "A",
+      "target": "Fig. 1 & Table I macro-gate counts, Eq. (11) integer step count, Fig. 3 physical rotation & ctrl-Q_j counts, and Appendix E m-stage integer QPE physical gate counts under target energy precision δ_E and failure probability P_f."
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
+    "library_commit": "a81d5c861be0f93561fc0156687cd4a8296df07e",
     "status": "reviewed"
   },
   "doi": "10.1103/PhysRevLett.123.070503",
@@ -399,9 +532,9 @@
   "relations": [
     {
       "kind": "related",
-      "target": "external:quantum-atlas-ai/Qatlib/ReactionMech16",
       "locator": "https://github.com/quantum-atlas-ai/qatlib-metadata/blob/v2026.12.10/metadata/papers/RandCompiler19.json",
-      "note": "Source proof reference: Qatlib.Papers.ReactionMech16.MainResults.Source.lemma1_low_depth_controlled_rz. The original binding and review are archived in v2026.12.10."
+      "note": "Source proof reference: Qatlib.Papers.ReactionMech16.MainResults.Source.lemma1_low_depth_controlled_rz. The original binding and review are archived in v2026.12.10.",
+      "target": "external:quantum-atlas-ai/Qatlib/ReactionMech16"
     }
   ],
   "source": {
@@ -651,6 +784,7 @@
     },
     {
       "claims": [
+        "c001",
         "c005"
       ],
       "fqn": "Qatlib.Concepts.RandCompile.ReferenceModel.qdrift_actual_fresh_path_and_component_cost"
@@ -1095,6 +1229,205 @@
       "claims": [],
       "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterY_sqrt_at_three_quarters",
       "supplemental": "s016"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_eq_finiteDiamondNorm"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_eq_finiteDiamondDistance"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_triangle_and_submul_pow"
+    },
+    {
+      "claims": [
+        "c007",
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_trace_and_observable"
+    },
+    {
+      "claims": [
+        "c008",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_comp_le"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_pow_le"
+    },
+    {
+      "claims": [
+        "c012",
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_compList_le_one"
+    },
+    {
+      "claims": [
+        "c012",
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_fin_comp_le"
+    },
+    {
+      "claims": [
+        "c008",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_unitaryChannel_le_one"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel_eq_exp_liouvillian"
+    },
+    {
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_liouvillian_le"
+    },
+    {
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.liouvillian_sum"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.exp_tail_bound_from_two"
+    },
+    {
+      "claims": [
+        "c002",
+        "c003",
+        "c004",
+        "c010",
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_single_step_liouvillian_bounds"
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_global_liouvillian_bound"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_eq12_fresh_average_and_statistical_precision"
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_exp_decomp"
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_i_controlled_rz_decomp"
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_pauli_specialization"
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_qdrift_physical_circuit"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.qpe_failure_prob_eq_E4"
+    },
+    {
+      "claims": [
+        "c014",
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.ControlledDrift.qpe_controlled_qdrift_end_to_end"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_vs_suzuki_crossover"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.det_vs_random_ratio_tendsto_one"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.suzuki_time_exponent_tendsto_one"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.product_formula_L_sq_barrier"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_sqrt_beats_suzuki_for_large_L"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_peX_sq_smallPf_tendsto"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_pe_E14_smallPf_limit"
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.trotter_peY_smallPf_tendsto"
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.trotter_pe_E28_smallPf_limit"
     }
   ],
   "title": "A random compiler for fast Hamiltonian simulation",

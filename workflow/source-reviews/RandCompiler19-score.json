@@ -1,0 +1,142 @@
+{
+  "claims": {
+    "c001": {
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ],
+      "rank": "A"
+    },
+    "c002": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c003": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c004": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c005": {
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c006": {
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c007": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c008": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e001"
+      ],
+      "rank": "A"
+    },
+    "c010": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c011": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c012": {
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [],
+      "rank": "A"
+    },
+    "c014": {
+      "aspects": {
+        "circuit": "A",
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ],
+      "rank": "A"
+    },
+    "c015": {
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ],
+      "rank": "A"
+    },
+    "c016": {
+      "aspects": {
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e002"
+      ],
+      "rank": "A"
+    }
+  },
+  "library_commit": "a81d5c861be0f93561fc0156687cd4a8296df07e",
+  "open_claims": [],
+  "paper_id": "RandCompiler19",
+  "paper_rank": "A",
+  "passed": true,
+  "scope": "paper",
+  "source_sha256": "4492d6fb73b0df93faf190d6e65aa4687488d951cc4047f303ece0feda96a131",
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c010",
+    "c011",
+    "c012",
+    "c014",
+    "c015",
+    "c016"
+  ]
+}

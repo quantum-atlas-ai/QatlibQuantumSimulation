@@ -2880,6 +2880,7 @@
       },
       {
         "claims": [
+          "c001",
           "c005"
         ],
         "paper_id": "RandCompiler19"
@@ -66171,6 +66172,103 @@
     "statement": "theorem controlled_qdrift_precision_rotation_budget : ∀ (L D : ℕ),\n  1 ≤ L →\n    0 < D →\n      ∀ (d : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin L))\n        (K : Fin L → Qatlib.Foundations.PureStateMath.Operator D) (lam t ε : ℝ),\n        0 ≤ lam →\n          0 < ε →\n            (∀ (j : Fin L), Matrix.IsHermitian (K j) ∧ ‖K j‖ ≤ 1) →\n              ∃ N,\n                0 < N ∧\n                  N = Qatlib.Concepts.RandCompile.ReferenceModel.qdriftSteps lam t (2 * ε) ∧\n                    ↑N ≤ 2 * lam ^ 2 * t ^ 2 / ε + 1 ∧\n                      Qatlib.Concepts.SchattenDiamond.DiamondNorm.finiteDiamondDistance\n                            (Qatlib.Concepts.RandCompile.ChannelBudget.exactQdriftMap d\n                              (fun j => Qatlib.Concepts.CopyEvolution.Discriminate.controlledCopyHamiltonian D (K j))\n                              lam t N)\n                            (Qatlib.Concepts.AdaptiveCP.BranchTrace.conjBranch\n                              (Qatlib.Concepts.CopyEvolution.Discriminate.copyControlledEvolution\n                                (Qatlib.Concepts.RandCompile.ReferenceModel.qdriftHamiltonian d K lam) t)) ≤\n                          ENNReal.ofReal ε ∧\n                        Qatlib.Concepts.SchattenDiamond.DiamondNorm.finiteDiamondDistance\n                              (Qatlib.Concepts.RandCompile.ChannelBudget.exactQdriftMap d K lam t N)\n                              (Qatlib.Concepts.AdaptiveCP.BranchTrace.conjBranch\n                                (Qatlib.Foundations.PureStateMath.HamiltonianEvolution\n                                  (Qatlib.Concepts.RandCompile.ReferenceModel.qdriftHamiltonian d K lam) t)) ≤\n                            ENNReal.ofReal ε ∧\n                          ∀ (ω : Fin N → Fin L) (s : ℝ),\n                            Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                  (Qatlib.Concepts.ReferenceError.MixturePaths.mixturePathCircuit\n                                    (fun j =>\n                                      Qatlib.Foundations.PureStateMath.HamiltonianEvolution\n                                        (Qatlib.Concepts.CopyEvolution.Discriminate.controlledCopyHamiltonian D (K j))\n                                        s)\n                                    ω) =\n                                N ∧\n                              Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n                                  (Qatlib.Concepts.ReferenceError.MixturePaths.mixturePathCircuit\n                                    (fun j => Qatlib.Foundations.PureStateMath.HamiltonianEvolution (K j) s) ω) =\n                                N",
     "statement_sha256": "86bc96e85136cd51034e7336a77d31d80b0c4e320bdef1a2062e5629a32d8a01"
   },
+  "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_i_controlled_rz_decomp": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift/Fig3AndQpeCircuit.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.Fig3AndQpeCircuit",
+    "note": "**Source Appendix D, Fig. 3(i)**: exact 2-CNOT + 2-`R_z` decomposition of\n`ctrl-exp(i τ Z)`:\n`ctrl-exp(i τ Z) = CNOT · (I ⊗ exp(-i τ Z / 2)) · CNOT · (I ⊗ exp(i τ Z / 2))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fig3_i_controlled_rz_decomp : ∀ (τ : ℝ),\n  Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlExpGate Qatlib.Papers.RandCompiler19.ControlledDrift.pauliZ τ =\n    Qatlib.Papers.RandCompiler19.ControlledDrift.cnotGate *\n          Qatlib.Papers.RandCompiler19.ControlledDrift.targetGate\n            (NormedSpace.exp ((-Complex.I * ↑(τ / 2)) • Qatlib.Papers.RandCompiler19.ControlledDrift.pauliZ)) *\n        Qatlib.Papers.RandCompiler19.ControlledDrift.cnotGate *\n      Qatlib.Papers.RandCompiler19.ControlledDrift.targetGate\n        (NormedSpace.exp ((Complex.I * ↑(τ / 2)) • Qatlib.Papers.RandCompiler19.ControlledDrift.pauliZ))",
+    "statement_sha256": "70df033cf8140c9d4378db5f5c0ed41aaf26ff0b8296ea7e0fdac299ffc7b6e0"
+  },
+  "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_exp_decomp": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift/Fig3AndQpeCircuit.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.Fig3AndQpeCircuit",
+    "note": "**Source Appendix D, Fig. 3(ii)**: for ANY operator `H` and unitary `Q` (`Q * Qᴴ = 1`)\nanticommuting with `H` (`H * Q = -(Q * H)`), the controlled exponential `ctrl-exp(i τ H)`\ndecomposes exactly into 2 uncontrolled rotations `exp(± i τ H / 2)` and 2 controlled gates\n`ctrl-Q`, `ctrl-Qᴴ`:\n`ctrl-exp(i τ H) = ctrl-Qᴴ · (I ⊗ exp(-i τ H / 2)) · ctrl-Q · (I ⊗ exp(i τ H / 2))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fig3_ii_controlled_exp_decomp : ∀ {D : ℕ} (H Q : Qatlib.Foundations.PureStateMath.Operator D) (τ : ℝ),\n  Q * Matrix.conjTranspose Q = 1 →\n    H * Q = -(Q * H) →\n      Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlExpGate H τ =\n        Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlGate (Matrix.conjTranspose Q) *\n              Qatlib.Papers.RandCompiler19.ControlledDrift.targetGate (NormedSpace.exp ((-Complex.I * ↑(τ / 2)) • H)) *\n            Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlGate Q *\n          Qatlib.Papers.RandCompiler19.ControlledDrift.targetGate (NormedSpace.exp ((Complex.I * ↑(τ / 2)) • H))",
+    "statement_sha256": "7a70812890fb8cbd6ed235b4892ce4971c414eb262f95c6d30498d8add7f5cec"
+  },
+  "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_controlled_qdrift_physical_circuit": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift/Fig3AndQpeCircuit.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.Fig3AndQpeCircuit",
+    "note": "**Fig. 3(ii) compiled controlled-qDRIFT circuit & gate ledger**: compiling an `N`-step\ncontrolled-qDRIFT path into Fig. 3(ii) primitive gates reproduces the exact unitary\nproduct `∏_k ctrl-exp(i τ H_{ω k})`, is unitary, and uses exactly `2 N` component\nrotations `exp(± i τ H_j / 2)` and `2 N` controlled-`Q_j` gates (total `4 N` primitives).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fig3_ii_controlled_qdrift_physical_circuit : ∀ {L D N : ℕ} (H Q : Fin L → Qatlib.Foundations.PureStateMath.Operator D) (ω : Fin N → Fin L) (τ : ℝ),\n  (∀ (j : Fin L), Matrix.IsHermitian (H j)) →\n    (∀ (j : Fin L), Q j * Matrix.conjTranspose (Q j) = 1) →\n      (∀ (j : Fin L), H j * Q j = -(Q j * H j)) →\n        have word := Qatlib.Papers.RandCompiler19.ControlledDrift.compileFig3Path ω τ;\n        Qatlib.Papers.RandCompiler19.ControlledDrift.evalFig3Word H Q word =\n            (List.ofFn fun k => Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlExpGate (H (ω k)) τ).prod ∧\n          Qatlib.Papers.RandCompiler19.ControlledDrift.evalFig3Word H Q word ∈ 𝐔[Bool × Fin D] ∧\n            Qatlib.Papers.RandCompiler19.ControlledDrift.fig3RotationCount word = 2 * N ∧\n              Qatlib.Papers.RandCompiler19.ControlledDrift.fig3CtrlQCount word = 2 * N ∧ word.length = 4 * N",
+    "statement_sha256": "248645ff75e68362d3cc65f0b0e4c9e4be35ec99b725edfcfa4e787af86d0455"
+  },
+  "Qatlib.Papers.RandCompiler19.ControlledDrift.fig3_ii_pauli_specialization": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift/Fig3AndQpeCircuit.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.Fig3AndQpeCircuit",
+    "note": "**Source Appendix D, Fig. 3(ii) Pauli specialization**: when `Q` is a Hermitian unitary\n(`Qᴴ = Q`, `Q * Q = 1`, e.g. single-qubit Pauli `X` or `Z` on a qubit where a Pauli string\n`H_j` acts by `Z`/`Y` or `X`/`Y`) anticommuting with `H`, `ctrl-Qᴴ = ctrl-Q` and\n`ctrl-exp(i τ H)` uses 2 rotations `exp(± i τ H / 2)` and 2 `ctrl-Q` gates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fig3_ii_pauli_specialization : ∀ {D : ℕ} (H Q : Qatlib.Foundations.PureStateMath.Operator D) (τ : ℝ),\n  Matrix.conjTranspose Q = Q →\n    Q * Q = 1 →\n      H * Q = -(Q * H) →\n        Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlExpGate H τ =\n          Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlGate Q *\n                Qatlib.Papers.RandCompiler19.ControlledDrift.targetGate\n                  (NormedSpace.exp ((-Complex.I * ↑(τ / 2)) • H)) *\n              Qatlib.Papers.RandCompiler19.ControlledDrift.ctrlGate Q *\n            Qatlib.Papers.RandCompiler19.ControlledDrift.targetGate (NormedSpace.exp ((Complex.I * ↑(τ / 2)) • H))",
+    "statement_sha256": "a7bf003a3a412321aa47c15443043632066a3912c0b3557a7763504763210de5"
+  },
+  "Qatlib.Papers.RandCompiler19.ControlledDrift.qpe_controlled_qdrift_end_to_end": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift/Fig3AndQpeCircuit.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.Fig3AndQpeCircuit",
+    "note": "**End-to-end `m`-stage controlled-qDRIFT QPE circuit, failure probability, and integer\nphysical gate count (Appendices D & E)**:\nFor a normalized Hamiltonian decomposition `H = ∑_j h_j H_j` (`h_j = λ d.prob j`, `‖H_j‖ ≤ 1`)\nwith anticommuting unitaries `Q_j`, renormalized operator `A = (H / λ + I) / 2` (`λ_A = 1/2`),\ndepth `m ≥ 1` with `2^m = pePowerScale λ δ_E (2 P_f / 3)`, and proportional error shares\n`ε_k = peShare m (P_f / 6) k`:\n1. Each stage `k ∈ Fin m` (`t_k = π 2^{k+1}`) uses integer step count\n   `N_k = qdriftSteps (1/2) (π 2^{k+1}) (2 ε_k)` and achieves diamond distance `≤ ε_k`\n   between the controlled-qDRIFT stage and ideal controlled-`exp(-i t_k A₀)`;\n2. Compiling each sampled stage path via Fig. 3(ii) produces an exact unitary circuit with\n   `2 N_k` component rotations and `2 N_k` controlled-`Q_j` gates;\n3. Total QPE failure probability across all `m` stages (for any failure projector `M_fail`\n   with `‖M_fail‖ ≤ 1` and ideal failure probability `≤ (2/3) P_f`) is bounded by `P_f` (Eq. E4);\n4. Total integer physical rotations `∑_{k < m} 2 N_k` (and likewise total `ctrl-Q_j` gates)\n   satisfies the exact Eq. (E14) ceiling bound\n   `∑_{k < m} 2 N_k ≤ (27 π² / 2)(1 + 2 P_f / 3)² λ² / (δ_E² P_f³) + 2 m`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014",
+          "c015"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qpe_controlled_qdrift_end_to_end : ∀ {L D m : ℕ},\n  1 ≤ L →\n    0 < D →\n      1 ≤ m →\n        ∀ (d : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin L))\n          (K Q : Fin L → Qatlib.Foundations.PureStateMath.Operator D),\n          (∀ (j : Fin L), Matrix.IsHermitian (K j) ∧ ‖K j‖ ≤ 1) →\n            (∀ (j : Fin L), Q j * Matrix.conjTranspose (Q j) = 1) →\n              (∀ (j : Fin L), K j * Q j = -(Q j * K j)) →\n                ∀ (lam deltaE Pf : ℝ),\n                  0 < lam →\n                    0 < deltaE →\n                      0 < Pf →\n                        2 ^ m =\n                            Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.pePowerScale lam deltaE\n                              (2 * Pf / 3) →\n                          ∀\n                            (F :\n                              Fin m →\n                                Qatlib.Foundations.PureStateMath.Operator (2 * D) →ₗ[ℂ]\n                                  Qatlib.Foundations.PureStateMath.Operator (2 * D)),\n                            (∀ (k : Fin m), Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (F k) ≤ 1) →\n                              ∀ (σ M_fail : Qatlib.Foundations.PureStateMath.Operator (2 * D)),\n                                Matrix.traceNorm σ ≤ 1 →\n                                  ‖M_fail‖ ≤ 1 →\n                                    have eps := fun k =>\n                                      Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.peShare m (Pf / 6) ↑k;\n                                    have tk := fun k => Real.pi * 2 ^ (↑k + 1);\n                                    have Nk := fun k =>\n                                      Qatlib.Concepts.RandCompile.ReferenceModel.qdriftSteps (1 / 2) (tk k) (2 * eps k);\n                                    have Ustage := fun k =>\n                                      Qatlib.Concepts.AdaptiveCP.BranchTrace.conjBranch\n                                        (Qatlib.Concepts.CopyEvolution.Discriminate.copyControlledEvolution\n                                          (Qatlib.Concepts.RandCompile.ReferenceModel.qdriftHamiltonian d K (1 / 2))\n                                          (tk k));\n                                    have Estage := fun k =>\n                                      Qatlib.Concepts.RandCompile.ChannelBudget.exactQdriftMap d\n                                        (fun j =>\n                                          Qatlib.Concepts.CopyEvolution.Discriminate.controlledCopyHamiltonian D (K j))\n                                        (1 / 2) (tk k) (Nk k);\n                                    (∀ (k : Fin m),\n                                        0 < Nk k ∧\n                                          Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance (Ustage k)\n                                              (Estage k) ≤\n                                            ENNReal.ofReal (eps k)) ∧\n                                      (∀ (k : Fin m) (ω : Fin (Nk k) → Fin L),\n                                          have word :=\n                                            Qatlib.Papers.RandCompiler19.ControlledDrift.compileFig3Path ω\n                                              (-(tk k * (1 / 2) / ↑(Nk k)));\n                                          Qatlib.Papers.RandCompiler19.ControlledDrift.evalFig3Word K Q word ∈\n                                              𝐔[Bool × Fin D] ∧\n                                            Qatlib.Papers.RandCompiler19.ControlledDrift.fig3RotationCount word =\n                                                2 * Nk k ∧\n                                              Qatlib.Papers.RandCompiler19.ControlledDrift.fig3CtrlQCount word =\n                                                2 * Nk k) ∧\n                                        ((M_fail *\n                                                    (Qatlib.Papers.RandCompiler19.ControlledDrift.qpeStageChain Ustage\n                                                        F)\n                                                      σ).trace.re ≤\n                                              2 * Pf / 3 →\n                                            (M_fail *\n                                                    (Qatlib.Papers.RandCompiler19.ControlledDrift.qpeStageChain Estage\n                                                        F)\n                                                      σ).trace.re ≤\n                                              Pf) ∧\n                                          ↑(∑ k, 2 * Nk k) ≤\n                                            27 * Real.pi ^ 2 / 2 * (1 + 2 * Pf / 3) ^ 2 * lam ^ 2 /\n                                                (deltaE ^ 2 * Pf ^ 3) +\n                                              2 * ↑m",
+    "statement_sha256": "678b6b1a50af09331d81732ec93ee7ebfbcf334bb87c5b8342f2b0123f0c6a90"
+  },
+  "Qatlib.Papers.RandCompiler19.ControlledDrift.qpe_failure_prob_eq_E4": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift/Fig3AndQpeCircuit.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift.Fig3AndQpeCircuit",
+    "note": "**Source Appendix E, Eq. (E4) (derived from Born's rule and diamond subadditivity)**:\nIn an `m`-stage QPE protocol where each ideal controlled-`U^{2^{j-1}}` channel `U_k` is\nreplaced by a qDRIFT approximation `E_k` within diamond distance `ε_k`, and interleaved with\ndiamond-contractive QPE operations `F_k`, the total measurement failure probability\n`Re(Tr[M_fail · qpeQdrift(σ)])` is bounded by `p_f + 2 ∑_{k=0}^{m-1} ε_k`, where\n`p_f ≥ Re(Tr[M_fail · qpeIdeal(σ)])` is the ideal QPE failure probability and `‖M_fail‖ ≤ 1`\nis the failure projector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qpe_failure_prob_eq_E4 : ∀ {D m : ℕ}\n  (U E F :\n    Fin m → Qatlib.Foundations.PureStateMath.Operator (2 * D) →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator (2 * D)),\n  (∀ (k : Fin m), Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (U k) ≤ 1) →\n    (∀ (k : Fin m), Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (E k) ≤ 1) →\n      (∀ (k : Fin m), Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (F k) ≤ 1) →\n        ∀ (ε : Fin m → ℝ),\n          (∀ (k : Fin m), 0 ≤ ε k) →\n            (∀ (k : Fin m),\n                Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance (U k) (E k) ≤ ENNReal.ofReal (ε k)) →\n              ∀ (σ M_fail : Qatlib.Foundations.PureStateMath.Operator (2 * D)),\n                Matrix.traceNorm σ ≤ 1 →\n                  ‖M_fail‖ ≤ 1 →\n                    ∀ (pf : ℝ),\n                      (M_fail * (Qatlib.Papers.RandCompiler19.ControlledDrift.qpeStageChain U F) σ).trace.re ≤ pf →\n                        Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance\n                              (Qatlib.Papers.RandCompiler19.ControlledDrift.qpeStageChain U F)\n                              (Qatlib.Papers.RandCompiler19.ControlledDrift.qpeStageChain E F) ≤\n                            ENNReal.ofReal (∑ k, ε k) ∧\n                          (M_fail * (Qatlib.Papers.RandCompiler19.ControlledDrift.qpeStageChain E F) σ).trace.re ≤\n                            pf + 2 * ∑ k, ε k",
+    "statement_sha256": "3b2c7549180f835e64db6a0ea9155579440d7dc068ddc0582884fa607689a8b4"
+  },
   "Qatlib.Papers.RandCompiler19.ControlledDrift.source_controlled_components": {
     "file": "QatlibQuantumSimulation/Papers/RandCompiler19/ControlledDrift.lean",
     "module": "QatlibQuantumSimulation.Papers.RandCompiler19.ControlledDrift",
@@ -66235,6 +66333,22 @@
     "statement": "theorem source_controlled_path_cost : ∀ (L D N : ℕ) (K : Fin L → Qatlib.Foundations.PureStateMath.Operator D) (ω : Fin N → Fin L) (s : ℝ)\n  (ψ : Qatlib.Foundations.PureStateMath.QState (Fin (2 * D))),\n  (∀ (j : Fin L), Matrix.IsHermitian (K j) ∧ ‖K j‖ ≤ 1) →\n    (Qatlib.Concepts.RandCompile.ReferenceModel.qdriftComponentWord ω s).length = N ∧\n      List.foldl\n            (fun v step =>\n              Qatlib.Foundations.PureStateMath.ApplyGate\n                (Qatlib.Foundations.PureStateMath.HamiltonianEvolution\n                  (Qatlib.Concepts.CopyEvolution.Discriminate.controlledCopyHamiltonian D (K step.1)) step.2)\n                v)\n            ψ (Qatlib.Concepts.RandCompile.ReferenceModel.qdriftComponentWord ω s) =\n          Qatlib.Foundations.QueryWordCore.Circuit.Run 1\n            (Qatlib.Concepts.ReferenceError.MixturePaths.mixturePathCircuit\n              (fun j =>\n                Qatlib.Foundations.PureStateMath.HamiltonianEvolution\n                  (Qatlib.Concepts.CopyEvolution.Discriminate.controlledCopyHamiltonian D (K j)) s)\n              ω)\n            ψ ∧\n        Qatlib.Foundations.QueryWordCore.Circuit.GateCount\n              (Qatlib.Concepts.ReferenceError.MixturePaths.mixturePathCircuit\n                (fun j =>\n                  Qatlib.Foundations.PureStateMath.HamiltonianEvolution\n                    (Qatlib.Concepts.CopyEvolution.Discriminate.controlledCopyHamiltonian D (K j)) s)\n                ω) =\n            N ∧\n          Qatlib.Foundations.QueryWordCore.Circuit.IsUnitaryCircuit\n            (Qatlib.Concepts.ReferenceError.MixturePaths.mixturePathCircuit\n              (fun j =>\n                Qatlib.Foundations.PureStateMath.HamiltonianEvolution\n                  (Qatlib.Concepts.CopyEvolution.Discriminate.controlledCopyHamiltonian D (K j)) s)\n              ω)",
     "statement_sha256": "97a5a46d7fe9aed49fb53dabacd3b063ea1b4d328e6553e5c2ac44d5f87a52df"
   },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.exp_tail_bound_from_two": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eq. (B11) (Childs–Maslov–Nam–Ross–Su Lemma F.2)**: for ALL `x ≥ 0`,\n`∑_{n=2}^∞ x^n / n! ≤ (x² / 2) e^x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem exp_tail_bound_from_two : ∀ (x : ℝ), 0 ≤ x → (∑' (n : ℕ), if 2 ≤ n then x ^ n / ↑n.factorial else 0) ≤ x ^ 2 / 2 * Real.exp x",
+    "statement_sha256": "a46811b6badde0ea905be9b2e3e49ae49c99ddb44a5684ce6f3d9e0c81094c5e"
+  },
   "Qatlib.Papers.RandCompiler19.DiamondTools.finite_diamond_output_and_observable_transfer": {
     "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/ObservableTransfer.lean",
     "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.ObservableTransfer",
@@ -66269,6 +66383,242 @@
     "statement": "theorem finite_diamond_pure_state_observable_transfer : ∃ C,\n  0 < C ∧\n    ∀ (D : ℕ),\n      0 < D →\n        ∀ (T S : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D) (δ : ℝ),\n          0 ≤ δ →\n            Qatlib.Concepts.SchattenDiamond.DiamondNorm.finiteDiamondDistance T S ≤ ENNReal.ofReal δ →\n              ∀ (ψ : EuclideanSpace ℂ (Fin D)),\n                ‖ψ‖ = 1 →\n                  ∀ (M : Qatlib.Foundations.PureStateMath.Operator D),\n                    ‖(M *\n                              T\n                                (Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n                                  (Qatlib.Foundations.PureStateMath.BornBridge.toVec_fromEuclidean ψ))).trace -\n                          (M *\n                              S\n                                (Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n                                  (Qatlib.Foundations.PureStateMath.BornBridge.toVec_fromEuclidean ψ))).trace‖ ≤\n                      C * ‖M‖ * δ",
     "statement_sha256": "56848d8f991dc06e4103575941ec6b3cca64fb16983af3402471400cfa3dda8d"
   },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_comp_le": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "Subadditivity of `fixedDiamondDistance` under composition of diamond-contractive maps\n(`‖U₁‖_◇ ≤ 1`, `‖E₂‖_◇ ≤ 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008",
+          "c012"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondDistance_comp_le : ∀ {D : ℕ} (U₁ U₂ E₁ E₂ : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D),\n  Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm U₁ ≤ 1 →\n    Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm E₂ ≤ 1 →\n      Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance (U₁ ∘ₗ U₂) (E₁ ∘ₗ E₂) ≤\n        Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance U₁ E₁ +\n          Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance U₂ E₂",
+    "statement_sha256": "ef56c5bd94a0bc1a912b1504c1dc2f6b99a7959f0b716310b8e1060d52c0c275"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_eq_finiteDiamondDistance": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eq. (A1)**: the fixed-reference diamond distance equals `finiteDiamondDistance`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondDistance_eq_finiteDiamondDistance : ∀ {D E : ℕ} (T S : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator E),\n  Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance T S =\n    Qatlib.Concepts.SchattenDiamond.DiamondNorm.finiteDiamondDistance T S",
+    "statement_sha256": "36e1a31b8e215df964a1de236f8fd9341bc243adc73fe1d1ad8fbd2447c138e3"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_fin_comp_le": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "General chain subadditivity of `fixedDiamondDistance` across `m` stages.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012",
+          "c015"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondDistance_fin_comp_le : ∀ {D m : ℕ}\n  (U E : Fin m → Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (k : Fin m), Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (U k) ≤ 1) →\n    (∀ (k : Fin m), Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (E k) ≤ 1) →\n      Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance\n          (Qatlib.Papers.RandCompiler19.DiamondTools.compList (List.ofFn U))\n          (Qatlib.Papers.RandCompiler19.DiamondTools.compList (List.ofFn E)) ≤\n        ∑ k, Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance (U k) (E k)",
+    "statement_sha256": "f3081f803dd797253b891ef92ec2feeb5bf7c2f1cd5541bbaa56b6742d0ad6e9"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_pow_le": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eq. (B13)**: `d_◇(U^N, E^N) ≤ N · d_◇(U, E)` for diamond-contractive maps.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondDistance_pow_le : ∀ {D : ℕ} (U E : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D),\n  Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm U ≤ 1 →\n    Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm E ≤ 1 →\n      ∀ (N : ℕ),\n        Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance (U ^ N) (E ^ N) ≤\n          ↑N * Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance U E",
+    "statement_sha256": "b4248cf29af56315dfaa5a3edfb74c4ca15fb9f30f1ea2aeaed0eed9ea756a98"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance_trace_and_observable": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eqs. (A3) & (A4)**: for any `σ` with `‖σ‖₁ ≤ 1` and any operator `M`,\n`(1/2) ‖E(σ) - N(σ)‖₁ ≤ d_◇(E, N)` and `‖Tr[M E(σ)] - Tr[M N(σ)]‖ ≤ 2 ‖M‖ d_tr ≤ 2 ‖M‖ d_◇`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007",
+          "c008"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondDistance_trace_and_observable : ∀ {D : ℕ} (E N : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  (σ M : Qatlib.Foundations.PureStateMath.Operator D),\n  Matrix.traceNorm σ ≤ 1 →\n    ENNReal.ofReal (1 / 2 * Matrix.traceNorm (E σ - N σ)) ≤\n        Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance E N ∧\n      ‖(M * E σ).trace - (M * N σ).trace‖ ≤ 2 * ‖M‖ * (1 / 2 * Matrix.traceNorm (E σ - N σ)) ∧\n        ENNReal.ofReal ‖(M * E σ).trace - (M * N σ).trace‖ ≤\n          ENNReal.ofReal (2 * ‖M‖) * Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance E N",
+    "statement_sha256": "78af03456aa75a9580616b62f00c48ee03bcf6f08705f8b584d500eb24f3a891"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_compList_le_one": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "Diamond norm of a list composition of contractive maps is at most `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012",
+          "c015"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondNorm_compList_le_one : ∀ {D : ℕ} (fs : List (Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)),\n  (∀ f ∈ fs, Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm f ≤ 1) →\n    Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (Qatlib.Papers.RandCompiler19.DiamondTools.compList fs) ≤\n      1",
+    "statement_sha256": "8d75520b5121869a4e43ab465a1dfa91ff4ed7ae7af1f2c8b56507488834b80d"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_eq_finiteDiamondNorm": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Watrous's stabilization theorem (Appendix A, Eq. A2)**: the diamond norm with a fixed\nreference space of dimension `D` equals the supremum over all finite reference dimensions\n`r : ℕ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondNorm_eq_finiteDiamondNorm : ∀ {D E : ℕ} (T : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator E),\n  Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm T =\n    Qatlib.Concepts.SchattenDiamond.DiamondNorm.finiteDiamondNorm T",
+    "statement_sha256": "85292ee3e251eb8756a92e659a80da0503c5ebc354151a18f22a1d722483f122"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_liouvillian_le": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eqs. (B3) & (B5)**: `‖L‖_◇ ≤ 2 ‖H‖`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondNorm_liouvillian_le : ∀ {D : ℕ} (H : Qatlib.Foundations.PureStateMath.Operator D),\n  Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (Qatlib.Papers.RandCompiler19.DiamondTools.liouvillian H) ≤\n    ENNReal.ofReal (2 * ‖H‖)",
+    "statement_sha256": "d4a08369922d656fe4fae2e54ab6cc3ca71c6fc1b3e10f0454657e35a38b56c7"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_triangle_and_submul_pow": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Appendix A, Properties 1 & 2**: triangle inequality (for both `A + B` and\n`A - B`), sub-multiplicativity `‖A ∘ B‖_◇ ≤ ‖A‖_◇ ‖B‖_◇`, and power bound\n`‖A^n‖_◇ ≤ ‖A‖_◇^n` for `fixedDiamondNorm`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondNorm_triangle_and_submul_pow : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D) (n : ℕ),\n  Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (A + B) ≤\n      Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm A +\n        Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm B ∧\n    Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (A - B) ≤\n        Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm A +\n          Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm B ∧\n      Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (A ∘ₗ B) ≤\n          Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm A *\n            Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm B ∧\n        Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm (A ^ n) ≤\n          Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm A ^ n",
+    "statement_sha256": "ddeeb128aac7c85ae3236bba5bc96f0276d2cd9701c9e4c352398be4f5879429"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm_unitaryChannel_le_one": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "The unitary channel of a Hermitian operator has diamond norm at most `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008",
+          "c012"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem fixedDiamondNorm_unitaryChannel_le_one : ∀ {D : ℕ} (H : Qatlib.Foundations.PureStateMath.Operator D),\n  Matrix.IsHermitian H →\n    ∀ (t : ℝ),\n      Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondNorm\n          (Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel H t) ≤\n        1",
+    "statement_sha256": "060818516906b4430294c0632ede50be22512a25160e414ac6353be928f443ce"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.liouvillian_sum": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eq. (B4)**: linearity of the Liouvillian, `L(∑_j h_j H_j) = ∑_j h_j L_j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem liouvillian_sum : ∀ {L D : ℕ} (h : Fin L → ℝ) (H : Fin L → Qatlib.Foundations.PureStateMath.Operator D),\n  Qatlib.Papers.RandCompiler19.DiamondTools.liouvillian (∑ j, ↑(h j) • H j) =\n    ∑ j, ↑(h j) • Qatlib.Papers.RandCompiler19.DiamondTools.liouvillian (H j)",
+    "statement_sha256": "2dd711a0fc7fe3d6ea8ef6015632820cca51712066c33e36252bba9f3b1b8b08"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_eq12_fresh_average_and_statistical_precision": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eq. (12) (fresh-run average & independent-run statistical precision)**:\nGiven a qDRIFT channel `E_N` within diamond distance `ε` of the ideal unitary channel `U`,\n1. On any normalized pure state `|ψ⟩`, the forgotten fresh-run mixture `ρ = E_N(|ψ⟩⟨ψ|)`\n   is within trace distance `ε` of `U(|ψ⟩⟨ψ|)` and within `2 ‖M‖ ε` on every observable `M`.\n2. Averaging `S ≥ 1` independent fresh runs with per-shot outcome `Y : Ω → ℝ` bounded in\n   `[-B, B]` whose single-shot mean equals `Re(Tr[M E_N(|ψ⟩⟨ψ|)])` gives total mean-squared\n   error at most `(2 ‖M‖ ε)² + B² / S` relative to the ideal target `Re(Tr[M U(|ψ⟩⟨ψ|)])`,\n   and by Chebyshev's inequality the probability that the sample mean deviates from the\n   ideal expectation by at least `2 ‖M‖ ε + η` is at most `B² / (S η²)`. Thus fresh-run\n   statistical precision is governed by `ε` (not `√ε`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qdrift_eq12_fresh_average_and_statistical_precision : ∀ {D : ℕ} (E_N U : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  (ε : ℝ),\n  0 ≤ ε →\n    Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance E_N U ≤ ENNReal.ofReal ε →\n      ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin D)),\n        Qatlib.Foundations.PureStateMath.Normalized ψ →\n          ∀ (M : Qatlib.Foundations.PureStateMath.Operator D),\n            have ρ := E_N (Qatlib.Foundations.PureStateMath.Reflection.outerProduct ψ);\n            have σ := U (Qatlib.Foundations.PureStateMath.Reflection.outerProduct ψ);\n            1 / 2 * Matrix.traceNorm (ρ - σ) ≤ ε ∧\n              ‖(M * ρ).trace - (M * σ).trace‖ ≤ 2 * ‖M‖ * ε ∧\n                ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω]\n                  (P : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (Y : Ω → ℝ) (B : ℝ),\n                  0 ≤ B →\n                    (∀ (ω : Ω), |Y ω| ≤ B) →\n                      ∑ ω, P.prob ω * Y ω = (M * ρ).trace.re →\n                        ∀ (S : ℕ),\n                          0 < S →\n                            have μ_ideal := (M * σ).trace.re;\n                            have μ_qdrift := (M * ρ).trace.re;\n                            have varY := ∑ ω, P.prob ω * (Y ω - μ_qdrift) ^ 2;\n                            varY ≤ B ^ 2 ∧\n                              (μ_qdrift - μ_ideal) ^ 2 + varY / ↑S ≤ (2 * ‖M‖ * ε) ^ 2 + B ^ 2 / ↑S ∧\n                                ∀ (η : ℝ),\n                                  0 < η →\n                                    ∀ (Z : (Fin S → Ω) → ℝ),\n                                      (∀ (s : Fin S → Ω), Z s = (↑S)⁻¹ * ∑ k, Y (s k)) →\n                                        (∑ s, if 2 * ‖M‖ * ε + η ≤ |Z s - μ_ideal| then ∏ k, P.prob (s k) else 0) ≤\n                                          B ^ 2 / (↑S * η ^ 2)",
+    "statement_sha256": "05ed552f8ef2e2753a4516c6bc5ab9de64120316b46250e788cfa28581a8539f"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_global_liouvillian_bound": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eqs. (11) & (B13)**: composing `N` independent qDRIFT steps yields\n`d_◇(U, E^N) ≤ N d_◇(U_N, E) ≤ (2 λ² t² / N) e^{2 λ t / N}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qdrift_global_liouvillian_bound : ∀ {L D : ℕ} (h : Fin L → ℝ) (H : Fin L → Qatlib.Foundations.PureStateMath.Operator D) (lam t : ℝ) (N : ℕ),\n  (∀ (j : Fin L), 0 ≤ h j) →\n    ∑ j, h j = lam →\n      0 < lam →\n        0 ≤ t →\n          0 < N →\n            (∀ (j : Fin L), Matrix.IsHermitian (H j) ∧ ‖H j‖ ≤ 1) →\n              have Htot := ∑ j, ↑(h j) • H j;\n              have U := Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel Htot t;\n              have E := Qatlib.Papers.RandCompiler19.DiamondTools.qdriftChannel h H lam (lam * t / ↑N);\n              Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance U (E ^ N) ≤\n                  ↑N *\n                    Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance\n                      (Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel Htot (t / ↑N)) E ∧\n                Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance U (E ^ N) ≤\n                  ENNReal.ofReal (2 * lam ^ 2 * t ^ 2 / ↑N * Real.exp (2 * lam * t / ↑N))",
+    "statement_sha256": "e8bbd9678d73cdc55e5f829f38d552f51e884be130d89d4bab346fc8c2fe5e44"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.qdrift_single_step_liouvillian_bounds": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eqs. (7)–(10), (B7)–(B12)**: exact Liouvillian first-order matching and\nsingle-step qDRIFT diamond-distance bounds:\n1. `d_◇(U_N, E) ≤ ∑_{n ≥ 2} (2 λ t / N)^n / n!` (Eq. B10);\n2. `d_◇(U_N, E) ≤ (2 λ² t² / N²) e^{2 λ t / N}` (Eqs. 10 & B12).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c004",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qdrift_single_step_liouvillian_bounds : ∀ {L D : ℕ} (h : Fin L → ℝ) (H : Fin L → Qatlib.Foundations.PureStateMath.Operator D) (lam t : ℝ) (N : ℕ),\n  (∀ (j : Fin L), 0 ≤ h j) →\n    ∑ j, h j = lam →\n      0 < lam →\n        0 ≤ t →\n          0 < N →\n            (∀ (j : Fin L), ‖H j‖ ≤ 1) →\n              have Htot := ∑ j, ↑(h j) • H j;\n              have UN := Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel Htot (t / ↑N);\n              have E := Qatlib.Papers.RandCompiler19.DiamondTools.qdriftChannel h H lam (lam * t / ↑N);\n              Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance UN E ≤\n                  ENNReal.ofReal (∑' (n : ℕ), if 2 ≤ n then (2 * lam * t / ↑N) ^ n / ↑n.factorial else 0) ∧\n                Qatlib.Papers.RandCompiler19.DiamondTools.fixedDiamondDistance UN E ≤\n                  ENNReal.ofReal (2 * lam ^ 2 * t ^ 2 / ↑N ^ 2 * Real.exp (2 * lam * t / ↑N))",
+    "statement_sha256": "9b5e22df359594f634efb09534b78e64f2f07c99830f1687665a752460d1f484"
+  },
   "Qatlib.Papers.RandCompiler19.DiamondTools.traceNorm_outerProduct_of_normalized": {
     "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/ObservableTransfer.lean",
     "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.ObservableTransfer",
@@ -66284,6 +66634,22 @@
     ],
     "statement": "theorem traceNorm_outerProduct_of_normalized : ∀ {D : ℕ} (ψ : Qatlib.Foundations.PureStateMath.QState (Fin D)),\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    (Qatlib.Foundations.PureStateMath.Reflection.outerProduct ψ).traceNorm = 1",
     "statement_sha256": "9cca4ffd9d759a38b66673c0f0336b45d17f680d1a236e0488a3aa6a674d6ae9"
+  },
+  "Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel_eq_exp_liouvillian": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/DiamondTools/FixedReferenceAndLiouvillian.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.DiamondTools.FixedReferenceAndLiouvillian",
+    "note": "**Source Eq. (B1)**: exact Liouvillian exponential series\n`e^{itH} ρ e^{-itH} = ∑_{n=0}^∞ (t^n / n!) L^n(ρ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem unitaryChannel_eq_exp_liouvillian : ∀ {D : ℕ} (H : Qatlib.Foundations.PureStateMath.Operator D) (t : ℝ) (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n  (Qatlib.Papers.RandCompiler19.DiamondTools.unitaryChannel H t) ρ =\n    ∑' (n : ℕ), (↑t ^ n / ↑n.factorial) • (Qatlib.Papers.RandCompiler19.DiamondTools.liouvillian H ^ n) ρ",
+    "statement_sha256": "c9f9f3f40b705044ff0c0220240f844c4e0136c0b62ad324df4db4e79d082b07"
   },
   "Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.one_lt_pow_two": {
     "file": "QatlibQuantumSimulation/Papers/RandCompiler19/PhaseCosts/QdriftPhaseCost.lean",
@@ -66636,6 +67002,150 @@
     ],
     "statement": "theorem two_thirds_sub_peExactFailureFraction_le : ∀ {Pf : ℝ},\n  0 < Pf →\n    2 * Pf / 3 - Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.peExactFailureFraction Pf ≤ 4 * Pf ^ 2 / 27",
     "statement_sha256": "20b64ff2baba9aea9d23b880f92cd9ac4261d4aa587003ee514d011e2753073c"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.det_vs_random_ratio_tendsto_one": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**Appendix C**: the deterministic-to-random `2k`-order Suzuki ratio `L^{1/(2k)}`\nconverges to `1` as `k → ∞`, formalizing why the randomized advantage vanishes at high order.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem det_vs_random_ratio_tendsto_one : ∀ {L : ℕ}, 1 ≤ L → Filter.Tendsto (fun k => ↑L ^ (1 / (2 * ↑k))) Filter.atTop (nhds 1)",
+    "statement_sha256": "be819230b5a9ebfe927c4bdd637c55c39f9375fa0af98788d5718152de85bca3"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.product_formula_L_sq_barrier": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**Table I & p. 2 `Ω(L²)` barrier**: every prior Trotter/Suzuki row in Table I carries\nat least an `L²` factor:\n* `1st order Trotter DET` scales as `L³ ≥ L²`;\n* `(2k)th order Trotter DET` scales as `L^{2 + 1/(2k)} ≥ L²`;\n* `(2k)th order Trotter RANDOM` scales as `L²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem product_formula_L_sq_barrier : ∀ {k L : ℕ},\n  1 ≤ k →\n    1 ≤ L →\n      ∀ {Lam t eps : ℝ},\n        0 < Lam →\n          0 < t →\n            0 < eps →\n              ↑L ^ 2 * ((Lam * t) ^ 2 / (2 * eps)) ≤\n                  Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.firstOrderDetCount L Lam t eps ∧\n                Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.randomSuzukiGateCount k L Lam t eps ≤\n                    Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.detSuzukiGateCount k L Lam t eps ∧\n                  Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.randomSuzukiGateCount k L Lam t eps =\n                    ↑L ^ 2 * ((Lam * t) ^ (1 + 1 / (2 * ↑k)) / eps ^ (1 / (2 * ↑k)))",
+    "statement_sha256": "de288c9863b903fc23e5af67334ea1f07a21ea0f277560695ad399b46030ca7e"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_peX_sq_smallPf_tendsto": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**Appendix E, Eq. (E13)–(E14) small-`P_f` limit**:\n`P_f³ · X(2 P_f / 3, P_f / 6)² → 27 / 2` as `P_f → 0⁺`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qdrift_peX_sq_smallPf_tendsto : Filter.Tendsto\n  (fun Pf => Pf ^ 3 * Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.peX (2 * Pf / 3) (Pf / 6) ^ 2)\n  (nhdsWithin 0 (Set.Ioi 0)) (nhds (27 / 2))",
+    "statement_sha256": "8d1418bc867ef612856362e34225b495ea3e5c13da234f2ce44654b38b5fee18"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_pe_E14_smallPf_limit": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**Appendix E, Eq. (E14) small-`P_f` coefficient limit**: the normalized E14 upper bound\nconverges to `27 π² / 2 ≈ 133.24` as `P_f → 0⁺`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qdrift_pe_E14_smallPf_limit : ∀ {lam deltaE : ℝ},\n  0 < lam →\n    0 < deltaE →\n      Filter.Tendsto\n        (fun Pf =>\n          deltaE ^ 2 * Pf ^ 3 / lam ^ 2 *\n            (Real.pi ^ 2 * lam ^ 2 / deltaE ^ 2 *\n              Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost.peX (2 * Pf / 3) (Pf / 6) ^ 2))\n        (nhdsWithin 0 (Set.Ioi 0)) (nhds (27 * Real.pi ^ 2 / 2))",
+    "statement_sha256": "4992d968587ce722b1e6226179c2915bc6a7d5908529fe7b20a460f085d8b27c"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_sqrt_beats_suzuki_for_large_L": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**Table I unified `λ = Λ√L` vs `2k`-order Suzuki theorem**: when `λ = Λ√L`, the ratio\nof qDRIFT to `(2k)`-order random Suzuki equals `(2 / L) · (Λt / ε)^{1 - 1/(2k)}`, so for\nany fixed `(k, Λ, t, ε)` qDRIFT strictly beats both random and deterministic `(2k)`-order\nSuzuki once `L > 2 (Λt / ε)^{1 - 1/(2k)}`, and the ratio tends to `0` as `L → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qdrift_sqrt_beats_suzuki_for_large_L : ∀ {k : ℕ},\n  1 ≤ k →\n    ∀ {Lam t eps : ℝ},\n      0 < Lam →\n        0 < t →\n          0 < eps →\n            (∀ (L : ℕ),\n                1 ≤ L →\n                  Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount (Lam * √↑L) t eps /\n                      Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.randomSuzukiGateCount k L Lam t eps =\n                    2 / ↑L * (Lam * t / eps) ^ (1 - 1 / (2 * ↑k))) ∧\n              (∀ (L : ℕ),\n                  1 ≤ L →\n                    2 * (Lam * t / eps) ^ (1 - 1 / (2 * ↑k)) < ↑L →\n                      Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount (Lam * √↑L) t eps <\n                          Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.randomSuzukiGateCount k L Lam t\n                            eps ∧\n                        Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount (Lam * √↑L) t eps <\n                          Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.detSuzukiGateCount k L Lam t eps) ∧\n                Filter.Tendsto\n                  (fun L =>\n                    Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount (Lam * √↑L) t eps /\n                      Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.randomSuzukiGateCount k L Lam t eps)\n                  Filter.atTop (nhds 0)",
+    "statement_sha256": "99dd9ab0b876e14cfc7d6f5df589574a4e0c5d22a2565a3da66199dbf66267de"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.qdrift_vs_suzuki_crossover": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**p. 4 critical-time crossover**: for every Suzuki order `k ≥ 1` and positive\nparameters `(L, Λ, λ, ε, B)`, `t* = criticalCrossoverTime k L Lam lam eps B` is positive\nand satisfies:\n* `qdriftGateCount lam t eps < suzukiCount k L Lam t eps B` for `0 < t < t*`;\n* `qdriftGateCount lam t* eps = suzukiCount k L Lam t* eps B`;\n* `suzukiCount k L Lam t eps B < qdriftGateCount lam t eps` for `t* < t`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem qdrift_vs_suzuki_crossover : ∀ {k L : ℕ},\n  1 ≤ k →\n    1 ≤ L →\n      ∀ {Lam lam eps B : ℝ},\n        0 < Lam →\n          0 < lam →\n            0 < eps →\n              0 < B →\n                have tStar :=\n                  Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.criticalCrossoverTime k L Lam lam eps B;\n                0 < tStar ∧\n                  (∀ (t : ℝ),\n                      0 < t →\n                        t < tStar →\n                          Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount lam t eps <\n                            Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.suzukiCount k L Lam t eps B) ∧\n                    Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount lam tStar eps =\n                        Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.suzukiCount k L Lam tStar eps B ∧\n                      ∀ (t : ℝ),\n                        tStar < t →\n                          Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.suzukiCount k L Lam t eps B <\n                            Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.qdriftGateCount lam t eps",
+    "statement_sha256": "9f8ca8df07543f73d750f2544570211fa94b1adefa4ecaea2aca55ee08d1d225"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.suzuki_time_exponent_tendsto_one": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**p. 2**: the time exponent `1 + 1/(2k)` of `2k`-order Suzuki converges to `1` as `k → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem suzuki_time_exponent_tendsto_one : Filter.Tendsto (fun k => 1 + 1 / (2 * ↑k)) Filter.atTop (nhds 1)",
+    "statement_sha256": "0fe5ef4025ece12ebad8b58bb239b2a194107d321c6e2ce7fe3b0fc9a73561ce"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.trotter_peY_smallPf_tendsto": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**Appendix E, Eq. (E25) small-`P_f` limit**:\n`P_f² · √(trotterYBracket (3 P_f / 4) P_f) → √(512 / 27) ≈ 4.35` as `P_f → 0⁺`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem trotter_peY_smallPf_tendsto : Filter.Tendsto\n  (fun Pf => Pf ^ 2 * √(Qatlib.Papers.RandCompiler19.SimCompare.RandomTrotterPeCost.trotterYBracket (3 * Pf / 4) Pf))\n  (nhdsWithin 0 (Set.Ioi 0)) (nhds √(512 / 27))",
+    "statement_sha256": "ac8743bf80c7a6f54ffe5db5159657ca345c6d725143752af62796db5e5ce443"
+  },
+  "Qatlib.Papers.RandCompiler19.SimCompare.AsymptoticCrossover.trotter_pe_E28_smallPf_limit": {
+    "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/AsymptoticCrossover.lean",
+    "module": "QatlibQuantumSimulation.Papers.RandCompiler19.SimCompare.AsymptoticCrossover",
+    "note": "**Appendix E, Eq. (E28) small-`P_f` coefficient limit**: the normalized E28 upper bound\nconverges to the self-consistent constant `4 √(512/27) π^{3/2} ≈ 97` (which is `√2` times\nthe printed `69` of Eq. (E28), cf. `e002`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "RandCompiler19"
+      }
+    ],
+    "statement": "theorem trotter_pe_E28_smallPf_limit : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {Lam deltaE : ℝ},\n      0 < Lam →\n        0 < deltaE →\n          Filter.Tendsto\n            (fun Pf =>\n              deltaE * √deltaE * Pf ^ 2 / (↑L ^ 2 * (Lam * √Lam)) *\n                (4 * √(512 / 27) * ((1 + 3 * Pf / 4) * √(1 + 3 * Pf / 4)) * ↑L ^ 2 * (Real.pi * √Real.pi) *\n                    (Lam * √Lam) /\n                  (deltaE * √deltaE * Pf ^ 2)))\n            (nhdsWithin 0 (Set.Ioi 0)) (nhds (4 * √(512 / 27) * (Real.pi * √Real.pi)))",
+    "statement_sha256": "e7bddd72a156142290791dd05dc950ef287ecf9be4c6ff73a42b1261f8dfdb06"
   },
   "Qatlib.Papers.RandCompiler19.SimCompare.DeterministicCost.firstOrderDetCount_eq": {
     "file": "QatlibQuantumSimulation/Papers/RandCompiler19/SimCompare/DeterministicCost.lean",
